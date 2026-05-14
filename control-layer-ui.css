@@ -1,0 +1,12 @@
+.cl-wrap{margin-top:14px;background:#111827;border:1px solid #2A3550;border-radius:12px;padding:14px}
+.cl-header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.cl-title{font:800 22px 'Barlow Condensed',sans-serif;color:#E8B000}.cl-sub{font-size:11px;color:#A8B8D0}
+.cl-badges span{display:inline-block;padding:3px 7px;border:1px solid #3b4a6a;border-radius:999px;color:#93C5FD;font-size:9px;margin:2px}
+.cl-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cl-nav button{background:#1C2840;color:#A8B8D0;border:1px solid #2A3550;border-radius:6px;padding:6px 10px;font-size:11px;cursor:pointer}.cl-nav button.on{color:#E8B000;border-color:#E8B000}
+.cl-filters{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:8px}.cl-filters label{font-size:10px;color:#A8B8D0;display:flex;flex-direction:column;gap:3px}.cl-filters select{background:#161F2E;color:#F0F4FF;border:1px solid #2A3550;border-radius:6px;padding:6px}
+.cl-cards{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:8px;margin:12px 0}.cl-card{background:#161F2E;border:1px solid #2A3550;border-radius:10px;padding:10px}.cl-card .n{font:800 22px 'Barlow Condensed',sans-serif;color:#E8B000}.cl-card .l{font-size:10px;color:#A8B8D0;text-transform:uppercase}
+.cl-sec{background:#161F2E;border:1px solid #2A3550;border-radius:10px;padding:10px;margin-bottom:10px}.cl-sec .h{font:800 13px 'Barlow Condensed',sans-serif;color:#93C5FD;margin-bottom:8px}
+.cl-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cl-sec table{width:100%;border-collapse:collapse}.cl-sec th,.cl-sec td{font-size:11px;padding:6px;border-bottom:1px solid #2A3550;text-align:left;color:#E5ECFF}
+.cl-badge{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700}.cl-badge.Active{background:#12361f;color:#7CE89A}.cl-badge.At-Risk{background:#4d3d0f;color:#FFD44D}.cl-badge.Neglected{background:#4a1717;color:#FF9A9A}.cl-badge.Stalled{background:#5a3314;color:#FFB67A}
+.cl-acct h3{font:800 18px 'Barlow Condensed',sans-serif;color:#E8B000}
+@media(max-width:900px){.cl-cards{grid-template-columns:repeat(2,1fr)}.cl-filters{grid-template-columns:repeat(2,1fr)}.cl-split{grid-template-columns:1fr}}

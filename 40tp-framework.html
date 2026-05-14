@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>40-Touchpoint Framework — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;--gold:#E8B000;--gold-lt:#F5CC4A;--green:#3D8A5A;--green-lt:#5CB87A;--blue:#3B82F6;--blue-lt:#93C5FD;--amber:#D97706;--red:#EF4444;--text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* hero */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'40';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:620px;line-height:1.7}
+
+/* FCR strip */
+.fcr-strip{display:flex;gap:0;margin-top:24px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.fcr-block{flex:1;padding:14px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--border);background:var(--card2)}
+.fcr-block:last-child{border-right:none}
+.fcr-block.fcr-target{background:rgba(232,176,0,.07)}
+.fcr-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.fcr-word{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold)}
+.fcr-desc{font-size:11px;color:var(--text2)}
+
+/* sections */
+.section{margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* definition callout */
+.def-callout{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.25);border-radius:8px;padding:14px 18px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start}
+.def-callout-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.def-callout-body{font-size:13px;color:var(--text2);line-height:1.7}
+.def-callout-body strong{color:var(--text);font-weight:600}
+
+/* type grid */
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.type-col-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid}
+.type-col-label.q-label{color:var(--green-lt);border-color:var(--green)}
+.type-col-label.nq-label{color:#FCA5A5;border-color:var(--red)}
+.type-card{background:var(--card2);border-radius:8px;padding:12px 14px;border-left:3px solid;margin-bottom:6px}
+.type-card.qualifying{border-left-color:var(--green)}
+.type-card.nonq{border-left-color:var(--red)}
+.type-name{font-weight:700;color:var(--text);font-size:13px;margin-bottom:2px}
+.type-def{font-size:11px;color:var(--text3);line-height:1.5}
+.type-badge{display:inline-block;padding:1px 7px;border-radius:3px;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+.badge-q{background:rgba(61,138,90,.15);color:var(--green-lt)}
+.badge-nq{background:rgba(239,68,68,.12);color:#FCA5A5}
+
+/* ring display */
+.ring-wrap{display:flex;align-items:center;justify-content:center;gap:32px;padding:20px 0}
+.ring-item{text-align:center}
+.ring-num{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:var(--gold);line-height:1}
+.ring-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.ring-sep{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--border);line-height:1}
+.ring-result{background:rgba(232,176,0,.1);border:2px solid rgba(232,176,0,.35);border-radius:10px;padding:16px 24px;text-align:center}
+.ring-result .ring-num{font-size:64px;color:var(--gold)}
+.ring-result .ring-label{color:var(--gold-lt)}
+
+/* week flow */
+.week-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.day-col{background:var(--card2);border-radius:8px;padding:12px 10px}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.day-county{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.day-tp{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1}
+.day-goal{font-size:9px;color:var(--text3);margin-top:2px}
+.day-tasks{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.day-task{font-size:10px;color:var(--text2);padding:3px 0;border-bottom:1px solid rgba(42,53,80,.4)}
+.day-task:last-child{border-bottom:none}
+
+/* callout */
+.callout{display:flex;gap:14px;background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout-icon{font-size:20px;flex-shrink:0}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+.callout.warning{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.25)}
+.callout.warning .callout-text strong{color:#FCA5A5}
+
+/* tier table */
+.tier-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tier-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.tier-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2);vertical-align:top}
+.tier-tbl tr:last-child td{border-bottom:none}
+.tier-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:800;text-transform:uppercase}
+.t1{background:rgba(232,176,0,.15);color:var(--gold)}
+.t2{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.t3{background:rgba(139,92,246,.15);color:#C4B5FD}
+
+/* CRM fields grid */
+.fields-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.field-block{background:var(--card2);border-radius:8px;padding:12px 14px;border-top:2px solid var(--gold)}
+.field-num{font-size:9px;font-weight:700;color:var(--text3);letter-spacing:1px;margin-bottom:4px}
+.field-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.field-hint{font-size:11px;color:var(--text3);line-height:1.4}
+
+/* footer */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ---- responsive 640px ---- */
+@media(max-width:640px){
+  .header{padding:14px 16px;flex-direction:column;align-items:flex-start;gap:6px}
+  .wrap{padding:20px 16px}
+  .hero{padding:24px 20px}
+  .hero-title{font-size:30px}
+  .hero::before{font-size:120px;right:-4px;top:-10px}
+  .fcr-strip{flex-direction:column}
+  .fcr-block{border-right:none;border-bottom:1px solid var(--border)}
+  .fcr-block:last-child{border-bottom:none}
+  .type-grid{grid-template-columns:1fr}
+  .week-flow{grid-template-columns:repeat(2,1fr)}
+  .week-flow .day-col:last-child{grid-column:1/-1}
+  .fields-grid{grid-template-columns:repeat(2,1fr)}
+  .ring-wrap{gap:16px}
+  .ring-result .ring-num{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+
+<div class="header">
+  <div class="brand">ServiceMaster KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">40-Touchpoint Framework</div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">BDM Operations SOP · April 2026</div>
+    <div class="hero-title">The <span>40-Touchpoint</span> Weekly Framework</div>
+    <div class="hero-sub">A structured operating system for Business Development Managers at SM KWIK Restore — defining, scheduling, and logging exactly 40 qualified, person-to-person touchpoints per week to maintain pipeline velocity across all service territories.</div>
+
+    <div class="fcr-strip">
+      <div class="fcr-block">
+        <div class="fcr-label">Pipeline Stage 1</div>
+        <div class="fcr-word">Found</div>
+        <div class="fcr-desc">Prospect identifies SM KWIK as a vendor option through consistent market presence</div>
+      </div>
+      <div class="fcr-block">
+        <div class="fcr-label">Pipeline Stage 2</div>
+        <div class="fcr-word">Chosen</div>
+        <div class="fcr-desc">Referral partner selects SM KWIK on a live loss event — relationship depth drives the call</div>
+      </div>
+      <div class="fcr-block">
+        <div class="fcr-label">Pipeline Stage 3</div>
+        <div class="fcr-word">Remembered</div>
+        <div class="fcr-desc">SM KWIK is the first name recalled when a loss occurs — sustained by ongoing touchpoints</div>
+      </div>
+      <div class="fcr-block fcr-target">
+        <div class="fcr-label">Weekly Target</div>
+        <div class="fcr-word">40 TPs</div>
+        <div class="fcr-desc">Minimum qualified weekly touchpoints to sustain all three pipeline stages simultaneously</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">01</div>
+      <div class="sec-title">What Qualifies as a Touchpoint</div>
+    </div>
+
+    <div class="def-callout">
+      <div class="def-callout-icon">📋</div>
+      <div class="def-callout-body">
+        <strong>Definition:</strong> A touchpoint is a <strong>direct, intentional, person-to-person interaction</strong> with a prospect, referral partner, or active account contact — logged in <strong>Luxor CRM</strong> on the same day it occurs. Generic outreach, passive engagement, and internal activities do not count toward the weekly 40.
+      </div>
+    </div>
+
+    <div class="type-grid">
+      <!-- Qualifying -->
+      <div>
+        <div class="type-col-label q-label">Qualifying Touchpoints</div>
+
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T1</div>
+          <div class="type-name">In-Person Meeting</div>
+          <div class="type-def">Scheduled sit-down with a decision-maker at a strategic account — property manager, adjuster, or principal.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T1</div>
+          <div class="type-name">Drop-In Visit</div>
+          <div class="type-def">Unscheduled office or property visit resulting in face-to-face contact with a qualified contact.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T2</div>
+          <div class="type-name">Networking Event</div>
+          <div class="type-def">CAI, BNI, IREM, REIA, or industry mixer with direct conversation logged per individual contact.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T2</div>
+          <div class="type-name">Lunch / Lunch &amp; Learn</div>
+          <div class="type-def">Hosted or attended meal with educational component; one touchpoint per individual attendee.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T2</div>
+          <div class="type-name">Property Walkthrough</div>
+          <div class="type-def">On-site walkthrough with a property manager or owner; must include a productive relationship conversation.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T3</div>
+          <div class="type-name">Outbound Phone Call</div>
+          <div class="type-def">Live two-way conversation only — voicemail without callback does not qualify.</div>
+        </div>
+        <div class="type-card qualifying">
+          <div class="type-badge badge-q">T3</div>
+          <div class="type-name">Referral Conversation</div>
+          <div class="type-def">Direct discussion about a specific referral opportunity — verbal, in-person, or phone — with outcome noted.</div>
+        </div>
+      </div>
+
+      <!-- Non-Qualifying -->
+      <div>
+        <div class="type-col-label nq-label">Non-Qualifying Activities</div>
+
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Voicemail Only</div>
+          <div class="type-def">Left a message; no live conversation completed. Log the attempt but does not count toward 40.</div>
+        </div>
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Mass Email Blasts</div>
+          <div class="type-def">Broadcast newsletters or bulk marketing emails — not person-to-person intent.</div>
+        </div>
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Social Media Engagement</div>
+          <div class="type-def">Likes, comments, shares, and DMs on LinkedIn/Facebook unless they convert to a live call or meeting.</div>
+        </div>
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Inbound Calls Only</div>
+          <div class="type-def">Passive inbound calls where the contact initiated — counts only if it advances a specific opportunity.</div>
+        </div>
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Material Drop (No Contact)</div>
+          <div class="type-def">Leaving flyers or cards at a location without speaking to anyone — zero qualifying value.</div>
+        </div>
+        <div class="type-card nonq">
+          <div class="type-badge badge-nq">No Credit</div>
+          <div class="type-name">Internal Meetings</div>
+          <div class="type-def">Team huddles, pipeline reviews, or company training sessions — internal activity only.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">02</div>
+      <div class="sec-title">The Weekly Math — How 40 Gets Built</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Weekly Equation</div>
+      <div class="ring-wrap">
+        <div class="ring-item">
+          <div class="ring-num">8</div>
+          <div class="ring-label">Daily avg TPs<br>(Mon–Fri)</div>
+        </div>
+        <div class="ring-sep">×</div>
+        <div class="ring-item">
+          <div class="ring-num">5</div>
+          <div class="ring-label">Field Days<br>per week</div>
+        </div>
+        <div class="ring-sep">=</div>
+        <div class="ring-result">
+          <div class="ring-num">40</div>
+          <div class="ring-label">Weekly Goal</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#E8B000;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;padding:6px 12px;background:rgba(232,176,0,.06);border-left:3px solid #E8B000">🟡 B1 — Illinois (Lake · McHenry · Kane)</div>
+    <div class="week-flow">
+      <div class="day-col">
+        <div class="day-name">Monday</div>
+        <div class="day-county">Lake County</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">AM T1 account visits</div>
+          <div class="day-task">Waukegan property mgr rounds</div>
+          <div class="day-task">Libertyville office drop-ins</div>
+          <div class="day-task">PM networking mixer</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Tuesday</div>
+        <div class="day-county">McHenry County</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Crystal Lake T2 cluster</div>
+          <div class="day-task">Woodstock agent offices</div>
+          <div class="day-task">Algonquin PM visits</div>
+          <div class="day-task">Lunch with top referral partner</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Wednesday</div>
+        <div class="day-county">Kane County</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Elgin property walkthroughs</div>
+          <div class="day-task">Geneva/St. Charles agents</div>
+          <div class="day-task">Aurora investor group</div>
+          <div class="day-task">Outbound call block 3–5 PM</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Thursday</div>
+        <div class="day-county">Cook / N Shore</div>
+        <div class="day-tp">6–8</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Evanston/Skokie T1 visits</div>
+          <div class="day-task">Schaumburg property mgrs</div>
+          <div class="day-task">IREM chapter event PM</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Friday</div>
+        <div class="day-county">Cary Base</div>
+        <div class="day-tp">4–6</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Cary/Fox River area sweep</div>
+          <div class="day-task">Follow-up call block AM</div>
+          <div class="day-task">CRM logging &amp; week review</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#60A5FA;text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px;padding:6px 12px;background:rgba(96,165,250,.06);border-left:3px solid #60A5FA">🔵 B2 — Wisconsin (Kenosha · Racine · Milwaukee)</div>
+    <div class="week-flow">
+      <div class="day-col">
+        <div class="day-name">Monday</div>
+        <div class="day-county">Kenosha County</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">AM T1 account visits — BEAR RE, Van Vlissingen</div>
+          <div class="day-task">JKP Properties — PM relationship building</div>
+          <div class="day-task">I-94 corridor business parks</div>
+          <div class="day-task">PM networking / contractor contacts</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Tuesday</div>
+        <div class="day-county">Racine County</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Guy Lloyd Inc — brokerage visits</div>
+          <div class="day-task">R.L. Ventura — PM referrals</div>
+          <div class="day-task">Sturtevant industrial corridor</div>
+          <div class="day-task">BNI / networking follow-ups</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Wednesday</div>
+        <div class="day-county">Milwaukee South</div>
+        <div class="day-tp">6–10</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">SBM Real Estate — commercial leasing</div>
+          <div class="day-task">Oak Creek business district</div>
+          <div class="day-task">South Milwaukee PM offices</div>
+          <div class="day-task">Cudahy / St. Francis investor contacts</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Thursday</div>
+        <div class="day-county">Kenosha–Racine Flex</div>
+        <div class="day-tp">6–8</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Pleasant Prairie retail corridor</div>
+          <div class="day-task">Somers / Bristol industrial zone</div>
+          <div class="day-task">Racine lakefront commercial agents</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">Friday</div>
+        <div class="day-county">Admin / Flex</div>
+        <div class="day-tp">4–6</div>
+        <div class="day-goal">touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Follow-up emails &amp; drop-ins</div>
+          <div class="day-task">Insurance agent sequences check</div>
+          <div class="day-task">CRM logging &amp; week review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px">
+      <div class="callout-icon">📍</div>
+      <div class="callout-text">
+        <strong>Clustering Principle:</strong> Group all touchpoints within a single geographic territory per day. Driving between counties mid-day kills field capacity. A tightly clustered route of 8–10 contacts within one zone is more productive than 4 scattered contacts across the metro. Plan routes the evening before using Luxor territory filters. B1 clusters within IL counties; B2 clusters within WI counties.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Account Tier System</div>
+    </div>
+
+    <div class="card">
+      <table class="tier-tbl">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Name</th>
+            <th>Cadence</th>
+            <th>Touch Methods</th>
+            <th>Example Accounts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tier-badge t1">T1</span></td>
+            <td style="color:var(--text);font-weight:600">Strategic</td>
+            <td>Weekly<br><span style="font-size:11px;color:var(--text3)">≥1x per week</span></td>
+            <td>In-person meeting, lunch, property walkthrough, scheduled call</td>
+            <td>Marc Realty, Premier Property Management, Wagner Realty, Top 5 PMs by referral volume</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge t2">T2</span></td>
+            <td style="color:var(--text);font-weight:600">Active</td>
+            <td>Bi-Weekly<br><span style="font-size:11px;color:var(--text3)">every 2 weeks</span></td>
+            <td>Drop-in visit, outbound call, networking event attendance</td>
+            <td>B&amp;W Insurance agents, regional property managers, real estate investors, mid-volume referrers</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge t3">T3</span></td>
+            <td style="color:var(--text);font-weight:600">Network</td>
+            <td>Monthly<br><span style="font-size:11px;color:var(--text3)">1x per month</span></td>
+            <td>Networking event, outbound call, LinkedIn outreach (if live follow-up logged), drop-in</td>
+            <td>DuPage County brokers, extended metro PMs, new prospect pool, geographic expansion targets</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">⚡</div>
+      <div class="callout-text">
+        <strong>Tier Promotion Rule:</strong> Any T3 account that produces a referral or confirmed loss event in the prior 30 days is automatically promoted to T2 for the following month. Any T2 account responsible for 3+ referrals in a quarter earns T1 status and is added to the weekly visit rotation. Tier levels are reviewed at each monthly pipeline review.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Logging Standard — Luxor CRM</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">6 Required Fields — Every Touchpoint Log</div>
+      <div class="fields-grid">
+        <div class="field-block">
+          <div class="field-num">FIELD 01</div>
+          <div class="field-name">Contact Name</div>
+          <div class="field-hint">Full first + last name of the person spoken to — no initials, no "front desk."</div>
+        </div>
+        <div class="field-block">
+          <div class="field-num">FIELD 02</div>
+          <div class="field-name">Company</div>
+          <div class="field-hint">Account/company name exactly as it appears in Luxor — creates the account linkage.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-num">FIELD 03</div>
+          <div class="field-name">Activity Type</div>
+          <div class="field-hint">Select from CRM picklist: Meeting, Drop-In, Event, Call, L&amp;L, Walkthrough, Referral Conv.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-num">FIELD 04</div>
+          <div class="field-name">Date</div>
+          <div class="field-hint">Date the touchpoint actually occurred — not the date it was logged. Back-dating beyond 24h requires manager note.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-num">FIELD 05</div>
+          <div class="field-name">Outcome Note</div>
+          <div class="field-hint">2–3 sentences: what was discussed, what was agreed, any referral signal or objection noted.</div>
+        </div>
+        <div class="field-block">
+          <div class="field-num">FIELD 06</div>
+          <div class="field-name">Next Step</div>
+          <div class="field-hint">Specific follow-up action with a target date — "Send capability deck by Fri 4/18" not "follow up soon."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text">
+        <strong>Same-Day Logging Rule:</strong> All touchpoints must be logged in Luxor CRM by <strong>11:59 PM on the day they occur.</strong> Logs submitted 24+ hours after the fact are flagged, do not count toward the weekly total until reviewed, and require a manager sign-off note. End-of-week batch logging is not permitted. Use the Luxor mobile app in the field to log immediately after each touchpoint.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<div class="doc-footer">
+  ServiceMaster KWIK Restore &nbsp;·&nbsp; BDM Command Center &nbsp;·&nbsp; 40-Touchpoint Framework &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Confidential Internal Use Only
+</div>
+
+</body>
+</html>

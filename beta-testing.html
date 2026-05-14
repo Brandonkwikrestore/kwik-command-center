@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Beta Testing Guide — SM KWIK Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;
+  --border:#2A3550;--gold:#E8B000;--gold-bg:rgba(232,176,0,.08);
+  --gold-br:rgba(232,176,0,.25);--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-bg:rgba(61,138,90,.1);--green-br:rgba(61,138,90,.35);--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-bg:rgba(59,130,246,.1);--blue-br:rgba(59,130,246,.3);--blue-lt:#93C5FD;
+  --amber:#D97706;--amber-bg:rgba(217,119,6,.1);--amber-lt:#FCD34D;
+  --red:#EF4444;--red-bg:rgba(239,68,68,.1);--red-br:rgba(239,68,68,.3);--red-lt:#FCA5A5;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px}
+
+.shell{display:flex;flex-direction:column;height:100vh}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy2);border-bottom:2px solid var(--gold);padding:0 24px;height:52px;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:16px}
+.hdr-brand{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;color:var(--gold)}
+.hdr-brand span{color:var(--text3);font-weight:400;font-size:13px;margin-left:8px}
+.progress-track{flex:1;max-width:260px;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
+.hdr-pct{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--gold);min-width:36px}
+
+/* ── BODY ── */
+.body-wrap{display:flex;flex:1;overflow:hidden}
+
+/* ── LEFT NAV ── */
+.left-nav{width:220px;background:var(--navy2);border-right:1px solid var(--border);
+  overflow-y:auto;flex-shrink:0;padding:12px 0}
+.ln-section{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text3);padding:8px 16px 4px;margin-top:6px}
+.ln-item{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;
+  border-left:2px solid transparent;transition:all .12s;font-size:11px;font-weight:600;color:var(--text3)}
+.ln-item:hover{background:rgba(255,255,255,.03);color:var(--text2)}
+.ln-item.active{background:var(--gold-bg);border-left-color:var(--gold);color:var(--gold)}
+.ln-item.done{color:var(--green-lt)}
+.ln-item.done .ln-check{color:var(--green-lt)}
+.ln-ico{font-size:13px;width:16px;text-align:center;flex-shrink:0}
+.ln-label{flex:1}
+.ln-check{font-size:10px;color:var(--text3);flex-shrink:0}
+
+/* ── MAIN ── */
+.main{flex:1;overflow-y:auto;padding:28px 32px;max-width:860px}
+.lesson{display:none;animation:fadeIn .25s ease}
+.lesson.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.lesson-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px}
+.lesson-title{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;
+  color:var(--text);line-height:1.05;margin-bottom:10px}
+.lesson-lead{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:20px;max-width:660px}
+
+/* ── CARDS ── */
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:18px 20px;margin-bottom:14px}
+.info-card-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;
+  margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.info-card-title .ico{font-size:16px}
+.info-card p,.info-card li{font-size:13px;color:var(--text2);line-height:1.7}
+.info-card ul{padding-left:18px;margin-top:6px}
+.info-card li{margin-bottom:4px}
+.info-card li::marker{color:var(--gold)}
+
+/* ── STEP CARDS ── */
+.step-row{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.step-num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;font-weight:900;flex-shrink:0;margin-top:2px}
+.step-body{flex:1}
+.step-body h4{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  color:var(--text);margin-bottom:4px}
+.step-body p{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* ── TIP BOXES ── */
+.tip-box{border-left:3px solid var(--gold);background:var(--gold-bg);border-radius:0 8px 8px 0;
+  padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--gold-lt);line-height:1.6}
+.tip-box strong{color:var(--gold)}
+.warn-box{border-left:3px solid var(--red);background:var(--red-bg);border-radius:0 8px 8px 0;
+  padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--red-lt);line-height:1.6}
+.warn-box strong{color:var(--red-lt)}
+.ok-box{border-left:3px solid var(--green);background:var(--green-bg);border-radius:0 8px 8px 0;
+  padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--green-lt);line-height:1.6}
+.ok-box strong{color:var(--green-lt)}
+
+/* ── SCENARIO CARD ── */
+.scenario{background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  padding:18px 20px;margin-bottom:14px}
+.scenario-label{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:6px}
+.scenario h4{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;
+  color:var(--text);margin-bottom:6px}
+.scenario p{font-size:12px;color:var(--text2);line-height:1.6}
+.scenario ol{padding-left:18px;margin-top:8px}
+.scenario li{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:3px}
+.scenario li::marker{color:var(--amber)}
+
+/* ── MOCK PHONE ── */
+.phone-mock{width:220px;margin:0 auto 18px;background:var(--card);border:2px solid var(--border);
+  border-radius:24px;padding:10px;position:relative}
+.phone-screen{background:var(--navy2);border-radius:16px;overflow:hidden;min-height:160px;padding:10px}
+.phone-topbar{height:28px;background:var(--navy);display:flex;align-items:center;padding:0 10px;
+  border-radius:8px 8px 0 0;gap:6px;margin:-10px -10px 8px}
+.phone-brand{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:900;color:var(--gold)}
+.phone-pill{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;
+  background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-br)}
+.phone-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:5px;
+  margin-bottom:4px;font-size:9px;color:var(--text2)}
+.phone-row.hl{background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold)}
+.phone-btn{display:block;margin:8px auto 4px;background:var(--gold);color:var(--navy);
+  border:none;border-radius:6px;padding:4px 14px;font-family:'Barlow Condensed',sans-serif;
+  font-size:10px;font-weight:800;cursor:default}
+
+/* ── CHECKLIST ── */
+.checklist{margin-top:10px}
+.cl-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)}
+.cl-item:last-child{border-bottom:none}
+.cl-box{width:18px;height:18px;border:2px solid var(--border);border-radius:4px;
+  flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:all .15s;font-size:11px;color:transparent}
+.cl-box.checked{background:var(--green);border-color:var(--green);color:#fff}
+.cl-text{flex:1;line-height:1.5}
+
+/* ── NAV FOOTER ── */
+.nav-footer{display:flex;justify-content:space-between;align-items:center;
+  margin-top:30px;padding-top:16px;border-top:1px solid var(--border)}
+.nav-btn{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;
+  padding:8px 20px;border-radius:8px;border:none;cursor:pointer;transition:all .15s}
+.nav-btn.prev{background:transparent;color:var(--text3);border:1px solid var(--border)}
+.nav-btn.prev:hover{color:var(--text2);border-color:var(--text3)}
+.nav-btn.next{background:var(--gold);color:var(--navy)}
+.nav-btn.next:hover{background:var(--gold-lt)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+
+/* ── MOBILE ── */
+@media(max-width:700px){
+  .left-nav{display:none}
+  .main{padding:20px 16px}
+  .lesson-title{font-size:28px}
+  .step-row{flex-direction:column;gap:8px}
+  .phone-mock{width:180px}
+  .hdr{padding:0 14px}
+  .hdr-brand span{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-brand">KWIK <span>Beta Testing Guide</span></div>
+  <div class="progress-track"><div class="progress-bar" id="progBar" style="width:0%"></div></div>
+  <div class="hdr-pct" id="progPct">0%</div>
+</div>
+
+<!-- BODY -->
+<div class="body-wrap">
+
+<!-- LEFT NAV (populated by JS) -->
+<div class="left-nav" id="leftNav"></div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent"></div>
+
+</div><!-- /body-wrap -->
+</div><!-- /shell -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  LESSON DATA
+// ═══════════════════════════════════════════════════════════════════
+var SECTIONS = [
+  { label:'Getting Started', icon:'🚀' },
+  { label:'Morning Routine', icon:'☀️' },
+  { label:'In the Field', icon:'🚗' },
+  { label:'Pipeline & Follow-Up', icon:'📋' },
+  { label:'End of Day', icon:'🏁' },
+  { label:'Director View', icon:'👔' },
+  { label:'Testing Checklist', icon:'✅' },
+];
+
+var LESSONS = [
+  // ── SECTION 0: Getting Started ──
+  {
+    section: 0,
+    eyebrow: 'Phase 1 of 7 — Getting Started',
+    title: 'Welcome to Beta Testing',
+    body: `
+      <div class="lesson-lead">
+        You built the Command Center — now it's time to run your day through it. This guide walks you through every real-world workflow, step by step, on your tablet or phone. The goal: by end of this week, every touchpoint, consultation, dispatch, and meeting goes through the platform.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🎯</span> What Beta Testing Means</div>
+        <p>This is not a feature tour — you already know every screen. This is about building the muscle memory to use it in the field, between meetings, in the car, and at your desk. You and Ben will run every field action through the platform for one full week, logging issues and friction points.</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📱</span> Device Setup</div>
+        <ul>
+          <li><strong>URL:</strong> kwik-command-center.netlify.app</li>
+          <li><strong>Bookmark it</strong> — or add to home screen (Share → Add to Home Screen on iOS)</li>
+          <li><strong>Your PIN:</strong> B1 = <strong style="color:var(--gold)">2025</strong> &nbsp;|&nbsp; B2 = <strong style="color:var(--gold)">3025</strong></li>
+          <li><strong>Works on:</strong> iPad, iPhone, Android tablet, any browser</li>
+          <li><strong>Offline:</strong> Not yet — you need cell/wifi signal</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <strong>Pro tip:</strong> Add the site to your iPad home screen so it opens full-screen without the Safari toolbar. Feels like a native app.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📐</span> What's New Since You Last Looked</div>
+        <ul>
+          <li>PIN security on every login (all roles)</li>
+          <li>Real-time Supabase sync — anything you log is instantly visible to Dan</li>
+          <li>Alerts & notifications — Dan gets pinged when you log a touchpoint</li>
+          <li>Compliance gates — the platform blocks saves with missing required fields</li>
+          <li>Proposal template auto-populates from consultation data</li>
+          <li>60-second auto-refresh on Director view</li>
+          <li>Mobile & tablet optimized layout throughout</li>
+        </ul>
+      </div>
+    `
+  },
+
+  // ── SECTION 1: Morning Routine ──
+  {
+    section: 1,
+    eyebrow: 'Phase 2 of 7 — Morning Routine',
+    title: 'Start Your Day Right',
+    body: `
+      <div class="lesson-lead">
+        Tuesday through Friday, you're in the field. Here's exactly how to start your day through the Command Center — from your kitchen table or the front seat of your car.
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-label">Scenario</div>
+        <h4>It's 7:45 AM. You're about to head out for the day.</h4>
+        <ol>
+          <li>Open the Command Center on your tablet or phone</li>
+          <li>Enter your PIN (2025 for B1)</li>
+          <li>You land on the <strong>Weekly Hub</strong> — this is your home base</li>
+          <li>Check your <strong>touchpoint count</strong> for the week (goal: 40)</li>
+          <li>Tap the day column (Mon–Fri) to see what's already logged</li>
+          <li>Review any <strong>alerts</strong> (bell icon in sidebar) — did Dan flag anything?</li>
+          <li>Tap <strong>Day Planner</strong> to see today's appointments and route</li>
+        </ol>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Check Your Weekly Hub</h4>
+          <p>The hub shows your week at a glance — touchpoint bars, upcoming meetings, dispatch status. Scroll down on mobile to see all cards. The weekly goal bar fills as you log touchpoints.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Review Alerts</h4>
+          <p>The bell icon in the sidebar shows your unread count. Tap it to see alerts — compliance warnings, meeting changes, touchpoint confirmations. Mark as read or clear all.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Plan Your Route</h4>
+          <p>Day Planner shows your scheduled stops. On mobile, swipe through the day's entries. If you need to add a stop, tap the + button and fill in the details.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Monday Exception:</strong> Mondays are think-tank days — strategy, planning, building. You won't be logging field touchpoints on Mondays. Use the Day Planner for internal meetings and prep work instead.
+      </div>
+    `
+  },
+
+  // ── SECTION 2: In the Field — Touchpoints ──
+  {
+    section: 2,
+    eyebrow: 'Phase 3 of 7 — In the Field',
+    title: 'Logging Touchpoints on the Go',
+    body: `
+      <div class="lesson-lead">
+        This is the core workflow you'll repeat 8–10 times per day. You walk out of a meeting, get in the car, and log the touchpoint before you drive to the next stop. 60 seconds max.
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-label">Scenario</div>
+        <h4>You just finished a drop-in at a Baird Warner office in Lake County.</h4>
+        <ol>
+          <li>Open the Command Center (it should still be on your screen)</li>
+          <li>Tap <strong>Route Sheet</strong> in the sidebar</li>
+          <li>Tap the <strong>+ Log Touchpoint</strong> button</li>
+          <li>Fill in: Contact name, Company, County, Type (Drop-in), Outcome</li>
+          <li>Add phone/email if you got new contact info</li>
+          <li>Toggle <strong>Luxor Updated</strong> to Yes (required by compliance)</li>
+          <li>Add quick notes — "Left brochures, spoke with office manager"</li>
+          <li>Tap <strong>Save</strong></li>
+        </ol>
+      </div>
+
+      <div class="warn-box">
+        <strong>Compliance gate:</strong> The platform will block your save if required fields are empty. You'll see a red banner saying "X required fields missing" with a list. Fill them in and save again. This is intentional — it keeps us franchise-compliant.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📊</span> What Happens When You Save</div>
+        <ul>
+          <li>Touchpoint is pushed to <strong>Supabase</strong> instantly — it's now in the cloud</li>
+          <li>Dan (D1) gets an <strong>alert</strong> that you logged a touchpoint</li>
+          <li>Your weekly count updates on the Hub</li>
+          <li>If Luxor wasn't marked, a <strong>compliance warning</strong> alert fires</li>
+          <li>The entry appears in your Route Sheet and Activity Log</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📱</span> Mobile Tips for Speed</div>
+        <ul>
+          <li>The form auto-remembers your last county selection</li>
+          <li>Type dropdowns work with thumb taps — no typing needed for Type and Outcome</li>
+          <li>Notes field expands as you type — keep it brief but useful</li>
+          <li>If you lose signal mid-save, the platform will show an error — just hit save again when you have signal</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <strong>Remember:</strong> Phone calls are NOT touchpoints. They're internal notes. Only in-person visits, drop-ins, emails, lunches, and LinkedIn InMails count toward your 40-touchpoint goal.
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-label">Try It Now</div>
+        <h4>Log a test touchpoint</h4>
+        <p>Open the Command Center on your phone right now. Go to Route Sheet → + Log Touchpoint. Enter a fake entry (you can delete it later from Admin). Practice the full flow and see how fast you can do it. Target: under 60 seconds.</p>
+      </div>
+    `
+  },
+
+  // ── SECTION 2 cont: Consultations ──
+  {
+    section: 2,
+    eyebrow: 'Phase 3 of 7 — In the Field',
+    title: 'Running a Consultation',
+    body: `
+      <div class="lesson-lead">
+        When a touchpoint turns into a real lead, you'll run a consultation. This is where the pipeline starts — intake, assessment, proposal.
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-label">Scenario</div>
+        <h4>A property manager calls you about water damage in a 4-unit building.</h4>
+        <ol>
+          <li>Tap <strong>Consultations</strong> in the sidebar</li>
+          <li>Tap <strong>+ New Consultation</strong></li>
+          <li>Fill in: Client name, property title, address, damage type</li>
+          <li>Set the estimated cost range</li>
+          <li>Assign an inspector if needed</li>
+          <li>Set status to <strong>Scheduled</strong></li>
+          <li>Add conditions and notes</li>
+          <li>Tap <strong>Save</strong></li>
+        </ol>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📄</span> Generating the Proposal</div>
+        <p>Once the consultation is saved, tap <strong>Generate Proposal</strong> on the consultation card. The platform auto-fills the proposal template with:</p>
+        <ul>
+          <li>Client name and address</li>
+          <li>Scope of work from the consultation notes</li>
+          <li>Cost estimate</li>
+          <li>ServiceMaster franchise disclosure</li>
+          <li>Your contact information</li>
+        </ul>
+      </div>
+
+      <div class="warn-box">
+        <strong>Compliance gate:</strong> Proposal generation requires client name, address, scope, and cost. If any are missing, you'll be blocked with a list of what's needed.
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">→</div>
+        <div class="step-body">
+          <h4>After the Proposal</h4>
+          <p>Schedule the dispatch from the consultation view. The platform enforces that a consultation must exist before a dispatch can be created — prerequisite steps are built in.</p>
+        </div>
+      </div>
+    `
+  },
+
+  // ── SECTION 2 cont: Dispatch ──
+  {
+    section: 2,
+    eyebrow: 'Phase 3 of 7 — In the Field',
+    title: 'Creating a Dispatch',
+    body: `
+      <div class="lesson-lead">
+        Dispatch is how you schedule the actual restoration job. The platform ensures you've done the consultation first.
+      </div>
+
+      <div class="scenario">
+        <div class="scenario-label">Scenario</div>
+        <h4>The property manager approved the proposal. Time to schedule the crew.</h4>
+        <ol>
+          <li>Tap <strong>Dispatch</strong> in the sidebar</li>
+          <li>Tap <strong>+ New Dispatch</strong></li>
+          <li>Select the linked consultation (auto-fills client/address)</li>
+          <li>Set the dispatch date and time</li>
+          <li>Add crew notes and special instructions</li>
+          <li>Tap <strong>Save</strong></li>
+        </ol>
+      </div>
+
+      <div class="ok-box">
+        <strong>What fires automatically:</strong> When you save a dispatch, Dan gets an alert that a new dispatch job was created. The dispatch appears on the calendar view for the whole team.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🔗</span> The Pipeline Flow</div>
+        <p>This is the full chain the platform enforces:</p>
+        <ul>
+          <li><strong>Touchpoint</strong> → logs the contact</li>
+          <li><strong>Consultation</strong> → captures the opportunity</li>
+          <li><strong>Proposal</strong> → generated from consultation data</li>
+          <li><strong>Dispatch</strong> → schedules the job (requires consultation)</li>
+          <li>Each step feeds the next — no skipping.</li>
+        </ul>
+      </div>
+    `
+  },
+
+  // ── SECTION 3: Pipeline & Follow-Up ──
+  {
+    section: 3,
+    eyebrow: 'Phase 4 of 7 — Pipeline & Follow-Up',
+    title: 'Tracking Referrals & Meetings',
+    body: `
+      <div class="lesson-lead">
+        Beyond touchpoints, you're tracking referrals and scheduling meetings. Here's how both work on mobile.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🤝</span> Referral Tracker</div>
+        <p>When a broker or insurance agent sends you a referral:</p>
+        <ul>
+          <li>Tap <strong>Referral Tracker</strong> in the sidebar</li>
+          <li>Tap <strong>+ New Referral</strong></li>
+          <li>Log the referring partner, client name, and referral type</li>
+          <li>Track the status as it moves through your pipeline</li>
+          <li>This feeds into Dan's Director dashboard under referral pipeline</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📅</span> Meetings & One-on-Ones</div>
+        <p>Schedule and track all meetings through the platform:</p>
+        <ul>
+          <li>Tap <strong>Meetings</strong> in the sidebar</li>
+          <li>Create new meetings with date, time, location, attendees</li>
+          <li>Meeting Prep compliance: the platform shows a checklist of prep items you should review before the meeting date</li>
+          <li>If a meeting is rescheduled or cancelled, an alert fires to the team</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <strong>One-on-Ones with Dan:</strong> When you have your weekly 1:1, log it through the platform. This creates a record Dan can see on his end, and it shows up in the meeting history for both of you.
+      </div>
+    `
+  },
+
+  // ── SECTION 4: End of Day ──
+  {
+    section: 4,
+    eyebrow: 'Phase 5 of 7 — End of Day',
+    title: 'Closing Out Your Day',
+    body: `
+      <div class="lesson-lead">
+        Before you log off for the evening, do a quick 5-minute review in the Command Center. This keeps your data clean and gives Dan an accurate picture.
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Check Your Weekly Hub</h4>
+          <p>How many touchpoints did you log today? Are you on pace for 40 this week? The Hub shows your daily and weekly totals.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Review Your Route Sheet</h4>
+          <p>Scroll through today's entries. Any missing notes? Any Luxor toggles you forgot? Fix them now — it's easier while the day is fresh.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Clear Your Alerts</h4>
+          <p>Open the alerts panel and mark anything read. If Dan flagged something, address it before tomorrow.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Preview Tomorrow</h4>
+          <p>Check the Day Planner for tomorrow's appointments. Anything you need to prep for? Add notes now so you're ready in the morning.</p>
+        </div>
+      </div>
+
+      <div class="ok-box">
+        <strong>5-minute rule:</strong> The whole end-of-day review should take 5 minutes max. If it's taking longer, something in your in-field logging needs adjustment — you should be logging as you go, not backfilling at night.
+      </div>
+    `
+  },
+
+  // ── SECTION 5: Director View ──
+  {
+    section: 5,
+    eyebrow: 'Phase 6 of 7 — Director View',
+    title: 'What Dan Sees',
+    body: `
+      <div class="lesson-lead">
+        Understanding what Dan sees on his end helps you understand why logging accurately matters. Everything you enter flows to his Director dashboard in real time.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">👔</span> Director Team Overview</div>
+        <p>When Dan logs into D1, he sees:</p>
+        <ul>
+          <li><strong>Touchpoint totals</strong> per rep (B1 and B2), updated live</li>
+          <li><strong>Consultation pipeline</strong> — how many active, scheduled, closed</li>
+          <li><strong>Dispatch board</strong> — upcoming jobs, crew assignments</li>
+          <li><strong>Referral feed</strong> — who's sending leads and from where</li>
+          <li><strong>Meeting calendar</strong> — all scheduled team and client meetings</li>
+          <li><strong>Alerts</strong> — gets pinged for every touchpoint logged, dispatch created, meeting changed, and compliance slip</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🔄</span> Real-Time Sync</div>
+        <p>Dan's dashboard auto-refreshes every 60 seconds. He can also hit the manual Refresh button anytime. A "Last synced" timestamp shows exactly when data was last pulled. He doesn't need to call you to check in — he can see it all from his tablet.</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>What triggers a compliance alert to Dan:</strong> If you save a touchpoint without marking Luxor as updated, or if you try to create a dispatch without a linked consultation, Dan gets an alert. Keep your entries clean and you'll never see these.
+      </div>
+
+      <div class="tip-box">
+        <strong>Drill-down:</strong> Dan can tap any rep's name to see their full detail — every touchpoint, consultation, and dispatch for the week. He sees what you see, but across both reps.
+      </div>
+    `
+  },
+
+  // ── SECTION 6: Testing Checklist ──
+  {
+    section: 6,
+    eyebrow: 'Phase 7 of 7 — Testing Checklist',
+    title: 'Your Beta Testing Checklist',
+    body: `
+      <div class="lesson-lead">
+        Work through this checklist over the next week. Check off each item as you complete it. If anything doesn't work right or feels clunky, note it — that's the whole point of beta testing.
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📱</span> Device & Access</div>
+        <div class="checklist" id="cl1">
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Bookmarked the URL or added to home screen</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Logged in with your PIN on tablet</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Logged in with your PIN on phone</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Changed your default PIN in Settings</div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">📊</span> Daily Workflows</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Morning: Checked Weekly Hub before heading out</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Logged a real touchpoint from the field (on mobile)</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Logged 5+ touchpoints in a single day through the app</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Hit or got close to daily pace (8 TPs/day) by end of week</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">End-of-day review: checked Hub + Route Sheet + Alerts</div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🔄</span> Pipeline Tools</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Created a consultation from a real or test lead</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Generated a proposal from the consultation</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Created a dispatch linked to the consultation</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Logged a referral in the Referral Tracker</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Scheduled a meeting through the platform</div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🛡️</span> Compliance & Alerts</div>
+        <div class="checklist">
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Intentionally triggered a compliance block (left a field empty)</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Checked your alerts after logging a touchpoint</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Marked alerts as read</div></div>
+          <div class="cl-item"><div class="cl-box" onclick="toggleCheck(this)">✓</div><div class="cl-text">Confirmed Dan received the alert on his end</div></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title"><span class="ico">🐛</span> Bug & Friction Log</div>
+        <p style="margin-bottom:10px">Found something that doesn't work right? Note it here or message Brandon directly.</p>
+        <ul>
+          <li>What screen were you on?</li>
+          <li>What did you tap / try to do?</li>
+          <li>What happened vs. what you expected?</li>
+          <li>What device were you on (phone/tablet/desktop)?</li>
+        </ul>
+      </div>
+
+      <div class="ok-box">
+        <strong>You're ready.</strong> The platform is live, the data is real, and Dan is watching. Go run your week through the Command Center and make it second nature. If something feels off — that's what beta testing is for. Log it, flag it, we'll fix it.
+      </div>
+    `
+  },
+];
+
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDER ENGINE
+// ═══════════════════════════════════════════════════════════════════
+var current = 0;
+var completed = {};
+
+function buildNav(){
+  var nav = document.getElementById('leftNav');
+  var html = '';
+  var lessonIdx = 0;
+  SECTIONS.forEach(function(sec, si){
+    html += '<div class="ln-section">' + sec.icon + ' ' + sec.label + '</div>';
+    LESSONS.forEach(function(les, li){
+      if(les.section !== si) return;
+      var cls = li === current ? 'active' : (completed[li] ? 'done' : '');
+      html += '<div class="ln-item ' + cls + '" onclick="goTo(' + li + ')">' +
+        '<div class="ln-ico">' + (completed[li] ? '✓' : '○') + '</div>' +
+        '<div class="ln-label">' + les.title.slice(0, 26) + (les.title.length > 26 ? '…' : '') + '</div>' +
+        '</div>';
+    });
+  });
+  nav.innerHTML = html;
+}
+
+function renderLesson(){
+  var les = LESSONS[current];
+  var main = document.getElementById('mainContent');
+  var prev = current > 0;
+  var next = current < LESSONS.length - 1;
+
+  main.innerHTML =
+    '<div class="lesson active">' +
+      '<div class="lesson-eyebrow">' + les.eyebrow + '</div>' +
+      '<div class="lesson-title">' + les.title + '</div>' +
+      les.body +
+      '<div class="nav-footer">' +
+        '<button class="nav-btn prev" ' + (prev ? 'onclick="goTo('+(current-1)+')"' : 'disabled') + '>← Previous</button>' +
+        '<button class="nav-btn next" ' + (next ? 'onclick="goTo('+(current+1)+')"' : 'onclick="finish()"') + '>' +
+          (next ? 'Next →' : '✓ Complete') +
+        '</button>' +
+      '</div>' +
+    '</div>';
+
+  // Scroll to top
+  main.scrollTop = 0;
+}
+
+function updateProgress(){
+  var done = Object.keys(completed).length;
+  var total = LESSONS.length;
+  var pct = Math.round((done / total) * 100);
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progPct').textContent = pct + '%';
+}
+
+function goTo(idx){
+  if(idx < 0 || idx >= LESSONS.length) return;
+  // Mark current as done when moving forward
+  if(idx > current) completed[current] = true;
+  current = idx;
+  buildNav();
+  renderLesson();
+  updateProgress();
+}
+
+function finish(){
+  completed[current] = true;
+  updateProgress();
+  buildNav();
+  var main = document.getElementById('mainContent');
+  main.innerHTML =
+    '<div class="lesson active" style="text-align:center;padding-top:60px">' +
+      '<div style="font-size:48px;margin-bottom:16px">🏆</div>' +
+      '<div class="lesson-title" style="text-align:center;margin-bottom:12px">Beta Testing Guide Complete</div>' +
+      '<div class="lesson-lead" style="text-align:center;max-width:500px;margin:0 auto 24px">' +
+        'You\'ve walked through every workflow. Now go run your week through the platform — every touchpoint, every consultation, every dispatch. Make it muscle memory.' +
+      '</div>' +
+      '<div class="ok-box" style="max-width:400px;margin:0 auto;text-align:left">' +
+        '<strong>Your mission this week:</strong><br>' +
+        '• Log all touchpoints through the app (goal: 40)<br>' +
+        '• Run at least one full consultation → proposal → dispatch pipeline<br>' +
+        '• Do the 5-minute end-of-day review every evening<br>' +
+        '• Flag any bugs or friction points to Brandon' +
+      '</div>' +
+    '</div>';
+  main.scrollTop = 0;
+}
+
+function toggleCheck(el){
+  el.classList.toggle('checked');
+}
+
+// ── INIT ──
+buildNav();
+renderLesson();
+updateProgress();
+</script>
+</body>
+</html>

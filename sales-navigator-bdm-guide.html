@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Navigator BDM Guide — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;
+  --gold:#E8B000;--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-lt:#93C5FD;
+  --amber:#D97706;--amber-lt:#FCD34D;
+  --red:#EF4444;--red-lt:#FCA5A5;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+
+/* ── Gold bar ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-lt) 50%,var(--gold))}
+
+/* ── Header ── */
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+
+/* ── Wrap ── */
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── Hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'SN';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none;user-select:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:640px;line-height:1.7}
+
+/* ── Sections ── */
+.section{margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+
+/* ── Cards ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.card-title.gold{color:var(--gold)}
+.card-title.blue{color:var(--blue-lt)}
+.card-title.green{color:var(--green-lt)}
+.card-title.amber{color:var(--amber-lt)}
+.card-title.purple{color:var(--purple-lt)}
+
+/* ── Geo badges ── */
+.geo-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.geo-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.geo-il{background:rgba(232,176,0,.12);color:var(--gold);border:1px solid rgba(232,176,0,.3)}
+.geo-wi{background:rgba(59,130,246,.12);color:var(--blue-lt);border:1px solid rgba(59,130,246,.25)}
+
+/* ── Bool operator chips ── */
+.bool-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bool-chip{display:inline-block;padding:4px 12px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;letter-spacing:.5px}
+.bool-and{background:rgba(61,138,90,.15);color:var(--green-lt);border:1px solid rgba(61,138,90,.3)}
+.bool-or{background:rgba(59,130,246,.12);color:var(--blue-lt);border:1px solid rgba(59,130,246,.25)}
+.bool-not{background:rgba(239,68,68,.12);color:var(--red-lt);border:1px solid rgba(239,68,68,.2)}
+.bool-quote{background:rgba(232,176,0,.1);color:var(--gold-lt);border:1px solid rgba(232,176,0,.25)}
+.bool-paren{background:rgba(139,92,246,.12);color:var(--purple-lt);border:1px solid rgba(139,92,246,.25)}
+.bool-desc{font-size:11px;color:var(--text3);margin-left:4px;font-weight:400;font-family:'Barlow',sans-serif;letter-spacing:0}
+
+/* ── Code blocks ── */
+.code-block{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:8px;font-family:'Courier New',Courier,monospace;font-size:11px;color:#A8E6CF;line-height:1.7;word-break:break-word}
+.code-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+
+/* ── Filter row (inline tags) ── */
+.filter-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.filter-tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;background:var(--card2);color:var(--text2);border:1px solid var(--border)}
+
+/* ── Segment cards ── */
+.seg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.seg-card{background:var(--card);border-radius:10px;padding:18px 20px;border:1px solid var(--border);border-top:3px solid}
+.seg-card.gold{border-top-color:var(--gold)}
+.seg-card.blue{border-top-color:var(--blue)}
+.seg-card.green{border-top-color:var(--green)}
+.seg-card.purple{border-top-color:var(--purple)}
+.seg-label{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.seg-label.gold{color:var(--gold)}
+.seg-label.blue{color:var(--blue-lt)}
+.seg-label.green{color:var(--green-lt)}
+.seg-label.purple{color:var(--purple-lt)}
+.seg-sub{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin:8px 0 4px}
+
+/* ── Tips list ── */
+.tips-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tips-list li{display:flex;gap:10px;font-size:13px;color:var(--text2);padding:8px 12px;background:var(--card2);border-radius:6px;align-items:flex-start}
+.tip-icon{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.25);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--gold);font-family:'Barlow Condensed',sans-serif;margin-top:1px}
+
+/* ── Subject line grid ── */
+.subj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.subj-card{background:var(--card2);border-radius:7px;padding:10px 12px}
+.subj-seg{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.subj-line{font-size:12px;color:var(--text);font-style:italic}
+
+/* ── Message templates ── */
+.msg-wrap{display:flex;flex-direction:column;gap:10px}
+.msg-card{background:var(--card2);border-radius:8px;padding:14px 16px;border-left:3px solid}
+.msg-card.gold{border-left-color:var(--gold)}
+.msg-card.blue{border-left-color:var(--blue)}
+.msg-card.green{border-left-color:var(--green)}
+.msg-card.purple{border-left-color:var(--purple)}
+.msg-seg{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.msg-seg.gold{color:var(--gold)}
+.msg-seg.blue{color:var(--blue-lt)}
+.msg-seg.green{color:var(--green-lt)}
+.msg-seg.purple{color:var(--purple-lt)}
+.msg-text{font-size:12px;color:var(--text2);line-height:1.75}
+
+/* ── Cadence steps ── */
+.cadence-row{display:flex;gap:0;margin-bottom:10px;align-items:stretch}
+.cad-day{background:var(--gold);color:var(--navy);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;padding:10px 14px;border-radius:6px 0 0 6px;min-width:70px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cad-action{flex:1;background:var(--card2);border:1px solid var(--border);border-left:none;border-radius:0;padding:10px 14px;font-size:12px;color:var(--text2)}
+.cad-action strong{color:var(--text);display:block;margin-bottom:2px;font-size:13px}
+.cad-arrow{background:var(--card2);border:1px solid var(--border);border-left:none;border-radius:0 6px 6px 0;padding:10px 12px;display:flex;align-items:center;font-size:16px;color:var(--border)}
+
+/* ── Saved search table ── */
+.data-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.data-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.data-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.45);color:var(--text2);vertical-align:top}
+.data-tbl tr:last-child td{border-bottom:none}
+.seg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.seg-dot.gold{background:var(--gold)}
+.seg-dot.blue{background:var(--blue)}
+.seg-dot.green{background:var(--green)}
+.seg-dot.purple{background:var(--purple)}
+.freq-badge{display:inline-block;padding:1px 7px;border-radius:3px;font-size:9px;font-weight:700;text-transform:uppercase;background:rgba(61,138,90,.12);color:var(--green-lt)}
+
+/* ── Alert cards ── */
+.alert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alert-card{background:var(--card2);border-radius:8px;padding:12px 14px}
+.alert-type{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.alert-action{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* ── Week calendar ── */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.day-col{border-radius:8px;padding:14px 12px;border-top:3px solid}
+.day-col.gold{background:rgba(232,176,0,.05);border-top-color:var(--gold)}
+.day-col.blue{background:rgba(59,130,246,.05);border-top-color:var(--blue)}
+.day-col.green{background:rgba(61,138,90,.05);border-top-color:var(--green)}
+.day-col.amber{background:rgba(217,119,6,.05);border-top-color:var(--amber)}
+.day-col.purple{background:rgba(139,92,246,.05);border-top-color:var(--purple)}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;margin-bottom:2px}
+.day-col.gold .day-name{color:var(--gold)}
+.day-col.blue .day-name{color:var(--blue-lt)}
+.day-col.green .day-name{color:var(--green-lt)}
+.day-col.amber .day-name{color:var(--amber-lt)}
+.day-col.purple .day-name{color:var(--purple-lt)}
+.day-tasks{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.day-task{font-size:10px;color:var(--text2);padding:4px 0;border-bottom:1px solid rgba(42,53,80,.4);line-height:1.4}
+.day-task:last-child{border-bottom:none}
+
+/* ── Activity strip ── */
+.activity-strip{display:flex;gap:0;margin-top:14px}
+.act-block{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--border);background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.act-block:first-child{border-left:1px solid var(--border);border-radius:8px 0 0 8px}
+.act-block:last-child{border-right:1px solid var(--border);border-radius:0 8px 8px 0}
+.act-n{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1}
+.act-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px}
+
+/* ── Pipeline flow ── */
+.pipeline{display:flex;align-items:center;gap:0;margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto}
+.pipe-step{flex:1;min-width:100px;background:var(--card2);border:1px solid var(--border);padding:12px 10px;text-align:center}
+.pipe-step:first-child{border-radius:8px 0 0 8px}
+.pipe-step:last-child{border-radius:0 8px 8px 0}
+.pipe-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:var(--text3);margin-bottom:4px}
+.pipe-action{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--gold);line-height:1.1}
+.pipe-tool{font-size:9px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.pipe-arrow{font-size:18px;color:var(--border);flex-shrink:0;padding:0 4px}
+
+/* ── Data flow table ── */
+.flow-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.flow-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.flow-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.4);color:var(--text2);vertical-align:top}
+.flow-tbl tr:last-child td{border-bottom:none}
+.sys-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;text-transform:uppercase}
+.sys-sn{background:rgba(59,130,246,.12);color:var(--blue-lt)}
+.sys-lx{background:rgba(61,138,90,.12);color:var(--green-lt)}
+.sys-cc{background:rgba(232,176,0,.1);color:var(--gold)}
+
+/* ── Quick-ref settings card ── */
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.setting-row{background:var(--card2);border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.setting-label{font-size:11px;color:var(--text2)}
+.setting-val{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold)}
+
+/* ── Callout ── */
+.callout{display:flex;gap:14px;background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout-icon{font-size:18px;flex-shrink:0}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+
+/* ── Section label ── */
+.sub-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin:14px 0 8px}
+
+/* ── Footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .header{padding:12px 20px}
+  .wrap{padding:24px 16px}
+  .hero{padding:24px 20px}
+  .hero-title{font-size:28px}
+  .seg-grid{grid-template-columns:1fr}
+  .subj-grid{grid-template-columns:1fr}
+  .alert-grid{grid-template-columns:repeat(2,1fr)}
+  .week-grid{grid-template-columns:1fr 1fr}
+  .activity-strip{flex-wrap:wrap}
+  .act-block{min-width:50%;border-radius:0}
+  .pipeline{flex-wrap:wrap}
+  .pipe-arrow{display:none}
+  .pipe-step{min-width:80px;border-radius:6px;margin-bottom:4px}
+  .settings-grid{grid-template-columns:1fr}
+  .cadence-row{flex-wrap:wrap}
+  .cad-arrow{display:none}
+  .data-tbl{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- Gold bar -->
+<div class="gold-bar"></div>
+
+<!-- Header -->
+<div class="header">
+  <div class="brand">SM KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">Sales Navigator BDM Guide</div>
+</div>
+
+<!-- Main content -->
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Advanced Prospecting · April 2026</div>
+    <div class="hero-title"><span>Sales Navigator</span> BDM Guide</div>
+    <div class="hero-sub">Advanced LinkedIn Sales Navigator strategies for BDMs — Boolean search, segment targeting, InMail playbooks, and integration with the touchpoint pipeline.</div>
+  </div>
+
+  <!-- ═══ SECTION 01 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Advanced Search — Boolean, Geography &amp; Filters</span>
+    </div>
+
+    <!-- Boolean operators -->
+    <div class="card">
+      <div class="card-title gold">Boolean Operators</div>
+      <div class="bool-grid">
+        <div><span class="bool-chip bool-and">AND</span><span class="bool-desc">Both terms must appear — narrows results</span></div>
+        <div><span class="bool-chip bool-or">OR</span><span class="bool-desc">Either term — broadens results</span></div>
+        <div><span class="bool-chip bool-not">NOT</span><span class="bool-desc">Excludes the following term entirely</span></div>
+        <div><span class="bool-chip bool-quote">" "</span><span class="bool-desc">Quotes — exact phrase match</span></div>
+        <div><span class="bool-chip bool-paren">( )</span><span class="bool-desc">Parentheses — group expressions logically</span></div>
+      </div>
+      <div class="callout">
+        <div class="callout-icon">💡</div>
+        <div class="callout-text"><strong>Pro tip:</strong> Always capitalize AND, OR, NOT — Sales Navigator treats them as operators only when uppercase. Combine parentheses with OR to build wide nets, then layer AND to precision-target roles and geography.</div>
+      </div>
+    </div>
+
+    <!-- Territory -->
+    <div class="card">
+      <div class="card-title gold">Territory Counties</div>
+      <div class="geo-row">
+        <div class="geo-badge geo-il">🏛 Lake, IL</div>
+        <div class="geo-badge geo-il">🏛 McHenry, IL</div>
+        <div class="geo-badge geo-il">🏛 Kane, IL</div>
+        <div class="geo-badge geo-wi">🏛 Kenosha, WI</div>
+        <div class="geo-badge geo-wi">🏛 Racine, WI</div>
+        <div class="geo-badge geo-wi">🏛 Milwaukee, WI</div>
+      </div>
+      <p style="font-size:12px;color:var(--text3);">Use Sales Navigator's Geography filter → set to "County" level for precision. Stack IL and WI counties in separate saved searches to manage alert volume.</p>
+    </div>
+
+    <!-- Filter types -->
+    <div class="card">
+      <div class="card-title gold">Key Filter Types</div>
+      <div class="sub-label">Industry Filters</div>
+      <div class="filter-row">
+        <span class="filter-tag">Real Estate</span>
+        <span class="filter-tag">Insurance</span>
+        <span class="filter-tag">Property Management</span>
+        <span class="filter-tag">Construction</span>
+        <span class="filter-tag">Facilities Services</span>
+      </div>
+      <div class="sub-label">Title Filters</div>
+      <div class="filter-row">
+        <span class="filter-tag">Agent</span>
+        <span class="filter-tag">Broker</span>
+        <span class="filter-tag">Adjuster</span>
+        <span class="filter-tag">Property Manager</span>
+        <span class="filter-tag">Contractor</span>
+        <span class="filter-tag">Owner</span>
+      </div>
+      <div class="sub-label">Company Size Filters</div>
+      <div class="filter-row">
+        <span class="filter-tag">Self-employed (1)</span>
+        <span class="filter-tag">2–10 employees</span>
+        <span class="filter-tag">11–50 employees</span>
+        <span class="filter-tag">51–200 employees</span>
+      </div>
+    </div>
+
+    <!-- Master search strings -->
+    <div class="card">
+      <div class="card-title gold">Master Search String Examples</div>
+
+      <div class="code-label">Real Estate Agents — Lake/McHenry/Crystal Lake</div>
+      <div class="code-block">("real estate agent" OR "realtor" OR "broker") AND ("Lake County" OR "McHenry" OR "Crystal Lake")</div>
+
+      <div style="margin-top:14px;"></div>
+      <div class="code-label">Real Estate Agents — Kenosha/Racine/Milwaukee</div>
+      <div class="code-block">("real estate agent" OR "realtor" OR "broker") AND ("Kenosha" OR "Racine" OR "Milwaukee")</div>
+
+      <div style="margin-top:14px;"></div>
+      <div class="code-label">Property Managers — IL/WI Statewide</div>
+      <div class="code-block">("property manager" OR "property management" OR "HOA") AND (Illinois OR Wisconsin)</div>
+
+      <div style="margin-top:14px;"></div>
+      <div class="code-label">Insurance Agents — Exclude Life Insurance</div>
+      <div class="code-block">("insurance agent" OR "claims adjuster") AND NOT "life insurance"</div>
+
+      <div style="margin-top:14px;"></div>
+      <div class="code-label">Insurance Agents — Kenosha/Racine/Milwaukee</div>
+      <div class="code-block">("insurance agent" OR "claims adjuster") AND (Kenosha OR Racine OR Milwaukee)</div>
+
+      <div style="margin-top:14px;"></div>
+      <div class="code-label">Real Estate Agents — Kenosha/Racine/Milwaukee (Broad)</div>
+      <div class="code-block">("real estate agent" OR "realtor") AND ("Kenosha" OR "Racine" OR "Milwaukee")</div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 02 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">02</span>
+      <span class="sec-title">The 4 Target Segments</span>
+    </div>
+
+    <div class="seg-grid">
+
+      <!-- Insurance -->
+      <div class="seg-card gold">
+        <div class="seg-label gold">Insurance Agents</div>
+        <div class="sub-label">Company Filters</div>
+        <div class="filter-row">
+          <span class="filter-tag">State Farm</span>
+          <span class="filter-tag">Allstate</span>
+          <span class="filter-tag">Farmers</span>
+          <span class="filter-tag">Erie Insurance</span>
+          <span class="filter-tag">Independent Agents</span>
+        </div>
+        <div class="sub-label">Title Keywords</div>
+        <div class="filter-row">
+          <span class="filter-tag">Insurance Agent</span>
+          <span class="filter-tag">Claims Adjuster</span>
+          <span class="filter-tag">Claims Rep</span>
+          <span class="filter-tag">Field Inspector</span>
+        </div>
+        <div class="sub-label">Quick Search String</div>
+        <div class="code-block">("insurance agent" OR "claims adjuster") AND (Lake OR McHenry OR Kenosha)</div>
+      </div>
+
+      <!-- Real Estate -->
+      <div class="seg-card blue">
+        <div class="seg-label blue">Real Estate Agents</div>
+        <div class="sub-label">Company Filters</div>
+        <div class="filter-row">
+          <span class="filter-tag">Baird &amp; Warner</span>
+          <span class="filter-tag">Coldwell Banker</span>
+          <span class="filter-tag">RE/MAX</span>
+          <span class="filter-tag">@properties</span>
+          <span class="filter-tag">Keller Williams</span>
+        </div>
+        <div class="sub-label">Title Keywords</div>
+        <div class="filter-row">
+          <span class="filter-tag">Real Estate Agent</span>
+          <span class="filter-tag">Realtor</span>
+          <span class="filter-tag">Listing Agent</span>
+          <span class="filter-tag">Broker</span>
+        </div>
+        <div class="sub-label">Quick Search String</div>
+        <div class="code-block">("real estate agent" OR "realtor") AND ("Lake County" OR "McHenry" OR "Kane")</div>
+      </div>
+
+      <!-- Property Managers -->
+      <div class="seg-card green">
+        <div class="seg-label green">Property Managers</div>
+        <div class="sub-label">Company Filters</div>
+        <div class="filter-row">
+          <span class="filter-tag">Marc Realty</span>
+          <span class="filter-tag">CBRE</span>
+          <span class="filter-tag">Greystar</span>
+          <span class="filter-tag">Local PM firms</span>
+          <span class="filter-tag">HOA Boards</span>
+        </div>
+        <div class="sub-label">Title Keywords</div>
+        <div class="filter-row">
+          <span class="filter-tag">Property Manager</span>
+          <span class="filter-tag">HOA Manager</span>
+          <span class="filter-tag">Building Manager</span>
+          <span class="filter-tag">Facilities Director</span>
+        </div>
+        <div class="sub-label">Quick Search String</div>
+        <div class="code-block">("property manager" OR "HOA" OR "building manager") AND (Illinois OR Wisconsin)</div>
+      </div>
+
+      <!-- Contractors -->
+      <div class="seg-card purple">
+        <div class="seg-label purple">Contractors</div>
+        <div class="sub-label">Company Filters</div>
+        <div class="filter-row">
+          <span class="filter-tag">Plumbing cos.</span>
+          <span class="filter-tag">Roofing firms</span>
+          <span class="filter-tag">GC / Remodelers</span>
+          <span class="filter-tag">HVAC companies</span>
+          <span class="filter-tag">Restoration subs</span>
+        </div>
+        <div class="sub-label">Title Keywords</div>
+        <div class="filter-row">
+          <span class="filter-tag">General Contractor</span>
+          <span class="filter-tag">Owner / Operator</span>
+          <span class="filter-tag">Project Manager</span>
+          <span class="filter-tag">Estimator</span>
+        </div>
+        <div class="sub-label">Quick Search String</div>
+        <div class="code-block">("general contractor" OR "roofer" OR "plumber" OR "HVAC") AND (Illinois OR Wisconsin)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 03 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">03</span>
+      <span class="sec-title">InMail Playbook — 50 Credits/Month</span>
+    </div>
+
+    <!-- Best practices -->
+    <div class="card">
+      <div class="card-title gold">6 InMail Best Practices</div>
+      <ul class="tips-list">
+        <li><div class="tip-icon">1</div>Keep messages under 300 characters — shorter InMails have measurably higher response rates on LinkedIn.</li>
+        <li><div class="tip-icon">2</div>Personalize every send — reference their company name, a recent post, or a mutual connection. Generic blasts waste credits.</li>
+        <li><div class="tip-icon">3</div>No attachments — links or files reduce deliverability and look spammy. Drive conversation first, share assets later.</li>
+        <li><div class="tip-icon">4</div>Use a clear, single CTA — one ask per message: a 15-minute call, a coffee, a question. Multiple asks create zero action.</li>
+        <li><div class="tip-icon">5</div>Frame as a partner, not a vendor — SM KWIK is a capacity extension, not a sales pitch. Lead with their pain, not your service.</li>
+        <li><div class="tip-icon">6</div>Send Tuesday–Thursday 8am–11am local time — highest InMail open windows per LinkedIn data.</li>
+      </ul>
+    </div>
+
+    <!-- Subject lines -->
+    <div class="card">
+      <div class="card-title gold">Subject Line Formulas by Segment</div>
+      <div class="subj-grid">
+        <div class="subj-card">
+          <div class="subj-seg">Insurance</div>
+          <div class="subj-line">"Quick question re: your water/fire claims referrals"</div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-seg">Real Estate</div>
+          <div class="subj-line">"Helping [City] agents close faster on restoration"</div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-seg">Property Managers</div>
+          <div class="subj-line">"24hr emergency restoration for your portfolio"</div>
+        </div>
+        <div class="subj-card">
+          <div class="subj-seg">Contractors</div>
+          <div class="subj-line">"Sub-referral partnership — restoration overflow"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message templates -->
+    <div class="card">
+      <div class="card-title gold">Full Message Templates</div>
+      <div class="msg-wrap">
+
+        <div class="msg-card gold">
+          <div class="msg-seg gold">Insurance Agents — IL</div>
+          <div class="msg-text">Hi [Name] — I work with SM KWIK Restore covering Lake/McHenry/Kenosha counties. We specialize in 24-hour water, fire, and mold emergency response for your policyholders. A lot of agents in the area refer us because we document everything to support the claim — no friction for your adjusters. Would a quick call to explore a referral arrangement make sense?</div>
+        </div>
+
+        <div class="msg-card gold">
+          <div class="msg-seg gold">Insurance Agents — WI</div>
+          <div class="msg-text">Hi [Name] — I work with SM KWIK Restore covering Kenosha/Racine/Milwaukee counties. We specialize in 24-hour water, fire, and mold emergency response for your policyholders. We document every loss to support the claim seamlessly — no friction for your adjusters. Would a quick call to explore a referral arrangement make sense?</div>
+        </div>
+
+        <div class="msg-card blue">
+          <div class="msg-seg blue">Real Estate Agents — IL</div>
+          <div class="msg-text">Hi [Name] — congrats on the [area] listings. I'm with SM KWIK Restore — when a deal hits a water or mold issue, we move fast (24 hrs) so closings stay on track. Several Baird &amp; Warner and RE/MAX agents in Lake County keep our number handy for exactly that reason. Worth a 15-minute intro call?</div>
+        </div>
+
+        <div class="msg-card blue">
+          <div class="msg-seg blue">Real Estate Agents — WI</div>
+          <div class="msg-text">Hi [Name] — congrats on the [area] listings. I'm with SM KWIK Restore serving SE Wisconsin — when a deal hits a water or mold issue, we move fast (24 hrs) so closings stay on track. Several Shorewest and Coldwell Banker agents across Kenosha and Racine counties keep our number handy for exactly that reason. Worth a 15-minute intro call?</div>
+        </div>
+
+        <div class="msg-card green">
+          <div class="msg-seg green">Property Managers</div>
+          <div class="msg-text">Hi [Name] — managing a portfolio means emergencies happen at 2am. SM KWIK Restore provides 24/7 emergency water, fire, and mold response across your IL/WI properties. We work directly with your insurance carrier and provide full documentation. Happy to set up a quick call and get you our emergency line for your on-call team.</div>
+        </div>
+
+        <div class="msg-card purple">
+          <div class="msg-seg purple">Contractors</div>
+          <div class="msg-text">Hi [Name] — I'm [Your Name] with SM KWIK Restore. When jobs come in that need extraction, drying, or mold remediation beyond your scope, we'd love to be your go-to sub. We stay out of your customer relationship and document everything for the insurance carrier. Open to a quick intro call to see if there's a fit?</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Follow-up cadence -->
+    <div class="card">
+      <div class="card-title gold">4-Step Follow-Up Cadence</div>
+      <div class="cadence-row">
+        <div class="cad-day">Day 1</div>
+        <div class="cad-action"><strong>Send InMail</strong>Personalized message using template above. Spend 2 min reviewing their profile first.</div>
+        <div class="cad-arrow">›</div>
+      </div>
+      <div class="cadence-row">
+        <div class="cad-day">Day 3</div>
+        <div class="cad-action"><strong>Connection Request</strong>Send a short personalized note — reference the InMail. Keep it warm, no pitch.</div>
+        <div class="cad-arrow">›</div>
+      </div>
+      <div class="cadence-row">
+        <div class="cad-day">Day 7</div>
+        <div class="cad-action"><strong>Engage Their Content</strong>Like or comment on a recent post. A genuine comment drives profile visibility and goodwill.</div>
+        <div class="cad-arrow">›</div>
+      </div>
+      <div class="cadence-row">
+        <div class="cad-day">Day 14</div>
+        <div class="cad-action"><strong>Second InMail (if no reply)</strong>Brief follow-up: "Wanted to circle back — still happy to connect if timing is right." Then pause.</div>
+        <div class="cad-arrow">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 04 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Lead Lists &amp; Alerts</span>
+    </div>
+
+    <!-- Saved searches -->
+    <div class="card">
+      <div class="card-title gold">Saved Search Configurations</div>
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th>Search Name</th>
+            <th>Filters</th>
+            <th>Segment</th>
+            <th>Update Freq.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text)">IL Insurance – Lake/McHenry</td>
+            <td>Industry: Insurance · County: Lake, McHenry · Size: 1–50</td>
+            <td><span class="seg-dot gold"></span>Insurance</td>
+            <td><span class="freq-badge">Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">WI Insurance – Kenosha/Racine/Milwaukee</td>
+            <td>Industry: Insurance · County: Kenosha, Racine, Milwaukee · Size: 1–50</td>
+            <td><span class="seg-dot gold"></span>Insurance</td>
+            <td><span class="freq-badge">Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">IL Real Estate – All Counties</td>
+            <td>Industry: Real Estate · Counties: Lake, McHenry, Kane · Title: Agent/Broker</td>
+            <td><span class="seg-dot blue"></span>Real Estate</td>
+            <td><span class="freq-badge">Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">WI Real Estate – Kenosha/Racine/Milwaukee</td>
+            <td>Industry: Real Estate · Counties: Kenosha, Racine, Milwaukee · Title: Agent/Broker</td>
+            <td><span class="seg-dot blue"></span>Real Estate</td>
+            <td><span class="freq-badge">Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Property Mgrs – IL+WI</td>
+            <td>Industry: Property Mgmt · State: IL + WI · Title: Manager/Director</td>
+            <td><span class="seg-dot green"></span>Prop. Mgmt</td>
+            <td><span class="freq-badge">Bi-Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Contractors – IL Restoration</td>
+            <td>Industry: Construction · County: Lake, McHenry, Kane · Size: 1–50</td>
+            <td><span class="seg-dot purple"></span>Contractors</td>
+            <td><span class="freq-badge">Bi-Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">WI Contractors – Kenosha/Racine/Milwaukee</td>
+            <td>Industry: Construction · County: Kenosha, Racine, Milwaukee · Size: 1–50</td>
+            <td><span class="seg-dot purple"></span>Contractors</td>
+            <td><span class="freq-badge">Bi-Weekly</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Milwaukee Metro Mixed</td>
+            <td>Industry: Insurance + Real Estate · County: Milwaukee · All sizes</td>
+            <td><span class="seg-dot blue"></span><span class="seg-dot gold" style="margin-left:2px"></span>Mixed</td>
+            <td><span class="freq-badge">Monthly</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Lead list build -->
+    <div class="card">
+      <div class="card-title gold">Lead List Build Instructions</div>
+      <ul class="tips-list">
+        <li><div class="tip-icon">1</div>Run each saved search → select up to 25 top prospects → click "Save to List" and name the list by segment + territory (e.g., "Insurance – Lake IL").</li>
+        <li><div class="tip-icon">2</div>Tier each lead immediately: Tier 1 = warm/referred, Tier 2 = high-fit cold, Tier 3 = awareness-only. Add a note in the lead record.</li>
+        <li><div class="tip-icon">3</div>Keep lists under 150 total — quality over quantity. Archive leads that don't engage after 3 cadence touches.</li>
+        <li><div class="tip-icon">4</div>Mirror lead list names in Luxor so every Sales Navigator lead has a matching Luxor contact record.</li>
+      </ul>
+    </div>
+
+    <!-- Alert types -->
+    <div class="card">
+      <div class="card-title gold">6 Alert Types &amp; Actions</div>
+      <div class="alert-grid">
+        <div class="alert-card">
+          <div class="alert-type">Job Change</div>
+          <div class="alert-action">Congratulate + reintroduce SM KWIK. New role = new relationships to build — ideal warm window.</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-type">Promotion</div>
+          <div class="alert-action">Send a brief congrats InMail or comment on their post. Goodwill before any pitch.</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-type">New Post</div>
+          <div class="alert-action">Like and leave a genuine comment. Engagement increases your visibility in their feed.</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-type">Company News</div>
+          <div class="alert-action">Reference the news in your next outreach — shows research, builds credibility.</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-type">New Connection</div>
+          <div class="alert-action">Check if the new connection is someone SM KWIK knows — potential warm intro opportunity.</div>
+        </div>
+        <div class="alert-card">
+          <div class="alert-type">Recommendation Request</div>
+          <div class="alert-action">If you've worked with them, provide one — builds reciprocity and goodwill for future asks.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 05 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Weekly Sales Navigator Ritual</span>
+    </div>
+
+    <!-- Calendar grid -->
+    <div class="card">
+      <div class="card-title gold">5-Day Weekly Calendar</div>
+      <div class="week-grid">
+
+        <div class="day-col gold">
+          <div class="day-name">Monday</div>
+          <div class="day-tasks">
+            <div class="day-task">Review all alerts from weekend</div>
+            <div class="day-task">Note new job changes</div>
+            <div class="day-task">Plan connection requests for the week</div>
+            <div class="day-task">Update lead list tiers</div>
+          </div>
+        </div>
+
+        <div class="day-col blue">
+          <div class="day-name">Tuesday</div>
+          <div class="day-tasks">
+            <div class="day-task">Send 2–3 connection requests</div>
+            <div class="day-task">Personalize each note</div>
+            <div class="day-task">Review new saved search results</div>
+            <div class="day-task">Add top prospects to lead lists</div>
+          </div>
+        </div>
+
+        <div class="day-col green">
+          <div class="day-name">Wednesday</div>
+          <div class="day-tasks">
+            <div class="day-task">Engage 3–5 partner posts</div>
+            <div class="day-task">Leave genuine comments</div>
+            <div class="day-task">Share relevant content</div>
+            <div class="day-task">Check mutual connections</div>
+          </div>
+        </div>
+
+        <div class="day-col amber">
+          <div class="day-name">Thursday</div>
+          <div class="day-tasks">
+            <div class="day-task">Send 1 InMail to new prospect</div>
+            <div class="day-task">Review lead list updates</div>
+            <div class="day-task">Log cadence touches in Luxor</div>
+            <div class="day-task">Day 14 follow-ups if due</div>
+          </div>
+        </div>
+
+        <div class="day-col purple">
+          <div class="day-name">Friday</div>
+          <div class="day-tasks">
+            <div class="day-task">Review weekly metrics</div>
+            <div class="day-task">Update lead lists / archive cold</div>
+            <div class="day-task">Prep route intel for next week</div>
+            <div class="day-task">Flag new Luxor leads</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Activity targets strip -->
+      <div class="activity-strip">
+        <div class="act-block">
+          <div class="act-n">10</div>
+          <div class="act-label">Connections/wk</div>
+        </div>
+        <div class="act-block">
+          <div class="act-n">3</div>
+          <div class="act-label">InMails/wk</div>
+        </div>
+        <div class="act-block">
+          <div class="act-n">5</div>
+          <div class="act-label">Engagements/wk</div>
+        </div>
+        <div class="act-block">
+          <div class="act-n">2</div>
+          <div class="act-label">New Luxor Leads</div>
+        </div>
+        <div class="act-block">
+          <div class="act-n">75</div>
+          <div class="act-label">Min/week total</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 06 ═══ -->
+  <div class="section">
+    <div class="sec-hd">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Integration with Routing</span>
+    </div>
+
+    <!-- Pipeline flow -->
+    <div class="card">
+      <div class="card-title gold">6-Step Pipeline Flow</div>
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-num">Step 1</div>
+          <div class="pipe-action">Find</div>
+          <div class="pipe-tool">Sales Navigator</div>
+        </div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">
+          <div class="pipe-num">Step 2</div>
+          <div class="pipe-action">Warm</div>
+          <div class="pipe-tool">Engage/InMail</div>
+        </div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">
+          <div class="pipe-num">Step 3</div>
+          <div class="pipe-action">Log</div>
+          <div class="pipe-tool">Luxor CRM</div>
+        </div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">
+          <div class="pipe-num">Step 4</div>
+          <div class="pipe-action">Route</div>
+          <div class="pipe-tool">Territory Plan</div>
+        </div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">
+          <div class="pipe-num">Step 5</div>
+          <div class="pipe-action">Touch</div>
+          <div class="pipe-tool">Field Visit</div>
+        </div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">
+          <div class="pipe-num">Step 6</div>
+          <div class="pipe-action">Score</div>
+          <div class="pipe-tool">Tier 1/2/3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Friday prep + field execution -->
+    <div class="card">
+      <div class="card-title gold">Friday Prep → Field Day Execution</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--card2);border-radius:8px;padding:14px 16px;border-left:3px solid var(--purple)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--purple-lt);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Friday Prep (15 min)</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:5px">
+            <li style="font-size:12px;color:var(--text2)">• Pull Mon–Thu route stops from territory plan</li>
+            <li style="font-size:12px;color:var(--text2)">• Cross-reference with Sales Navigator alerts for those contacts</li>
+            <li style="font-size:12px;color:var(--text2)">• Note any recent posts, promotions, or job changes</li>
+            <li style="font-size:12px;color:var(--text2)">• Flag new prospects within drive radius of planned route</li>
+            <li style="font-size:12px;color:var(--text2)">• Queue any InMails to send Monday morning</li>
+          </ul>
+        </div>
+        <div style="background:var(--card2);border-radius:8px;padding:14px 16px;border-left:3px solid var(--gold)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Field Day Execution</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:5px">
+            <li style="font-size:12px;color:var(--text2)">• Reference Sales Navigator notes before each visit</li>
+            <li style="font-size:12px;color:var(--text2)">• Use intel (post, milestone) to open the conversation</li>
+            <li style="font-size:12px;color:var(--text2)">• Log outcome in Luxor immediately after each stop</li>
+            <li style="font-size:12px;color:var(--text2)">• If no contact — send a LinkedIn connection request same day</li>
+            <li style="font-size:12px;color:var(--text2)">• Update tier score in Luxor by end of day</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data flow table -->
+    <div class="card">
+      <div class="card-title gold">SalesNav → Luxor → Command Center Data Flow</div>
+      <table class="flow-tbl">
+        <thead>
+          <tr>
+            <th>Data Point</th>
+            <th>Source</th>
+            <th>Action in Luxor</th>
+            <th>Command Center Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text)">New lead discovered</td>
+            <td><span class="sys-badge sys-sn">SalesNav</span></td>
+            <td>Create contact, assign segment tag</td>
+            <td>Appears in prospecting queue</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">InMail sent</td>
+            <td><span class="sys-badge sys-sn">SalesNav</span></td>
+            <td>Log touchpoint, date/type/notes</td>
+            <td>Touchpoint counter updates</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Connection accepted</td>
+            <td><span class="sys-badge sys-sn">SalesNav</span></td>
+            <td>Update contact status → "Connected"</td>
+            <td>Moves to warm pipeline</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Job change alert</td>
+            <td><span class="sys-badge sys-sn">SalesNav</span></td>
+            <td>Update title/company, add note</td>
+            <td>Triggers re-engagement task</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Field visit completed</td>
+            <td><span class="sys-badge sys-lx">Luxor</span></td>
+            <td>Log visit, outcome, next step</td>
+            <td>Route report + tier score updates</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Tier promotion (T2→T1)</td>
+            <td><span class="sys-badge sys-lx">Luxor</span></td>
+            <td>Update tier field, notify manager</td>
+            <td>Moves to priority route list</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Referral received</td>
+            <td><span class="sys-badge sys-lx">Luxor</span></td>
+            <td>Log referral source, link contacts</td>
+            <td>Partner score increases</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text)">Weekly metrics snapshot</td>
+            <td><span class="sys-badge sys-cc">Command Ctr</span></td>
+            <td>Pull from Luxor report</td>
+            <td>Dashboard KPI panel refresh</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Quick-ref settings card -->
+    <div class="card">
+      <div class="card-title gold">Quick-Reference Settings Card</div>
+      <div class="settings-grid">
+        <div class="setting-row">
+          <span class="setting-label">InMail Credits / Month</span>
+          <span class="setting-val">50</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Saved Searches (max)</span>
+          <span class="setting-val">50</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Lead Lists (max)</span>
+          <span class="setting-val">Unlimited</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Alert Frequency Setting</span>
+          <span class="setting-val">Weekly</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Profile Views to Review</span>
+          <span class="setting-val">Every Monday</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Geography Filter Level</span>
+          <span class="setting-val">County</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Company Size Filter</span>
+          <span class="setting-val">1–200 emp.</span>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Time per Week</span>
+          <span class="setting-val">~75 min</span>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:14px">
+        <div class="callout-icon">📌</div>
+        <div class="callout-text"><strong>Key reminder:</strong> Every lead found in Sales Navigator must be logged in Luxor within 24 hours. The Command Center pipeline is only as accurate as the data entered. SalesNav is the prospecting engine — Luxor is the record of truth.</div>
+      </div>
+    </div>
+
+  </div><!-- end section 06 -->
+
+</div><!-- end .wrap -->
+
+<!-- Footer -->
+<div class="doc-footer">
+  ServiceMaster KWIK Restore &nbsp;·&nbsp; BDM Command Center &nbsp;·&nbsp; Sales Navigator BDM Guide &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Confidential Internal Use Only
+</div>
+
+</body>
+</html>

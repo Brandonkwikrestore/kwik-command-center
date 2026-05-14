@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 C's of Onboarding — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;
+  --gold:#E8B000;--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-lt:#93C5FD;
+  --amber:#D97706;--red:#EF4444;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+a{color:var(--gold);text-decoration:none}
+
+/* ── STRUCTURE ─────────────────────────────────────── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── HERO ───────────────────────────────────────────── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'5C';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none;user-select:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:620px;line-height:1.7}
+
+/* 5C pill strip */
+.c-strip{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.c-pill{padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border:1px solid}
+.c-pill.red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.c-pill.blue{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3);color:var(--blue-lt)}
+.c-pill.gold{background:rgba(232,176,0,.12);border-color:rgba(232,176,0,.3);color:var(--gold-lt)}
+.c-pill.green{background:rgba(61,138,90,.12);border-color:rgba(61,138,90,.3);color:var(--green-lt)}
+.c-pill.purple{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3);color:var(--purple-lt)}
+
+/* ── SECTIONS ───────────────────────────────────────── */
+.section{margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px;color:var(--gold)}
+.sec-num.red{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#FCA5A5}
+.sec-num.blue{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:var(--blue-lt)}
+.sec-num.gold{background:rgba(232,176,0,.1);border-color:rgba(232,176,0,.3);color:var(--gold)}
+.sec-num.green{background:rgba(61,138,90,.1);border-color:rgba(61,138,90,.3);color:var(--green-lt)}
+.sec-num.purple{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.3);color:var(--purple-lt)}
+.sec-num.quiz{background:rgba(245,204,74,.12);border-color:rgba(245,204,74,.4);color:var(--gold-lt)}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.sec-tag{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-left:auto}
+.tag-red{background:rgba(239,68,68,.15);color:#FCA5A5}
+.tag-blue{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.tag-gold{background:rgba(232,176,0,.15);color:var(--gold-lt)}
+.tag-green{background:rgba(61,138,90,.15);color:var(--green-lt)}
+.tag-purple{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+
+/* ── CARDS ──────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.card2-bg{background:var(--card2)}
+
+/* ── PROGRESS BAR ───────────────────────────────────── */
+.progress-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
+.progress-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--text2)}
+.progress-label strong{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--gold)}
+.progress-bar-bg{background:var(--card2);border-radius:6px;height:10px;overflow:hidden;border:1px solid var(--border)}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--red),#FF6B6B);border-radius:6px;transition:width .4s ease;width:0%}
+.progress-complete .progress-bar-fill{background:linear-gradient(90deg,var(--green),var(--green-lt))}
+
+/* ── CHECKLIST ──────────────────────────────────────── */
+.check-group{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.check-group-hd{padding:12px 16px;background:var(--card2);border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);display:flex;align-items:center;gap:8px}
+.check-group-hd .grp-count{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--text2)}
+.check-item{display:flex;align-items:center;gap:12px;padding:9px 16px;border-bottom:1px solid rgba(42,53,80,.4);cursor:pointer;transition:background .15s}
+.check-item:last-child{border-bottom:none}
+.check-item:hover{background:rgba(42,53,80,.3)}
+.check-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--red);cursor:pointer;flex-shrink:0}
+.check-item.done .check-label{color:var(--text3);text-decoration:line-through}
+.check-label{font-size:13px;color:var(--text2);transition:color .15s}
+
+/* ── KPI STAT BLOCKS ────────────────────────────────── */
+.kpi-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.kpi-block{flex:1;min-width:120px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;text-align:center}
+.kpi-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--blue);line-height:1}
+.kpi-unit{font-size:11px;font-weight:700;color:var(--blue-lt);margin-left:2px}
+.kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px}
+
+/* ── ROUTING TABLE ──────────────────────────────────── */
+.route-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.route-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.route-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2);vertical-align:top}
+.route-tbl tr:last-child td{border-bottom:none}
+.state-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:800;text-transform:uppercase}
+.state-il{background:rgba(59,130,246,.2);color:var(--blue-lt)}
+.state-wi{background:rgba(139,92,246,.2);color:var(--purple-lt)}
+.tp-chip{display:inline-block;background:rgba(232,176,0,.15);color:var(--gold);border-radius:3px;padding:1px 6px;font-size:10px;font-weight:800}
+
+/* ── 90-DAY RAMP ────────────────────────────────────── */
+.ramp-row{display:flex;gap:0;margin-bottom:12px;border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.ramp-phase{flex:1;padding:12px 14px;border-right:1px solid var(--border);background:var(--card2)}
+.ramp-phase:last-child{border-right:none}
+.ramp-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.ramp-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;margin-bottom:4px}
+.ramp-desc{font-size:11px;color:var(--text3);line-height:1.4}
+.phase-chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.ph-shadow{background:rgba(168,184,208,.1);color:var(--text3)}
+.ph-guided{background:rgba(59,130,246,.12);color:var(--blue-lt)}
+.ph-territory{background:rgba(232,176,0,.12);color:var(--gold-lt)}
+.ph-full{background:rgba(61,138,90,.12);color:var(--green-lt)}
+
+/* ── CALLOUT ────────────────────────────────────────── */
+.callout{display:flex;gap:14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout.gold-callout{background:rgba(232,176,0,.06);border-color:rgba(232,176,0,.2)}
+.callout.red-callout{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.2)}
+.callout-icon{font-size:20px;flex-shrink:0}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+.callout-text .b-blue{color:var(--blue-lt)}
+.callout-text .b-red{color:#FCA5A5}
+
+/* ── VALUES GRID ─────────────────────────────────────── */
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.value-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;border-top:3px solid var(--gold)}
+.value-icon{font-size:22px;margin-bottom:6px}
+.value-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.value-desc{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* ── POSITIONING COMPARE ────────────────────────────── */
+.pos-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.pos-card{background:var(--card2);border-radius:8px;padding:16px 18px}
+.pos-card.wrong{border:1px solid rgba(239,68,68,.3)}
+.pos-card.right{border:1px solid rgba(61,138,90,.3)}
+.pos-label{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.pos-label.wrong{color:#FCA5A5}
+.pos-label.right{color:var(--green-lt)}
+.pos-example{font-size:12px;color:var(--text2);font-style:italic;line-height:1.6;padding:10px 12px;border-radius:6px;margin-bottom:8px}
+.pos-card.wrong .pos-example{background:rgba(239,68,68,.08)}
+.pos-card.right .pos-example{background:rgba(61,138,90,.08)}
+.pos-note{font-size:11px;color:var(--text3)}
+
+/* ── TEAM CARDS ─────────────────────────────────────── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.team-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center}
+.team-avatar{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900}
+.av-gold{background:rgba(232,176,0,.2);color:var(--gold);border:2px solid rgba(232,176,0,.4)}
+.av-blue{background:rgba(59,130,246,.2);color:var(--blue-lt);border:2px solid rgba(59,130,246,.4)}
+.av-green{background:rgba(61,138,90,.2);color:var(--green-lt);border:2px solid rgba(61,138,90,.4)}
+.team-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:2px}
+.team-role{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:8px}
+.team-territory{font-size:11px;color:var(--text2);margin-bottom:6px;padding:4px 8px;background:rgba(42,53,80,.5);border-radius:4px}
+.team-contact{font-size:11px;color:var(--text3)}
+
+/* ── PERSON CARDS (Connection) ──────────────────────── */
+.person-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin-bottom:12px;display:flex;gap:20px;align-items:flex-start}
+.person-avatar-lg{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;flex-shrink:0}
+.person-details{flex:1}
+.person-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--text);margin-bottom:2px}
+.person-title{font-size:12px;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.person-meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.meta-chip{font-size:10px;color:var(--text3);background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:2px 8px}
+.meta-chip strong{color:var(--text2)}
+.person-focus{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* ── DEPT GRID ──────────────────────────────────────── */
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.dept-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.dept-name{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--green-lt);margin-bottom:4px}
+.dept-func{font-size:11px;color:var(--text3);margin-bottom:6px;line-height:1.4}
+.dept-interact{font-size:11px;color:var(--text2);line-height:1.4;padding-top:6px;border-top:1px solid var(--border)}
+.dept-interact::before{content:'BDM: ';font-weight:700;color:var(--text3)}
+
+/* ── FIRST WEEK SCHEDULE ────────────────────────────── */
+.week-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.day-col{background:var(--card2);border-radius:8px;padding:12px 10px;border:1px solid var(--border)}
+.day-badge{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--green-lt);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.day-tasks{display:flex;flex-direction:column;gap:4px}
+.day-task{font-size:10px;color:var(--text2);padding:3px 0;line-height:1.4}
+
+/* ── 30/60/90 MILESTONES ────────────────────────────── */
+.milestone-row{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:10px;display:flex;gap:20px;align-items:flex-start}
+.milestone-day{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;line-height:1;flex-shrink:0;min-width:60px}
+.day-30{color:#FCA5A5}
+.day-60{color:var(--blue-lt)}
+.day-90{color:var(--green-lt)}
+.milestone-day span{display:block;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-top:2px}
+.milestone-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.m-chip{font-size:10px;padding:2px 9px;border-radius:10px;font-weight:700}
+.m-red{background:rgba(239,68,68,.12);color:#FCA5A5;border:1px solid rgba(239,68,68,.25)}
+.m-blue{background:rgba(59,130,246,.12);color:var(--blue-lt);border:1px solid rgba(59,130,246,.25)}
+.m-green{background:rgba(61,138,90,.12);color:var(--green-lt);border:1px solid rgba(61,138,90,.25)}
+.m-gold{background:rgba(232,176,0,.12);color:var(--gold-lt);border:1px solid rgba(232,176,0,.25)}
+.m-purple{background:rgba(139,92,246,.12);color:var(--purple-lt);border:1px solid rgba(139,92,246,.25)}
+.milestone-desc{flex:1;font-size:12px;color:var(--text2);line-height:1.6}
+.milestone-title{font-weight:700;color:var(--text);font-size:13px;margin-bottom:4px}
+
+/* ── FAQ ACCORDION ──────────────────────────────────── */
+.faq-list{margin-bottom:16px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden}
+.faq-q{padding:14px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text);transition:background .15s;user-select:none}
+.faq-q:hover{background:rgba(42,53,80,.4)}
+.faq-q .faq-icon{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--purple-lt);transition:transform .25s;flex-shrink:0;margin-left:12px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 16px 14px;font-size:12px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);padding-top:12px}
+.faq-item.open .faq-a{display:block}
+
+/* ── QUIZ ────────────────────────────────────────────── */
+.quiz-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px}
+.quiz-progress-bar-bg{background:var(--card2);border-radius:6px;height:6px;overflow:hidden;margin-bottom:20px;border:1px solid var(--border)}
+.quiz-progress-fill{height:100%;background:var(--gold);border-radius:6px;transition:width .4s ease;width:0%}
+.quiz-q-num{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.quiz-q-text{font-size:15px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.quiz-opt{padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card2);cursor:pointer;font-size:13px;color:var(--text2);transition:all .15s;text-align:left;width:100%;font-family:'Barlow',sans-serif}
+.quiz-opt:hover:not(:disabled){border-color:var(--gold);color:var(--text);background:rgba(232,176,0,.06)}
+.quiz-opt.correct{border-color:var(--green)!important;background:rgba(61,138,90,.15)!important;color:var(--green-lt)!important}
+.quiz-opt.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.15)!important;color:#FCA5A5!important}
+.quiz-opt:disabled{cursor:not-allowed}
+.quiz-explanation{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:6px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:16px;display:none}
+.quiz-explanation.show{display:block}
+.quiz-explanation .exp-label{font-weight:700;color:var(--blue-lt);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center}
+.quiz-nav-right{display:flex;gap:8px}
+.btn{padding:9px 20px;border-radius:6px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .2s;text-transform:uppercase;letter-spacing:.5px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--gold-lt)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--gold);color:var(--text)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── QUIZ SCORE SCREEN ──────────────────────────────── */
+.score-screen{display:none;text-align:center;padding:20px 0}
+.score-big{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;line-height:1;margin-bottom:8px}
+.score-pass{color:var(--green-lt)}
+.score-fail{color:#FCA5A5}
+.score-label{font-size:16px;font-weight:600;margin-bottom:4px}
+.score-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.review-list{text-align:left;margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.review-item{padding:10px 0;border-bottom:1px solid rgba(42,53,80,.4);font-size:12px}
+.review-item:last-child{border-bottom:none}
+.review-q{color:var(--text2);margin-bottom:4px;font-weight:600}
+.review-ans{display:flex;gap:8px;align-items:flex-start}
+.review-tag{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:1px 6px;border-radius:3px;flex-shrink:0;margin-top:2px}
+.rev-correct{background:rgba(61,138,90,.2);color:var(--green-lt)}
+.rev-wrong{background:rgba(239,68,68,.2);color:#FCA5A5}
+.review-ans-text{color:var(--text3)}
+.review-correct-ans{color:var(--green-lt);font-size:11px;margin-top:2px}
+.score-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+
+/* ── LUXOR/LOGGING TABLE ─────────────────────────────── */
+.log-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.log-table th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.log-table td{padding:8px 12px;border-bottom:1px solid rgba(42,53,80,.4);color:var(--text2)}
+.log-table tr:last-child td{border-bottom:none}
+.req-badge{font-size:9px;font-weight:800;text-transform:uppercase;padding:1px 6px;border-radius:3px}
+.req-y{background:rgba(239,68,68,.15);color:#FCA5A5}
+.req-n{background:rgba(106,122,148,.1);color:var(--text3)}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ── TOC NAV ─────────────────────────────────────────── */
+.toc-nav{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toc-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-right:4px;flex-shrink:0}
+.toc-link{font-size:11px;font-weight:600;padding:4px 10px;border-radius:4px;color:var(--text2);background:rgba(42,53,80,.5);border:1px solid var(--border);transition:all .15s;white-space:nowrap}
+.toc-link:hover{color:var(--text);border-color:var(--gold)}
+.toc-link.toc-red:hover{border-color:var(--red)}
+.toc-link.toc-blue:hover{border-color:var(--blue)}
+.toc-link.toc-gold:hover{border-color:var(--gold)}
+.toc-link.toc-green:hover{border-color:var(--green)}
+.toc-link.toc-purple:hover{border-color:var(--purple)}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+@media(max-width:640px){
+  .header{padding:12px 16px;flex-direction:column;gap:6px;text-align:center}
+  .wrap{padding:20px 14px}
+  .hero{padding:24px 20px}
+  .hero::before{font-size:120px}
+  .hero-title{font-size:30px}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:1fr}
+  .dept-grid{grid-template-columns:1fr 1fr}
+  .week-flow{grid-template-columns:1fr 1fr}
+  .pos-compare{grid-template-columns:1fr}
+  .person-card{flex-direction:column}
+  .kpi-row{gap:8px}
+  .kpi-block{min-width:80px}
+  .ramp-row{flex-direction:column}
+  .milestone-row{flex-direction:column;gap:10px}
+  .toc-nav{gap:6px}
+  .quiz-wrap{padding:16px}
+  .score-big{font-size:60px}
+}
+@media(max-width:440px){
+  .dept-grid{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+<div class="header">
+  <div class="brand">ServiceMaster KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">5 C's of Onboarding</div>
+</div>
+
+<div class="wrap">
+
+  <!-- TOC -->
+  <nav class="toc-nav" aria-label="Section navigation">
+    <span class="toc-label">Jump to</span>
+    <a href="#sec-compliance" class="toc-link toc-red">01 Compliance</a>
+    <a href="#sec-clarity" class="toc-link toc-blue">02 Clarity</a>
+    <a href="#sec-culture" class="toc-link toc-gold">03 Culture</a>
+    <a href="#sec-connection" class="toc-link toc-green">04 Connection</a>
+    <a href="#sec-checkback" class="toc-link toc-purple">05 Checkback</a>
+    <a href="#sec-quiz" class="toc-link toc-gold">Knowledge Check</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">New Hire Training · April 2026</div>
+    <div class="hero-title">The <span>5 C's</span> of Onboarding</div>
+    <div class="hero-sub">The structured onboarding framework for new BDMs joining ServiceMaster KWIK Restore — covering Compliance, Clarity, Culture, Connection, and Checkback. Complete all five modules to activate your territory.</div>
+    <div class="c-strip">
+      <span class="c-pill red">01 Compliance</span>
+      <span class="c-pill blue">02 Clarity</span>
+      <span class="c-pill gold">03 Culture</span>
+      <span class="c-pill green">04 Connection</span>
+      <span class="c-pill purple">05 Checkback</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 01 — COMPLIANCE
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-compliance">
+    <div class="sec-hd">
+      <div class="sec-num red">01</div>
+      <div class="sec-title">Compliance</div>
+      <div class="sec-tag tag-red">Required Before Day 1</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-label">
+        <span>Onboarding Checklist Progress</span>
+        <strong><span id="progressCount">0</span> / <span id="progressTotal">0</span> Complete</strong>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="callout red-callout">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-text"><strong class="b-red">All items below are mandatory</strong> before your first territory day. HR must confirm clearance. Incomplete items block Luxor CRM access and company vehicle keys.</div>
+    </div>
+
+    <!-- Group: Background/Screening -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        🔍 Background &amp; Screening
+        <span class="grp-count" id="grp0">0/4</span>
+      </div>
+      <label class="check-item" data-group="0"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Background check submitted &amp; cleared</span></label>
+      <label class="check-item" data-group="0"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Drug screen passed</span></label>
+      <label class="check-item" data-group="0"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">I-9 identity &amp; work eligibility verified</span></label>
+      <label class="check-item" data-group="0"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Direct deposit setup completed with payroll</span></label>
+    </div>
+
+    <!-- Group: Vehicle -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        🚗 Vehicle Requirements
+        <span class="grp-count" id="grp1">0/4</span>
+      </div>
+      <label class="check-item" data-group="1"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Valid driver's license on file (copy submitted)</span></label>
+      <label class="check-item" data-group="1"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Personal vehicle insurance verification (if using own vehicle)</span></label>
+      <label class="check-item" data-group="1"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Company vehicle inspection completed &amp; signed off</span></label>
+      <label class="check-item" data-group="1"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">GPS tracking unit installed &amp; verified active</span></label>
+    </div>
+
+    <!-- Group: SM University -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        🎓 ServiceMaster University
+        <span class="grp-count" id="grp2">0/5</span>
+      </div>
+      <label class="check-item" data-group="2"><input type="checkbox" onchange="updateChecklist()"><span class="check-label"><strong>SM101</strong> — Orientation: Company History &amp; Mission</span></label>
+      <label class="check-item" data-group="2"><input type="checkbox" onchange="updateChecklist()"><span class="check-label"><strong>SM201</strong> — Safety: Workplace &amp; Field Safety Standards</span></label>
+      <label class="check-item" data-group="2"><input type="checkbox" onchange="updateChecklist()"><span class="check-label"><strong>SM301</strong> — Restoration Basics: Services Overview</span></label>
+      <label class="check-item" data-group="2"><input type="checkbox" onchange="updateChecklist()"><span class="check-label"><strong>SM401</strong> — Water Damage: Mitigation &amp; Response</span></label>
+      <label class="check-item" data-group="2"><input type="checkbox" onchange="updateChecklist()"><span class="check-label"><strong>SM510</strong> — Fire &amp; Smoke: Assessment &amp; Remediation</span></label>
+    </div>
+
+    <!-- Group: Policy Acknowledgments -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        📋 Policy Acknowledgments
+        <span class="grp-count" id="grp3">0/5</span>
+      </div>
+      <label class="check-item" data-group="3"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Employee Handbook — read &amp; signed</span></label>
+      <label class="check-item" data-group="3"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Code of Conduct — acknowledged</span></label>
+      <label class="check-item" data-group="3"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Safety Policy — read &amp; signed</span></label>
+      <label class="check-item" data-group="3"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Vehicle Use Policy — acknowledged</span></label>
+      <label class="check-item" data-group="3"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">HIPAA Training — completed &amp; certificate submitted</span></label>
+    </div>
+
+    <!-- Group: Technology Setup -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        💻 Technology Setup
+        <span class="grp-count" id="grp4">0/5</span>
+      </div>
+      <label class="check-item" data-group="4"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Company Gmail account active &amp; 2FA enabled</span></label>
+      <label class="check-item" data-group="4"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Laptop provisioned, enrolled in MDM, apps installed</span></label>
+      <label class="check-item" data-group="4"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Luxor CRM — account created, login tested</span></label>
+      <label class="check-item" data-group="4"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">LinkedIn Sales Navigator license assigned</span></label>
+      <label class="check-item" data-group="4"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">BDM Command Center access — dashboard verified</span></label>
+    </div>
+
+    <!-- Group: Dress Code -->
+    <div class="check-group">
+      <div class="check-group-hd">
+        👔 Dress Code Standards
+        <span class="grp-count" id="grp5">0/4</span>
+      </div>
+      <label class="check-item" data-group="5"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">SM branded polo(s) received — minimum 3</span></label>
+      <label class="check-item" data-group="5"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Khakis or company-approved business casual pants</span></label>
+      <label class="check-item" data-group="5"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Steel-toe boots for all active job site visits</span></label>
+      <label class="check-item" data-group="5"><input type="checkbox" onchange="updateChecklist()"><span class="check-label">Name badge — issued &amp; worn during office visits</span></label>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 02 — CLARITY
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-clarity">
+    <div class="sec-hd">
+      <div class="sec-num blue">02</div>
+      <div class="sec-title">Clarity</div>
+      <div class="sec-tag tag-blue">Role Expectations &amp; KPIs</div>
+    </div>
+
+    <!-- KPI Stat Blocks -->
+    <div class="kpi-row">
+      <div class="kpi-block">
+        <div class="kpi-num">40<span class="kpi-unit">TP</span></div>
+        <div class="kpi-label">Touchpoints Per Week</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-num">5</div>
+        <div class="kpi-label">Counties in Territory</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-num" style="font-size:24px">FRI</div>
+        <div class="kpi-label">Report Deadline — 5:00 PM</div>
+      </div>
+      <div class="kpi-block">
+        <div class="kpi-num">90</div>
+        <div class="kpi-label">Day Ramp Period</div>
+      </div>
+    </div>
+
+    <!-- Routing Table -->
+    <div class="card">
+      <div class="card-title">Territory Routing Structure</div>
+      <table class="route-tbl">
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>Counties</th>
+            <th>Assigned BDM</th>
+            <th>Daily TP Goal</th>
+            <th>Weekly TP Goal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="state-badge state-il">IL</span></td>
+            <td>Lake County</td>
+            <td>Brandon Bynum (B1)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+          <tr>
+            <td><span class="state-badge state-il">IL</span></td>
+            <td>McHenry County</td>
+            <td>Brandon Bynum (B1)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+          <tr>
+            <td><span class="state-badge state-il">IL</span></td>
+            <td>Kane County</td>
+            <td>Brandon Bynum (B1)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+          <tr>
+            <td><span class="state-badge state-wi">WI</span></td>
+            <td>Kenosha County</td>
+            <td>Ben Krejcarek (B2)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+          <tr>
+            <td><span class="state-badge state-wi">WI</span></td>
+            <td>Racine County</td>
+            <td>Ben Krejcarek (B2)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+          <tr>
+            <td><span class="state-badge state-wi">WI</span></td>
+            <td>Milwaukee County</td>
+            <td>Ben Krejcarek (B2)</td>
+            <td><span class="tp-chip">8 TP/day</span></td>
+            <td><span class="tp-chip">40 TP/wk</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Luxor CRM Logging Standards -->
+    <div class="card">
+      <div class="card-title">Luxor CRM Logging Standards</div>
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Required</th>
+            <th>Standard / Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contact Name &amp; Company</td>
+            <td><span class="req-badge req-y">Required</span></td>
+            <td>Full name, business name — no abbreviations</td>
+          </tr>
+          <tr>
+            <td>Touchpoint Type</td>
+            <td><span class="req-badge req-y">Required</span></td>
+            <td>Phone / In-person / Email / Event — select from dropdown</td>
+          </tr>
+          <tr>
+            <td>Log Date &amp; Time</td>
+            <td><span class="req-badge req-y">Required</span></td>
+            <td>Same-day entry — no backdating allowed</td>
+          </tr>
+          <tr>
+            <td>Outcome / Next Step</td>
+            <td><span class="req-badge req-y">Required</span></td>
+            <td>Minimum 1 sentence — what happened, what's next</td>
+          </tr>
+          <tr>
+            <td>Pipeline Stage</td>
+            <td><span class="req-badge req-y">Required</span></td>
+            <td>Prospect → Warm → Active → Referral Partner</td>
+          </tr>
+          <tr>
+            <td>Follow-up Task</td>
+            <td><span class="req-badge req-n">Optional</span></td>
+            <td>Set future task if callback or visit scheduled</td>
+          </tr>
+          <tr>
+            <td>Lead Source</td>
+            <td><span class="req-badge req-n">Optional</span></td>
+            <td>BNI / Cold Call / Referral / Event / LinkedIn</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:8px">
+        <div class="callout-icon">📋</div>
+        <div class="callout-text"><strong>Weekly Reporting Ritual:</strong> Every Friday by 5:00 PM submit your Weekly Activity Report to Dan Falese via email. Include: total TP count, new contacts added, pipeline updates, top 3 active accounts, and any escalation requests.</div>
+      </div>
+    </div>
+
+    <!-- 90-Day Ramp Timeline -->
+    <div class="card">
+      <div class="card-title">90-Day Ramp Timeline</div>
+      <div class="ramp-row">
+        <div class="ramp-phase">
+          <div class="ramp-label">Week 1–2</div>
+          <div class="ramp-title" style="color:var(--text3)"><span class="phase-chip ph-shadow">Shadow Mode</span></div>
+          <div class="ramp-desc" style="margin-top:6px">Ride-alongs with assigned BDM. Observe touchpoints, learn positioning language, map territory. No solo calls yet.</div>
+        </div>
+        <div class="ramp-phase">
+          <div class="ramp-label">Week 3–4</div>
+          <div class="ramp-title" style="color:var(--blue-lt)"><span class="phase-chip ph-guided">Guided Calls</span></div>
+          <div class="ramp-desc" style="margin-top:6px">BDM present but new hire leads conversations. Begin logging independently. Target 20 TP/week. Debrief after each visit.</div>
+        </div>
+        <div class="ramp-phase">
+          <div class="ramp-label">Month 2</div>
+          <div class="ramp-title" style="color:var(--gold-lt)"><span class="phase-chip ph-territory">Territory Mode</span></div>
+          <div class="ramp-desc" style="margin-top:6px">Solo routing begins. Build pipeline. Target 30 TP/week. Weekly check-ins with manager. First proposal submissions.</div>
+        </div>
+        <div class="ramp-phase">
+          <div class="ramp-label">Month 3</div>
+          <div class="ramp-title" style="color:var(--green-lt)"><span class="phase-chip ph-full">Full Speed</span></div>
+          <div class="ramp-desc" style="margin-top:6px">Full 40 TP/week. Independent territory management. Referrals flowing. First wins expected. Commission eligible.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 03 — CULTURE
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-culture">
+    <div class="sec-hd">
+      <div class="sec-num gold">03</div>
+      <div class="sec-title">Culture</div>
+      <div class="sec-tag tag-gold">Values · Identity · Team</div>
+    </div>
+
+    <!-- 6-Pillar Values Grid -->
+    <div class="card">
+      <div class="card-title">ServiceMaster Core Values</div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-name">Integrity</div>
+          <div class="value-desc">We do what we say. Honest communication with partners, clients, and teammates — always, even when it's hard.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⭐</div>
+          <div class="value-name">Excellence</div>
+          <div class="value-desc">Best-in-class response, quality work, and professional presence. We set the standard — not match it.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <div class="value-name">Innovation</div>
+          <div class="value-desc">Continuously improve how we sell, serve, and solve. Bring creative approaches to relationship-building.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <div class="value-name">Accountability</div>
+          <div class="value-desc">Own your numbers, your territory, and your results. No excuses — bring solutions, not problems.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🔗</div>
+          <div class="value-name">Teamwork</div>
+          <div class="value-desc">Your success lifts the whole branch. Collaborate with ops, PM, and other BDMs — we win as a unit.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏘️</div>
+          <div class="value-name">Community</div>
+          <div class="value-desc">Show up in your territory. BNI, Chamber events, and local networks are how we build lasting trust.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Positioning Compare -->
+    <div class="card">
+      <div class="card-title">Escalation Partner Positioning — Right vs. Wrong</div>
+      <div class="pos-compare">
+        <div class="pos-card wrong">
+          <div class="pos-label wrong">✗ Wrong Framing</div>
+          <div class="pos-example">"We're a restoration company. If you ever have a flood or fire, give us a call and we'll come handle it."</div>
+          <div class="pos-note">❌ Sounds vendor-y. Positions you as reactive. No differentiation. Puts the burden on them to remember you in a crisis.</div>
+        </div>
+        <div class="pos-card right">
+          <div class="pos-label right">✓ Right Framing</div>
+          <div class="pos-example">"We're your escalation partner — when your client has a water or fire loss, you call us and we handle the chaos so you look like a hero to your client."</div>
+          <div class="pos-note">✅ Positions SM KWIK as an extension of their team. You're protecting their client relationship. Makes their job easier.</div>
+        </div>
+      </div>
+      <div class="callout gold-callout">
+        <div class="callout-icon">💬</div>
+        <div class="callout-text"><strong>The Mindset Shift:</strong> You're not selling restoration services — you're selling peace of mind, speed, and a partner who makes the referral source look good. Every conversation should answer the unspoken question: <em>"Why does this matter to ME?"</em></div>
+      </div>
+    </div>
+
+    <!-- Team Structure -->
+    <div class="card">
+      <div class="card-title">Leadership &amp; Team Structure</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar av-gold">DF</div>
+          <div class="team-name">Dan Falese</div>
+          <div class="team-role">D1 · District Director</div>
+          <div class="team-territory">All Territories — IL &amp; WI</div>
+          <div class="team-contact">Weekly report recipient<br>Escalation authority</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar av-blue">BB</div>
+          <div class="team-name">Brandon Bynum</div>
+          <div class="team-role">B1 · Illinois BDM</div>
+          <div class="team-territory">Lake / McHenry / Kane</div>
+          <div class="team-contact">Shadow mentor — IL new hires<br>IL territory guide</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar av-green">BK</div>
+          <div class="team-name">Ben Krejcarek</div>
+          <div class="team-role">B2 · Wisconsin BDM</div>
+          <div class="team-territory">Kenosha / Racine / Milwaukee</div>
+          <div class="team-contact">Shadow mentor — WI new hires<br>WI territory guide</div>
+        </div>
+      </div>
+      <div class="callout gold-callout">
+        <div class="callout-icon">🌐</div>
+        <div class="callout-text"><strong>BNI &amp; Community Involvement:</strong> All BDMs are expected to join and actively participate in at least one BNI chapter within their territory within the first 60 days. Additionally, attend local Chamber of Commerce events, community nonprofit events, and industry trade shows as directed by your manager. Relationships built in these settings account for approximately 30% of all qualified referrals.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 04 — CONNECTION
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-connection">
+    <div class="sec-hd">
+      <div class="sec-num green">04</div>
+      <div class="sec-title">Connection</div>
+      <div class="sec-tag tag-green">People · Departments · Week 1</div>
+    </div>
+
+    <!-- Person Cards -->
+    <div class="person-card">
+      <div class="person-avatar-lg av-gold" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;flex-shrink:0;">DF</div>
+      <div class="person-details">
+        <div class="person-name">Dan Falese</div>
+        <div class="person-title">D1 — District Director</div>
+        <div class="person-meta-row">
+          <span class="meta-chip"><strong>Territory:</strong> IL + WI — Full District</span>
+          <span class="meta-chip"><strong>Reports to:</strong> Regional VP</span>
+          <span class="meta-chip"><strong>Reports due:</strong> Friday 5 PM</span>
+        </div>
+        <div class="person-focus">Dan oversees all BDMs across both states. He reviews weekly activity reports, approves escalations, sets quarterly targets, and is your primary resource for strategic decisions. Bring him solutions, not problems. His focus is revenue growth, market penetration, and team performance. Request 1:1s proactively — don't wait for issues to surface.</div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar-lg av-blue" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;flex-shrink:0;">BB</div>
+      <div class="person-details">
+        <div class="person-name">Brandon Bynum</div>
+        <div class="person-title">B1 — Illinois Territory BDM</div>
+        <div class="person-meta-row">
+          <span class="meta-chip"><strong>Territory:</strong> Lake / McHenry / Kane</span>
+          <span class="meta-chip"><strong>State:</strong> Illinois</span>
+          <span class="meta-chip"><strong>Role:</strong> IL Shadow Mentor</span>
+        </div>
+        <div class="person-focus">Brandon is your primary shadow mentor if assigned to the Illinois territory. He leads ride-alongs during Weeks 1–4, teaches routing cadence, and introduces you to his established referral network. Shadow his touchpoint conversations closely — pay attention to objection handling and positioning language. Ask questions after each call, not during.</div>
+      </div>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar-lg av-green" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;flex-shrink:0;">BK</div>
+      <div class="person-details">
+        <div class="person-name">Ben Krejcarek</div>
+        <div class="person-title">B2 — Wisconsin Territory BDM</div>
+        <div class="person-meta-row">
+          <span class="meta-chip"><strong>Territory:</strong> Kenosha / Racine / Milwaukee</span>
+          <span class="meta-chip"><strong>State:</strong> Wisconsin</span>
+          <span class="meta-chip"><strong>Role:</strong> WI Shadow Mentor</span>
+          <span class="meta-chip"><strong>Email:</strong> benk@smkwik.com</span>
+          <span class="meta-chip"><strong>Phone:</strong> 920.217.0431</span>
+        </div>
+        <div class="person-focus">Ben is your primary shadow mentor if assigned to the Wisconsin territory. He leads ride-alongs during Weeks 1–4 covering the Kenosha, Racine, and Milwaukee corridor. Shadow his field conversations closely and learn the SE Wisconsin market dynamics.</div>
+      </div>
+    </div>
+
+    <!-- Dept Grid -->
+    <div class="card" style="margin-top:16px">
+      <div class="card-title">Internal Department Contacts</div>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-name">Dispatch</div>
+          <div class="dept-func">Coordinates crew deployment for all active jobs. Manages on-call scheduling and emergency response.</div>
+          <div class="dept-interact">Call Dispatch first on any same-day job request from a partner. Give job type, address, and urgency level.</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">Billing</div>
+          <div class="dept-func">Handles invoicing, insurance claim coordination, and payment processing for all completed jobs.</div>
+          <div class="dept-interact">Loop in Billing if a partner asks about invoice status or payment timeline. Never quote cost without them.</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">Project Management</div>
+          <div class="dept-func">Oversees active restoration jobs from start to completion. Single point of contact for job updates.</div>
+          <div class="dept-interact">Get PM's name for each referred job to relay accurate status updates back to the referral partner.</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">IT</div>
+          <div class="dept-func">Manages all technology infrastructure — Luxor CRM, email, laptops, and field technology tools.</div>
+          <div class="dept-interact">Submit helpdesk tickets via email for any CRM access issues, laptop problems, or login failures.</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">Human Resources</div>
+          <div class="dept-func">Handles onboarding paperwork, benefits enrollment, policy questions, and compliance requirements.</div>
+          <div class="dept-interact">Contact HR for any compliance clarifications, benefits questions, or training certificate submissions.</div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-name">Marketing</div>
+          <div class="dept-func">Produces BDM leave-behinds, branded materials, event collateral, and digital assets.</div>
+          <div class="dept-interact">Request branded materials at least 5 business days before a major event. Use approved materials only.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- First Week Schedule -->
+    <div class="card" style="margin-top:16px">
+      <div class="card-title">First Week — Day-by-Day Schedule</div>
+      <div class="week-flow">
+        <div class="day-col">
+          <div class="day-badge">Day 1</div>
+          <div class="day-name">Office Orientation</div>
+          <div class="day-tasks">
+            <div class="day-task">Welcome meeting with Dan</div>
+            <div class="day-task">HR paperwork completion</div>
+            <div class="day-task">Laptop &amp; badge pickup</div>
+            <div class="day-task">Team introductions</div>
+            <div class="day-task">Facility &amp; office tour</div>
+            <div class="day-task">Review job description &amp; KPIs</div>
+          </div>
+        </div>
+        <div class="day-col">
+          <div class="day-badge">Day 2</div>
+          <div class="day-name">Ride-Along AM</div>
+          <div class="day-tasks">
+            <div class="day-task">Shadow assigned BDM</div>
+            <div class="day-task">Observe 6–8 touchpoints</div>
+            <div class="day-task">Note objections heard</div>
+            <div class="day-task">Learn routing logic</div>
+            <div class="day-task">Afternoon debrief session</div>
+          </div>
+        </div>
+        <div class="day-col">
+          <div class="day-badge">Day 3</div>
+          <div class="day-name">Ride-Along PM</div>
+          <div class="day-tasks">
+            <div class="day-task">Continue shadow routing</div>
+            <div class="day-task">Begin practicing intro pitch</div>
+            <div class="day-task">Start Luxor data entry</div>
+            <div class="day-task">Review county map</div>
+            <div class="day-task">Debrief &amp; Q&amp;A</div>
+          </div>
+        </div>
+        <div class="day-col">
+          <div class="day-badge">Day 4</div>
+          <div class="day-name">Tech &amp; CRM Training</div>
+          <div class="day-tasks">
+            <div class="day-task">Luxor CRM deep-dive</div>
+            <div class="day-task">Log standards walkthrough</div>
+            <div class="day-task">Sales Navigator setup</div>
+            <div class="day-task">Dashboard orientation</div>
+            <div class="day-task">SM University: SM101</div>
+          </div>
+        </div>
+        <div class="day-col">
+          <div class="day-badge">Day 5</div>
+          <div class="day-name">Solo Practice Route</div>
+          <div class="day-tasks">
+            <div class="day-task">Plan solo route (4–6 stops)</div>
+            <div class="day-task">Independent touchpoints</div>
+            <div class="day-task">Real-time Luxor logging</div>
+            <div class="day-task">End-of-day manager check-in</div>
+            <div class="day-task">Week 1 recap &amp; goal-set</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION 05 — CHECKBACK
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-checkback">
+    <div class="sec-hd">
+      <div class="sec-num purple">05</div>
+      <div class="sec-title">Checkback</div>
+      <div class="sec-tag tag-purple">Milestones · Reviews · FAQ</div>
+    </div>
+
+    <!-- 30/60/90 Milestones -->
+    <div class="card">
+      <div class="card-title">30 / 60 / 90-Day Milestone Framework</div>
+
+      <div class="milestone-row">
+        <div class="milestone-day day-30">30<span>Days</span></div>
+        <div class="milestone-desc">
+          <div class="milestone-title">Foundation &amp; Shadow Complete</div>
+          At the 30-day mark you should have completed your shadow phase, demonstrated proficiency in Luxor CRM, and built familiarity with your assigned counties. You're not expected to be running at full speed — but you should be running.
+          <div class="milestone-chips">
+            <span class="m-chip m-red">20 TP/week</span>
+            <span class="m-chip m-gold">Shadow complete</span>
+            <span class="m-chip m-blue">Luxor proficient</span>
+            <span class="m-chip m-purple">Route familiarity</span>
+            <span class="m-chip m-green">1st partner conversations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="milestone-row">
+        <div class="milestone-day day-60">60<span>Days</span></div>
+        <div class="milestone-desc">
+          <div class="milestone-title">Independent Routing &amp; Pipeline Building</div>
+          At 60 days you're routing independently and building a real pipeline. You should have submitted at least one proposal and have 5+ contacts in the Warm or Active stage of Luxor. Your manager's check-ins shift from weekly coaching to performance accountability.
+          <div class="milestone-chips">
+            <span class="m-chip m-red">30 TP/week</span>
+            <span class="m-chip m-gold">Independent routing</span>
+            <span class="m-chip m-blue">Pipeline building</span>
+            <span class="m-chip m-purple">First proposals submitted</span>
+            <span class="m-chip m-green">BNI chapter joined</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="milestone-row">
+        <div class="milestone-day day-90">90<span>Days</span></div>
+        <div class="milestone-desc">
+          <div class="milestone-title">Full Territory Ownership &amp; First Wins</div>
+          At 90 days you're at full cadence — 40 TP/week, managing your territory independently, with referrals beginning to flow from established partners. Your first closed jobs are expected. Commission eligibility activates. You own your territory.
+          <div class="milestone-chips">
+            <span class="m-chip m-red">40 TP/week</span>
+            <span class="m-chip m-gold">Full territory coverage</span>
+            <span class="m-chip m-blue">Referrals flowing</span>
+            <span class="m-chip m-purple">First wins closed</span>
+            <span class="m-chip m-green">Commission eligible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion -->
+    <div class="card">
+      <div class="card-title">Frequently Asked Questions</div>
+      <div class="faq-list">
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">
+            What if I don't hit 40 touchpoints in my first month?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">The 40 TP/week target is your Month 3 goal — not your first month expectation. During your ramp period, the targets are 20 TP/week at 30 days and 30 TP/week at 60 days. If you're falling behind the ramp targets, don't hide it — bring it up proactively with your manager. We'd rather adjust your approach early than let a bad habit solidify. Consistency and honesty matter more than hitting a number at week 2.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">
+            How do I handle a prospect who already works with a competing restoration company?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Never bash the competitor. Instead, position SM KWIK as a backup partner or secondary resource. Say something like: "That's great — you should have at least two companies you trust for situations like this. We'd love to be your second call when they're tied up or when you want a second opinion on response time." Your goal is to get your name in their phone. The first loss they have where their current vendor underperforms is your opening. Build the relationship before the crisis — not during it.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">
+            What is the escalation path for urgent jobs from a partner?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">For urgent jobs: (1) Call Dispatch immediately with job type, address, and urgency level. (2) Notify your manager (Dan or your assigned BDM) via text. (3) Confirm ETA back to the referral partner within 15 minutes. (4) Log the referral in Luxor same-day with all available details. Never promise a response time you haven't confirmed with Dispatch. Your credibility with the partner depends on your ability to manage their expectations accurately.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">
+            How does the commission structure work?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Commission eligibility begins at the 90-day mark. The structure is based on revenue generated from your referred and closed jobs within your assigned territory. Your specific commission tiers, percentages, and payment cadence are outlined in your employment agreement and compensation addendum — review that document with HR during your first week. If you have questions about your specific comp plan, bring them directly to Dan Falese. Do not quote commission structures to partners or other team members.</div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">
+            When do I start managing my own territory independently?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a">Independent territory management officially begins at Month 2 (the Territory Mode phase of the 90-day ramp). At that point, you'll be routing solo, logging without supervision, and managing your pipeline independently. Your manager will shift from daily check-ins to a weekly performance review cadence. "Independent" doesn't mean isolated — you're always encouraged to bring wins and challenges to your BDM mentor and to Dan. Full ownership — including accountability for 40 TP/week — is expected by Day 90.</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       SECTION QUIZ — KNOWLEDGE CHECK
+  ══════════════════════════════════════════════════════ -->
+  <div class="section" id="sec-quiz">
+    <div class="sec-hd">
+      <div class="sec-num quiz">✦</div>
+      <div class="sec-title">Knowledge Check</div>
+      <div class="sec-tag tag-gold">10 Questions · Pass ≥ 7</div>
+    </div>
+
+    <div class="quiz-wrap">
+      <!-- Quiz Active State -->
+      <div id="quizActive">
+        <div class="quiz-progress-bar-bg">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+        <div class="quiz-q-num" id="quizQNum">Question 1 of 10</div>
+        <div class="quiz-q-text" id="quizQText"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-explanation" id="quizExplanation">
+          <div class="exp-label">Explanation</div>
+          <div id="quizExpText"></div>
+        </div>
+        <div class="quiz-nav">
+          <div style="font-size:11px;color:var(--text3)" id="quizScore">Score: 0 / 0</div>
+          <div class="quiz-nav-right">
+            <button class="btn btn-gold" id="quizNextBtn" onclick="quizNext()" disabled>Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Screen -->
+      <div id="quizScoreScreen" class="score-screen">
+        <div class="score-big" id="scoreBig"></div>
+        <div class="score-label" id="scoreLabel"></div>
+        <div class="score-sub" id="scoreSub"></div>
+        <div class="score-actions">
+          <button class="btn btn-gold" onclick="quizRestart()">Retake Quiz</button>
+          <button class="btn btn-outline" onclick="toggleReview()">View Full Review</button>
+        </div>
+        <div class="review-list" id="reviewList" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="doc-footer">
+  ServiceMaster KWIK Restore &middot; BDM Command Center &middot; 5 C's of Onboarding &middot; April 2026 &middot; Confidential Internal Use Only
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+/* ── CHECKLIST ───────────────────────────────────────── */
+const groupCounts = [4,4,5,5,5,4];
+const groupIds = ['grp0','grp1','grp2','grp3','grp4','grp5'];
+
+function updateChecklist(){
+  const allItems = document.querySelectorAll('.check-item input[type=checkbox]');
+  let totalChecked = 0;
+  const total = allItems.length;
+
+  // Update parent item styling
+  allItems.forEach(cb=>{
+    const label = cb.closest('.check-item');
+    if(cb.checked){
+      label.classList.add('done');
+      totalChecked++;
+    } else {
+      label.classList.remove('done');
+    }
+  });
+
+  // Update group counts
+  groupIds.forEach((gid,gi)=>{
+    const groupItems = document.querySelectorAll(`[data-group="${gi}"] input[type=checkbox]`);
+    let grpChecked=0;
+    groupItems.forEach(cb=>{ if(cb.checked) grpChecked++; });
+    const el = document.getElementById(gid);
+    if(el) el.textContent = `${grpChecked}/${groupCounts[gi]}`;
+  });
+
+  // Update progress bar
+  const pct = total > 0 ? (totalChecked/total)*100 : 0;
+  const fill = document.getElementById('progressFill');
+  const wrap = document.getElementById('progressWrap');
+  const countEl = document.getElementById('progressCount');
+  const totalEl = document.getElementById('progressTotal');
+  if(fill) fill.style.width = pct+'%';
+  if(countEl) countEl.textContent = totalChecked;
+  if(totalEl) totalEl.textContent = total;
+  if(wrap){
+    if(pct>=100) wrap.classList.add('progress-complete');
+    else wrap.classList.remove('progress-complete');
+  }
+}
+
+// Initialize count
+window.addEventListener('DOMContentLoaded',()=>{
+  const allItems = document.querySelectorAll('.check-item input[type=checkbox]');
+  document.getElementById('progressTotal').textContent = allItems.length;
+  updateChecklist();
+});
+
+/* ── FAQ ACCORDION ───────────────────────────────────── */
+function toggleFAQ(el){
+  const isOpen = el.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item.open').forEach(item=>item.classList.remove('open'));
+  // Open clicked if was closed
+  if(!isOpen) el.classList.add('open');
+}
+
+/* ── QUIZ DATA ───────────────────────────────────────── */
+const quizQuestions = [
+  {
+    q: "What is the standard weekly touchpoint target for a fully ramped BDM?",
+    opts: ["20 touchpoints per week","30 touchpoints per week","40 touchpoints per week","50 touchpoints per week"],
+    correct: 2,
+    exp: "The fully ramped weekly touchpoint target is 40 TP/week. This is the Month 3 goal. During the ramp: 20 TP at 30 days, 30 TP at 60 days."
+  },
+  {
+    q: "According to Luxor CRM logging standards, when must a touchpoint be entered into the system?",
+    opts: ["Within 24 hours of the visit","By end of the week","Same-day — no backdating allowed","Within 48 hours of the visit"],
+    correct: 2,
+    exp: "Same-day logging is required in Luxor. Backdating is not allowed. Real-time entry ensures accuracy and shows active pipeline management."
+  },
+  {
+    q: "What are the four Luxor CRM pipeline stages a contact moves through?",
+    opts: ["Lead → Prospect → Qualified → Closed","Prospect → Warm → Active → Referral Partner","Cold → Warm → Hot → Won","Suspect → Prospect → Customer → Partner"],
+    correct: 1,
+    exp: "The FCR pipeline stages in Luxor are: Prospect → Warm → Active → Referral Partner. Understanding where each contact sits drives your prioritization."
+  },
+  {
+    q: "Which of the following best represents the correct 'Escalation Partner' positioning language?",
+    opts: [
+      "'We're a restoration company — call us if you ever have a flood.'",
+      "'We offer the best prices in the area for water and fire damage.'",
+      "'We're your escalation partner — when your client has a loss, you call us and we handle it so you look like a hero.'",
+      "'We handle all types of disaster restoration across the Midwest.'"
+    ],
+    correct: 2,
+    exp: "The Escalation Partner framing positions SM KWIK as an extension of the referral source's team — protecting their client relationship and making their job easier. This is the approved positioning language."
+  },
+  {
+    q: "What is the Friday weekly report deadline for all BDMs?",
+    opts: ["Friday noon","Friday 3:00 PM","Friday 5:00 PM","Friday end of business (6 PM)"],
+    correct: 2,
+    exp: "The weekly activity report must be submitted to Dan Falese every Friday by 5:00 PM. It should include TP count, new contacts, pipeline updates, top 3 accounts, and escalation requests."
+  },
+  {
+    q: "Which counties are assigned to Brandon Bynum (B1) in the Illinois territory?",
+    opts: [
+      "Kenosha, Racine, Milwaukee",
+      "Cook, DuPage, Will",
+      "Lake, McHenry, Kane",
+      "Lake, Cook, Kane"
+    ],
+    correct: 2,
+    exp: "Brandon Bynum (B1) covers the Illinois territory: Lake County, McHenry County, and Kane County. Ben Krejcarek (B2) covers Wisconsin: Kenosha, Racine, and Milwaukee."
+  },
+  {
+    q: "The 90-day ramp timeline includes four distinct phases. What is the correct order?",
+    opts: [
+      "Full Speed → Territory Mode → Guided Calls → Shadow",
+      "Shadow → Guided Calls → Territory Mode → Full Speed",
+      "Territory Mode → Shadow → Guided Calls → Full Speed",
+      "Shadow → Territory Mode → Guided Calls → Full Speed"
+    ],
+    correct: 1,
+    exp: "The ramp phases in order are: Wk1-2 Shadow Mode → Wk3-4 Guided Calls → Month 2 Territory Mode → Month 3 Full Speed."
+  },
+  {
+    q: "Which Luxor CRM fields are REQUIRED for every touchpoint log entry?",
+    opts: [
+      "Contact name, phone number, and email address",
+      "Contact name, touchpoint type, log date, outcome/next step, and pipeline stage",
+      "Contact name, company, touchpoint type, and lead source",
+      "Date, outcome, follow-up task, and lead source"
+    ],
+    correct: 1,
+    exp: "Required fields for every Luxor log: Contact Name & Company, Touchpoint Type, Log Date & Time (same day), Outcome/Next Step, and Pipeline Stage. Follow-up Task and Lead Source are optional."
+  },
+  {
+    q: "What is the core concept behind positioning SM KWIK Restore as an 'Escalation Partner'?",
+    opts: [
+      "Emphasizing your faster response times vs. competitors",
+      "Offering discounted rates to high-volume referral sources",
+      "Becoming an extension of the referral source's team so their clients are protected and they look good",
+      "Focusing on your certifications and technical expertise"
+    ],
+    correct: 2,
+    exp: "The Escalation Partner concept is about becoming an extension of the referral partner's team — protecting their client relationship. You're not selling restoration, you're selling peace of mind for the referral source."
+  },
+  {
+    q: "What TP/week target and key milestones are expected at the 90-day mark?",
+    opts: [
+      "20 TP/week, shadow complete, Luxor proficient",
+      "30 TP/week, independent routing, first proposals submitted",
+      "40 TP/week, full territory coverage, referrals flowing, first wins, commission eligible",
+      "35 TP/week, BNI joined, first partner conversations"
+    ],
+    correct: 2,
+    exp: "At 90 days: 40 TP/week, full territory coverage, referrals flowing, first wins closed, and commission eligibility activated. This is the benchmark for full ramp completion."
+  }
+];
+
+/* ── QUIZ STATE ──────────────────────────────────────── */
+let qIndex = 0;
+let score = 0;
+let answered = false;
+let userAnswers = [];
+
+function renderQuestion(){
+  const q = quizQuestions[qIndex];
+  document.getElementById('quizQNum').textContent = `Question ${qIndex+1} of ${quizQuestions.length}`;
+  document.getElementById('quizQText').textContent = q.q;
+
+  const optContainer = document.getElementById('quizOptions');
+  optContainer.innerHTML = '';
+  q.opts.forEach((opt,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = ()=>answerQuestion(i);
+    optContainer.appendChild(btn);
+  });
+
+  document.getElementById('quizExplanation').classList.remove('show');
+  document.getElementById('quizNextBtn').disabled = true;
+
+  // Update progress
+  const pct = (qIndex/quizQuestions.length)*100;
+  document.getElementById('quizProgressFill').style.width = pct+'%';
+
+  // Update score display
+  document.getElementById('quizScore').textContent = `Score: ${score} / ${qIndex}`;
+
+  answered = false;
+}
+
+function answerQuestion(selectedIdx){
+  if(answered) return;
+  answered = true;
+
+  const q = quizQuestions[qIndex];
+  const opts = document.querySelectorAll('.quiz-opt');
+
+  opts.forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i===q.correct) btn.classList.add('correct');
+    if(i===selectedIdx && selectedIdx!==q.correct) btn.classList.add('wrong');
+  });
+
+  const isCorrect = selectedIdx === q.correct;
+  if(isCorrect) score++;
+
+  userAnswers.push({
+    q: q.q,
+    selected: q.opts[selectedIdx],
+    correct: q.opts[q.correct],
+    isCorrect
+  });
+
+  // Show explanation
+  document.getElementById('quizExpText').textContent = q.exp;
+  document.getElementById('quizExplanation').classList.add('show');
+
+  document.getElementById('quizNextBtn').disabled = false;
+  document.getElementById('quizScore').textContent = `Score: ${score} / ${qIndex+1}`;
+}
+
+function quizNext(){
+  qIndex++;
+  if(qIndex >= quizQuestions.length){
+    showScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showScore(){
+  document.getElementById('quizActive').style.display='none';
+  const screen = document.getElementById('quizScoreScreen');
+  screen.style.display='block';
+
+  const pct = score;
+  const pass = score >= 7;
+  const bigEl = document.getElementById('scoreBig');
+  bigEl.textContent = `${score}/10`;
+  bigEl.className = 'score-big ' + (pass ? 'score-pass' : 'score-fail');
+
+  document.getElementById('scoreLabel').textContent = pass ? '🎉 Passed — Welcome to the Territory!' : '⚠️ Review Needed';
+  document.getElementById('scoreSub').textContent = pass
+    ? `You scored ${score} out of 10. You're ready to move forward with onboarding activation.`
+    : `You scored ${score} out of 10. A passing score is 7 or higher. Review the training modules and retake when ready.`;
+}
+
+function toggleReview(){
+  const reviewList = document.getElementById('reviewList');
+  const isVisible = reviewList.style.display === 'block';
+  if(isVisible){
+    reviewList.style.display='none';
+    return;
+  }
+
+  let html = '<div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:12px;">Full Answer Review</div>';
+  userAnswers.forEach((ans,i)=>{
+    html += `<div class="review-item">
+      <div class="review-q">Q${i+1}: ${ans.q}</div>
+      <div class="review-ans">
+        <span class="review-tag ${ans.isCorrect?'rev-correct':'rev-wrong'}">${ans.isCorrect?'Correct':'Wrong'}</span>
+        <div>
+          <div class="review-ans-text">Your answer: ${ans.selected}</div>
+          ${!ans.isCorrect ? `<div class="review-correct-ans">✓ Correct: ${ans.correct}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  });
+  reviewList.innerHTML = html;
+  reviewList.style.display='block';
+}
+
+function quizRestart(){
+  qIndex = 0;
+  score = 0;
+  answered = false;
+  userAnswers = [];
+  document.getElementById('quizScoreScreen').style.display='none';
+  document.getElementById('quizActive').style.display='block';
+  document.getElementById('reviewList').style.display='none';
+  renderQuestion();
+}
+
+// Init quiz
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderQuestion();
+  updateChecklist();
+});
+</script>
+</body>
+</html>

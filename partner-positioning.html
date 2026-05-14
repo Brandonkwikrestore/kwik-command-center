@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Positioning Guide — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;--gold:#E8B000;--gold-lt:#F5CC4A;--green:#3D8A5A;--green-lt:#5CB87A;--blue:#3B82F6;--blue-lt:#93C5FD;--amber:#D97706;--amber-lt:#FCD34D;--red:#EF4444;--purple:#7C3AED;--purple-lt:#C4B5FD;--text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+
+/* ── gold bar ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+
+/* ── header ── */
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+
+/* ── wrap ── */
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'PP';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:640px;line-height:1.7}
+
+/* ── sections ── */
+.section{margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+
+/* ── cards ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* ── callout ── */
+.callout{display:flex;gap:14px;background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout-icon{font-size:20px;flex-shrink:0;line-height:1.4}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+
+/* ── comparison grid (sec 01) ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.compare-col{background:var(--card2);border-radius:10px;padding:18px 20px}
+.compare-col.wrong{border-top:3px solid var(--red)}
+.compare-col.right{border-top:3px solid var(--green)}
+.compare-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.compare-col.wrong .compare-label{color:var(--red)}
+.compare-col.right .compare-label{color:var(--green-lt)}
+.compare-item{font-size:12px;color:var(--text2);padding:5px 0;border-bottom:1px solid rgba(42,53,80,.5);line-height:1.5}
+.compare-item:last-child{border-bottom:none}
+.compare-item::before{content:'✕  ';color:var(--red)}
+.compare-col.right .compare-item::before{content:'✓  ';color:var(--green-lt)}
+
+/* ── differentiator pills ── */
+.diff-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.diff-pill{background:rgba(232,176,0,.08);border:1px solid rgba(232,176,0,.25);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--gold-lt)}
+
+/* ── pitch cards (sec 02) ── */
+.pitch-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px;border-left:4px solid var(--gold)}
+.pitch-label{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold);margin-bottom:4px}
+.pitch-sub{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.pitch-script{font-size:13px;color:var(--text);line-height:1.8;font-style:italic;border-left:2px solid var(--border);padding-left:14px}
+.pitch-script em{font-style:normal;color:var(--gold-lt);font-weight:600}
+
+/* ── vertical cards (sec 03) ── */
+.vert-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vert-card{background:var(--card2);border-radius:10px;padding:18px 20px;border-left:4px solid}
+.vert-card.gold{border-left-color:var(--gold)}
+.vert-card.blue{border-left-color:var(--blue)}
+.vert-card.green{border-left-color:var(--green)}
+.vert-card.amber{border-left-color:var(--amber)}
+.vert-card.purple{border-left-color:var(--purple)}
+.vert-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.vert-card.gold .vert-name{color:var(--gold)}
+.vert-card.blue .vert-name{color:var(--blue-lt)}
+.vert-card.green .vert-name{color:var(--green-lt)}
+.vert-card.amber .vert-name{color:var(--amber-lt)}
+.vert-card.purple .vert-name{color:var(--purple-lt)}
+.vert-hook{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.vert-body{font-size:12px;color:var(--text2);line-height:1.65}
+.vert-card.full-width{grid-column:1/-1}
+
+/* ── objection cards (sec 04) ── */
+.obj-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:10px}
+.obj-q{font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:flex-start;gap:8px}
+.obj-q::before{content:'?';background:rgba(239,68,68,.12);color:#FCA5A5;border-radius:4px;padding:1px 7px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;flex-shrink:0;margin-top:1px}
+.obj-a{font-size:12px;color:var(--text2);line-height:1.7;padding-left:32px;border-left:none}
+.obj-a::before{content:'→  ';color:var(--green-lt);font-weight:700}
+
+/* ── conversation starters (sec 05) ── */
+.starter-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.starter-item{background:var(--card2);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--text2);line-height:1.65;border-left:3px solid var(--gold)}
+.starter-item::before{content:'"';color:var(--gold);font-size:18px;font-family:Georgia,serif;font-weight:700;margin-right:3px;line-height:0;vertical-align:-3px}
+.starter-item::after{content:'"';color:var(--gold);font-size:18px;font-family:Georgia,serif;font-weight:700;margin-left:3px;line-height:0;vertical-align:-3px}
+
+.tmpl-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:10px}
+.tmpl-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--blue-lt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.tmpl-body{font-size:12px;color:var(--text2);line-height:1.8;white-space:pre-line}
+.tmpl-body strong{color:var(--text);font-weight:600}
+
+/* ── do's & don'ts (sec 06) ── */
+.dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.dd-col{background:var(--card2);border-radius:10px;padding:18px 20px}
+.dd-col.dos{border-top:3px solid var(--green)}
+.dd-col.donts{border-top:3px solid var(--red)}
+.dd-head{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.dd-col.dos .dd-head{color:var(--green-lt)}
+.dd-col.donts .dd-head{color:#FCA5A5}
+.dd-item{font-size:12px;color:var(--text2);padding:6px 0;border-bottom:1px solid rgba(42,53,80,.4);line-height:1.55;display:flex;gap:8px}
+.dd-item:last-child{border-bottom:none}
+.dd-icon{flex-shrink:0;font-weight:700;font-size:13px}
+.dd-col.dos .dd-icon{color:var(--green-lt)}
+.dd-col.donts .dd-icon{color:#FCA5A5}
+
+/* ── footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ── responsive ── */
+@media(max-width:640px){
+  .header{padding:14px 18px;flex-direction:column;align-items:flex-start;gap:4px}
+  .wrap{padding:24px 16px}
+  .hero{padding:24px 20px}
+  .hero::before{font-size:120px;right:-5px;top:-10px}
+  .hero-title{font-size:30px}
+  .compare-grid,.vert-grid,.dd-grid{grid-template-columns:1fr}
+  .vert-card.full-width{grid-column:auto}
+  .diff-row{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+
+<div class="header">
+  <div class="brand">ServiceMaster KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">Partner Positioning Guide</div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">BDM Training Module · April 2026</div>
+    <div class="hero-title"><span>Partner</span> Positioning Guide</div>
+    <div class="hero-sub">How BDMs should position ServiceMaster KWIK Restore when speaking with partners — not as a vendor, but as an escalation partner. Every conversation is a chance to become the name they reach for first when something goes wrong.</div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 01 — POSITIONING FRAMEWORK                        -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">01</div>
+      <div class="sec-title">Positioning Framework</div>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--gold);margin-bottom:16px">
+      <div class="card-title">Core Concept</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--text);line-height:1.1;">"We're not a vendor.<br><span style="color:var(--gold)">We're your escalation partner."</span></div>
+      <p style="margin-top:10px;font-size:13px;color:var(--text2);line-height:1.7;">Vendors compete on price and get swapped out. Partners get called at 2 AM. The entire positioning strategy is built around one goal: becoming the trusted name your partner thinks of the moment a client has a loss — before they Google anything.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col wrong">
+        <div class="compare-label">✕  Wrong Way</div>
+        <div class="compare-item">Lead with price or discounts</div>
+        <div class="compare-item">Pitch services like a product catalog</div>
+        <div class="compare-item">Talk about "our company" more than their problem</div>
+        <div class="compare-item">Follow up with brochures instead of value</div>
+        <div class="compare-item">Treat every partner vertical the same way</div>
+        <div class="compare-item">Call to "just check in" with no specific purpose</div>
+      </div>
+      <div class="compare-col right">
+        <div class="compare-label">✓  Right Way</div>
+        <div class="compare-item">Lead with their client's problem and your solution</div>
+        <div class="compare-item">Position around peace of mind and outcomes</div>
+        <div class="compare-item">Make it about protecting their reputation</div>
+        <div class="compare-item">Follow up with a story, a referral, or a resource</div>
+        <div class="compare-item">Tailor messaging to their vertical's pain points</div>
+        <div class="compare-item">Every touch has a reason and a clear next step</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Key Differentiators to Reinforce</div>
+      <div class="diff-row">
+        <div class="diff-pill">24/7 Response — No Exceptions</div>
+        <div class="diff-pill">Direct Technician Dispatch</div>
+        <div class="diff-pill">Insurance Navigation Support</div>
+        <div class="diff-pill">Single Point of Contact</div>
+        <div class="diff-pill">ServiceMaster National Brand</div>
+        <div class="diff-pill">Full-Chain Documentation</div>
+        <div class="diff-pill">Moisture &amp; Air Quality Reporting</div>
+        <div class="diff-pill">Local Team, National Standards</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text"><strong>Positioning Rule:</strong> If you can't explain your value in 15 seconds without mentioning price, keep practicing. Partners don't buy services — they buy confidence that their clients will be taken care of.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 02 — THE ELEVATOR PITCH                           -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">02</div>
+      <div class="sec-title">The Elevator Pitch</div>
+    </div>
+
+    <div class="pitch-card">
+      <div class="pitch-label">15-Second</div>
+      <div class="pitch-sub">Quick Intro · Drop-In · Networking Event</div>
+      <div class="pitch-script">"Hi, I'm [Name] with <em>ServiceMaster KWIK Restore</em>. We handle water, fire, and mold emergencies for your clients 24/7 — so when something goes wrong, you have one number to call and it gets handled. That's it."</div>
+    </div>
+
+    <div class="pitch-card">
+      <div class="pitch-label">30-Second</div>
+      <div class="pitch-sub">Standard · First Meeting · Office Visit</div>
+      <div class="pitch-script">"I'm [Name] with <em>ServiceMaster KWIK Restore</em>. We partner with [real estate agents / property managers / insurance agents] in the area to make sure when a client calls them in a panic — water flooding the basement, fire damage, a mold issue — we're already the name they hand off. We're a 24/7 operation, we dispatch technicians directly, and we work directly with the insurance carrier. The goal is to protect your client relationship and make you look like a hero for having us on call. Do you have a go-to restoration partner right now?"</div>
+    </div>
+
+    <div class="pitch-card">
+      <div class="pitch-label">60-Second</div>
+      <div class="pitch-sub">Detailed · Lunch Meeting · Presentation Setting</div>
+      <div class="pitch-script">"I'm [Name] with <em>ServiceMaster KWIK Restore</em>. We've been serving the [metro area] for [X] years as part of the ServiceMaster national network — one of the most recognized names in restoration. Here's what makes us different: when your client calls you in a panic, you hand them off to us and we take it from there — 24 hours, 7 days. We dispatch technicians directly, not subcontractors. We produce full insurance documentation — moisture logs, air quality reports, photo records — and we work directly with adjusters to reduce cycle time. Our clients don't get bounced around. They get <em>one point of contact</em> from first call to completed job. What I'd love to do is get you set up as a preferred partner — that just means you have our direct dispatch number and we keep you updated throughout every job. It takes five minutes to set up and it's the kind of thing your clients will thank you for. Does that make sense for what you're doing?"</div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">🎯</div>
+      <div class="callout-text"><strong>Adapt to your audience:</strong> RE agents want their transaction protected and their client taken care of. Property managers want 24/7 reliability and tenant retention. Insurance adjusters want documentation, fast cycle time, and fewer callbacks. Lead with <em>their</em> pain — not your credentials.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 03 — VERTICAL-SPECIFIC MESSAGING                  -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">03</div>
+      <div class="sec-title">Vertical-Specific Messaging</div>
+    </div>
+
+    <div class="vert-grid">
+
+      <div class="vert-card gold">
+        <div class="vert-name">Real Estate Agents</div>
+        <div class="vert-hook">Core Theme: Protect the Transaction</div>
+        <div class="vert-body">Water damage before closing can kill a deal. A mold discovery mid-inspection can derail months of work. Position KWIK Restore as the partner that protects the agent's reputation and keeps deals from falling apart.
+          <br><br>
+          <strong style="color:var(--gold);font-weight:700;">Key Messages:</strong><br>
+          • "We help you keep your clients calm and your deals moving."<br>
+          • "We've helped agents go from discovery to remediated in time for closing."<br>
+          • "One call, and your client is taken care of — you stay focused on the transaction."
+        </div>
+      </div>
+
+      <div class="vert-card blue">
+        <div class="vert-name">Insurance Agents &amp; Adjusters</div>
+        <div class="vert-hook">Core Theme: Reduce Cycle Time &amp; Claims Friction</div>
+        <div class="vert-body">Insurance partners care about proper documentation, faster resolution, and policyholders who don't call back complaining. Position KWIK as the restoration company that makes adjusters' jobs easier.
+          <br><br>
+          <strong style="color:var(--blue-lt);font-weight:700;">Key Messages:</strong><br>
+          • "We produce adjuster-ready documentation from day one — moisture logs, photo records, scope of work."<br>
+          • "We work with the carrier, not against them."<br>
+          • "Your policyholder gets one point of contact. No confusion, no callback calls to you."
+        </div>
+      </div>
+
+      <div class="vert-card green">
+        <div class="vert-name">Property Managers</div>
+        <div class="vert-hook">Core Theme: Tenant Retention &amp; Rapid Response</div>
+        <div class="vert-body">PMs manage dozens of units and can't afford vacancy from unaddressed damage. Position KWIK as the round-the-clock partner that protects their portfolio and keeps tenants from walking.
+          <br><br>
+          <strong style="color:var(--green-lt);font-weight:700;">Key Messages:</strong><br>
+          • "2 AM water emergency — we answer and we dispatch. No waiting until Monday."<br>
+          • "Happy tenants renew leases. We help you keep them happy when things go wrong."<br>
+          • "We handle the remediation AND produce the documentation for your records and insurance."
+        </div>
+      </div>
+
+      <div class="vert-card amber">
+        <div class="vert-name">Contractors &amp; Trades</div>
+        <div class="vert-hook">Core Theme: Overflow &amp; Specialty Partnership</div>
+        <div class="vert-body">General contractors and trades often encounter jobs that have a water or mold component — and many don't want to take on that liability or don't have the specialty equipment. Position KWIK as the subcontracting partner that makes them look complete.
+          <br><br>
+          <strong style="color:var(--amber-lt);font-weight:700;">Key Messages:</strong><br>
+          • "We handle the remediation side — you stay on the rebuild. No overlap, no competition."<br>
+          • "You bring us in, we make you look thorough. Your client sees a complete solution."<br>
+          • "We carry all our own certifications and equipment. Zero liability transfer to you."
+        </div>
+      </div>
+
+      <div class="vert-card purple full-width">
+        <div class="vert-name">Commercial / Facility Managers</div>
+        <div class="vert-hook">Core Theme: Business Continuity &amp; Compliance</div>
+        <div class="vert-body">Commercial clients think in terms of downtime, liability, and regulatory compliance. A water or mold event in a commercial space is a revenue event. Position KWIK as the partner that minimizes business interruption and produces the documentation needed for insurance and compliance.
+          <br><br>
+          <strong style="color:var(--purple-lt);font-weight:700;">Key Messages:</strong><br>
+          • "Every hour your facility is down costs you money. Our response time is measured in minutes, not hours."<br>
+          • "We produce full IICRC-compliant documentation — air quality, moisture mapping, scope reports — everything you need for your insurer and your building records."<br>
+          • "We've handled commercial losses in [hospitals / schools / office parks / retail] — we understand the stakes and we work around your operations wherever possible."
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 04 — OBJECTION HANDLING                           -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">04</div>
+      <div class="sec-title">Objection Handling</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"We already have a restoration company we use."</div>
+      <div class="obj-a">"That's great — most partners I work with do. I'm not asking you to replace anyone. What I'm asking for is a backup number. When your primary can't respond at 3 AM, or they're tied up on a large loss, we're the number that answers. It doesn't cost you anything to have us in your contacts. And when we show up and take care of your client, you'll be glad you made that call."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"Your prices are too high."</div>
+      <div class="obj-a">"I hear that — and it's worth clarifying: in most residential cases, the homeowner's insurance covers the remediation. What actually costs money is a job done wrong — inadequate moisture readings, incomplete remediation, claims denied due to poor documentation. Our pricing reflects work that holds up to adjuster scrutiny and doesn't come back as a callback or a mold return three months later. That's where we protect you and your client."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"We don't get many claims / We rarely see that kind of thing."</div>
+      <div class="obj-a">"That's the ideal time to set this up — when you don't need it. The partners who struggle are the ones who get their first call at midnight and are Googling restoration companies while their client is panicking. Ten minutes now means you're already the calm, prepared professional when it matters. That's the reputation worth protecting."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"I'll keep your card on file."</div>
+      <div class="obj-a">"Absolutely — and let's take one more step so it's more than just a card. Can I add you to our preferred partner list? That way, if a client in your area mentions your name, we loop you in and you get visibility on the job. And I'll put your direct line in our system so when we show up, your client knows you set it up. It keeps you in the loop without any extra work on your end. Does that make sense?"</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"What makes you different from the other restoration companies?"</div>
+      <div class="obj-a">"Three things. First — <strong style="color:var(--text)">response speed</strong>: we answer 24/7 and dispatch technicians directly, not a call center that then calls a subcontractor. Second — <strong style="color:var(--text)">documentation</strong>: we produce full insurance-grade paperwork from day one — moisture logs, air quality, photo documentation — which means fewer claim disputes and faster resolution for your clients. Third — <strong style="color:var(--text)">single point of contact</strong>: your client gets one person managing their job from first call to sign-off. No handoffs, no confusion. That combination is rare in this market."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"I need to talk to my manager / run this by the team."</div>
+      <div class="obj-a">"Totally understand — and I'd actually love the chance to present to the team if that would help. It's a 10-minute overview — I bring lunch, cover the key scenarios where we'd add value, and leave everyone with a direct contact card. No sales pitch, just practical information so the whole team knows what to do when a client calls with a loss. Would that be useful? I can work around your next team meeting or office hour."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"I don't want to refer people to vendors — it's a liability."</div>
+      <div class="obj-a">"That's a smart concern, and here's the distinction: you're not endorsing our work or guaranteeing outcomes. You're giving your client a resource that gets them help fast. Every agent, manager, and adjuster has a list of plumbers, electricians, and inspectors they trust. This is the same thing — you're not taking responsibility for our work, you're making sure your client isn't left searching on their own in a crisis. That's the professional thing to do."</div>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-q">"I've had bad experiences with restoration companies before."</div>
+      <div class="obj-a">"I'm glad you said that — and I won't tell you all restoration companies are the same, because they're not. What I will tell you is that the most common complaints we hear about competitors are slow response, poor communication, and documentation that falls apart with the adjuster. Those are specifically the three things we've built our process around. I'm not asking you to take my word for it — let's start small. Give us a shot on the next minor loss that comes through and see how we handle it. That's the only way to build real trust."</div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">⚡</div>
+      <div class="callout-text"><strong>Objection Rule:</strong> Never argue. Acknowledge, reframe, and redirect to a concrete next step. An objection is not a "no" — it's a request for more information or confidence. Your job is to provide it calmly.</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 05 — CONVERSATION STARTERS & FOLLOW-UP            -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">05</div>
+      <div class="sec-title">Conversation Starters &amp; Follow-Up</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">5 Proven Cold Drop-In Starters</div>
+      <div class="starter-list">
+        <div class="starter-item">Hey, I know you're busy — I'm not here to sell you anything today. I just wanted to introduce myself and leave you something useful. I work with a lot of [agents / PMs] in this area and I wanted to make sure you had a direct line for restoration emergencies. Can I leave my card with the office manager?</div>
+        <div class="starter-item">I was just down the street working a water loss on [street name] — you might have seen the trucks. We work in this area all the time and I realized I'd never stopped in. Do you have a go-to restoration contact or is that something you're usually figuring out on the fly?</div>
+        <div class="starter-item">Quick question — when one of your clients calls you with a flooded basement at 11 PM, what do you tell them right now? I ask because that's exactly the gap we fill for a lot of [agents / PMs] around here.</div>
+        <div class="starter-item">I'm putting together a short "damage resource" card for agents in the area — basically the numbers they should have on their phone for emergencies. I'm with ServiceMaster KWIK Restore. Mind if I give you one and explain what we do in 30 seconds?</div>
+        <div class="starter-item">I work with [Name of local agent or PM they might know] — they've been using us for a while and mentioned I should stop in. I'm [Name] with ServiceMaster KWIK Restore. Do you have two minutes?</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Email Templates</div>
+
+      <div class="tmpl-card">
+        <div class="tmpl-label">📧 Post-Meeting Follow-Up</div>
+        <div class="tmpl-body"><strong>Subject: Great meeting you today — quick follow-up</strong>
+
+Hi [First Name],
+
+Really appreciated the time today. As promised, I wanted to get you our direct dispatch line: <strong>[number]</strong> — that's live 24/7 and routes straight to our team, not a call center.
+
+I've added you to our preferred partner list on our end. That means if a client in your area mentions your name, we'll keep you in the loop throughout the job.
+
+If anything comes up — a client question, an emergency, or just something you want a second opinion on — don't hesitate to reach out directly.
+
+Looking forward to working with you.
+
+[Your Name] | ServiceMaster KWIK Restore | [Cell]</div>
+      </div>
+
+      <div class="tmpl-card">
+        <div class="tmpl-label">📧 Post-Event / Networking Follow-Up</div>
+        <div class="tmpl-body"><strong>Subject: Good to meet you at [Event Name]</strong>
+
+Hi [First Name],
+
+Great connecting at [event] yesterday. I'm [Name] with ServiceMaster KWIK Restore — we spoke briefly about what we do for [agents / PMs / insurance teams] in the area.
+
+One thing I meant to mention: we put on a short 10-minute team briefing for offices that want to know exactly what to do when a client calls with a water or fire loss. No sales pitch — just a clear playbook. Happy to set something up if that would be useful for your team.
+
+Either way, I'll drop a card in the mail. Thanks again — and feel free to reach out any time.
+
+[Your Name] | [Cell] | [Email]</div>
+      </div>
+
+      <div class="tmpl-card">
+        <div class="tmpl-label">📧 Post-Referral Thank You</div>
+        <div class="tmpl-body"><strong>Subject: Thank you — [Client Name]'s job is under control</strong>
+
+Hi [First Name],
+
+Just wanted to close the loop — we've taken over at [Client Name]'s property and the situation is stabilized. I'll send you a brief update as we complete the assessment.
+
+Thank you for trusting us with your client. That kind of referral means a lot and I don't take it lightly. I'll make sure [Client Name] knows you sent the right people.
+
+If there's ever anything I can do for you or your team — market updates, emergency contacts, anything — just ask.
+
+[Your Name] | ServiceMaster KWIK Restore | [Cell]</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">LinkedIn Warm Outreach Templates</div>
+
+      <div class="tmpl-card">
+        <div class="tmpl-label">🔗 Connection Request Note</div>
+        <div class="tmpl-body">Hi [Name], I work with a lot of [Realtors / Property Managers] in [area] and noticed your profile — impressive portfolio. I'm the BDM for ServiceMaster KWIK Restore and I'd love to connect. No pitch, just building relationships with good people in the local real estate space.</div>
+      </div>
+
+      <div class="tmpl-card">
+        <div class="tmpl-label">🔗 First Message After Connection</div>
+        <div class="tmpl-body">Hey [Name], thanks for connecting! Quick context on what I do: I work with agents and property managers in [area] to make sure they have a 24/7 restoration contact for their clients — water, fire, mold emergencies. We work with the insurance carrier so it's seamless for the homeowner. If that's ever useful for someone you're working with, I'm always happy to help. No need to respond unless something comes up — just wanted to put a face to the name.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- 06 — DO'S AND DON'TS QUICK REFERENCE              -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">06</div>
+      <div class="sec-title">Do's &amp; Don'ts Quick Reference</div>
+    </div>
+
+    <div class="dd-grid">
+
+      <div class="dd-col dos">
+        <div class="dd-head">✓  Do</div>
+
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Lead every conversation with the partner's problem, not your service catalog.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Ask at least one qualifying question before delivering your pitch.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Always leave a clear next step — a card, a follow-up date, or a concrete ask.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Mention the 24/7 direct dispatch in every conversation — it's the clearest differentiator.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Use a story or a real job example when available — it's more persuasive than any claim.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Follow up within 24 hours of any meeting, event, or referral.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Tailor your message to the vertical you're speaking to — show you understand their world.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Thank every referral partner personally, even for jobs that don't close.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Offer the team lunch-and-learn to get in front of the whole office, not just the contact.</span></div>
+        <div class="dd-item"><span class="dd-icon">✓</span><span>Keep your CRM notes current — every conversation should have a follow-up action logged.</span></div>
+      </div>
+
+      <div class="dd-col donts">
+        <div class="dd-head">✕  Don't</div>
+
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Open with "I just wanted to stop by and see if you needed any restoration work."</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Lead with pricing, discounts, or promotional offers on a first visit.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Talk more than you listen in a first meeting — let them tell you their pain.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Leave without a name and a follow-up reason — "I'll check back sometime" is not a plan.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Badmouth competitors, even if pressed — it undermines your professionalism.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Overpromise turnaround times or claim guarantees you can't back up operationally.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Treat all partner types the same — a PM has different concerns than a RE agent.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Send mass generic emails — personalization is what gets responses.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Follow up more than twice without a new piece of value to offer.</span></div>
+        <div class="dd-item"><span class="dd-icon">✕</span><span>Forget to close the loop with a referral partner after the job is complete — it's the biggest relationship-building opportunity.</span></div>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">🏆</div>
+      <div class="callout-text"><strong>The Standard:</strong> Every interaction — drop-in, call, email, or job update — should leave the partner thinking: <strong>"I'm glad I have their number."</strong> If it doesn't hit that bar, ask yourself what was missing and fix it next time.</div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<div class="doc-footer">
+  ServiceMaster KWIK Restore · BDM Command Center · Partner Positioning Guide · April 2026 · Confidential Internal Use Only
+</div>
+
+</body>
+</html>

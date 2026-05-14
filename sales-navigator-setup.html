@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Navigator Setup — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;--gold:#E8B000;--gold-lt:#F5CC4A;--green:#3D8A5A;--green-lt:#5CB87A;--blue:#3B82F6;--blue-lt:#93C5FD;--amber:#D97706;--red:#EF4444;--purple:#8B5CF6;--purple-lt:#C4B5FD;--text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+
+/* ── top bar ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+
+/* ── layout ── */
+.layout{display:flex;align-items:flex-start;max-width:1140px;margin:0 auto;padding:40px 32px;gap:32px}
+.wrap{flex:1;min-width:0;max-width:900px}
+
+/* ── sidebar nav ── */
+.sidebar{width:196px;flex-shrink:0;position:sticky;top:24px;align-self:flex-start}
+.sidebar-inner{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 0;overflow:hidden}
+.sidebar-head{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);padding:0 16px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;text-decoration:none;transition:background .15s}
+.nav-item:hover{background:rgba(232,176,0,.05)}
+.nav-item.active{background:rgba(232,176,0,.08);border-right:2px solid var(--gold)}
+.nav-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;color:var(--gold);opacity:.7;min-width:18px}
+.nav-item.active .nav-num{opacity:1}
+.nav-label{font-size:11px;color:var(--text2);line-height:1.3}
+.nav-item.active .nav-label{color:var(--text);font-weight:600}
+
+/* checklist badge in sidebar */
+.nav-badge{margin-left:auto;background:var(--amber);color:var(--navy);font-size:9px;font-weight:800;border-radius:10px;padding:1px 6px;font-family:'Barlow Condensed',sans-serif;display:inline-block;min-width:18px;text-align:center}
+.nav-badge.done{background:var(--green);color:#fff}
+
+/* ── hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'SN';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:620px;line-height:1.7}
+.hero-strip{display:flex;gap:0;margin-top:24px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.hero-block{flex:1;padding:14px 18px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--border);background:var(--card2)}
+.hero-block:last-child{border-right:none}
+.hero-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
+.hero-val{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold)}
+.hero-desc{font-size:11px;color:var(--text2)}
+
+/* ── sections ── */
+.section{margin-bottom:28px;scroll-margin-top:24px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+
+/* ── card ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card2{background:var(--card2)}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* ── callout ── */
+.callout{display:flex;gap:14px;background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout.blue{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.25)}
+.callout.green{background:rgba(61,138,90,.07);border-color:rgba(61,138,90,.25)}
+.callout.purple{background:rgba(139,92,246,.07);border-color:rgba(139,92,246,.25)}
+.callout-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+.callout.blue .callout-text strong{color:var(--blue-lt)}
+.callout.green .callout-text strong{color:var(--green-lt)}
+.callout.purple .callout-text strong{color:var(--purple-lt)}
+
+/* ── info rows ── */
+.info-row{display:flex;gap:0;align-items:stretch;margin-bottom:6px}
+.info-label{background:var(--card2);border:1px solid var(--border);border-radius:6px 0 0 6px;padding:8px 14px;min-width:140px;font-size:11px;font-weight:700;color:var(--text3);display:flex;align-items:center}
+.info-val{flex:1;background:rgba(232,176,0,.04);border:1px solid var(--border);border-left:none;border-radius:0 6px 6px 0;padding:8px 14px;font-size:12px;color:var(--text2)}
+
+/* ── skills tags ── */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.tag-gold{background:rgba(232,176,0,.12);color:var(--gold-lt);border:1px solid rgba(232,176,0,.25)}
+.tag-green{background:rgba(61,138,90,.12);color:var(--green-lt);border:1px solid rgba(61,138,90,.25)}
+.tag-blue{background:rgba(59,130,246,.12);color:var(--blue-lt);border:1px solid rgba(59,130,246,.25)}
+.tag-amber{background:rgba(217,119,6,.12);color:#FCD34D;border:1px solid rgba(217,119,6,.25)}
+.tag-purple{background:rgba(139,92,246,.12);color:var(--purple-lt);border:1px solid rgba(139,92,246,.25)}
+.tag-red{background:rgba(239,68,68,.1);color:#FCA5A5;border:1px solid rgba(239,68,68,.2)}
+.tag-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;opacity:.6}
+
+/* ── filter tables ── */
+.ftbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.ftbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.ftbl td{padding:8px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2);vertical-align:top}
+.ftbl tr:last-child td{border-bottom:none}
+.ftbl tr:hover td{background:rgba(232,176,0,.025)}
+
+/* ── tier badges ── */
+.tier-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.t1{background:rgba(232,176,0,.15);color:var(--gold)}
+.t2{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.t3{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+
+/* ── lead tier cards ── */
+.tier-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tier-card{border-radius:10px;padding:18px 20px;border:1px solid}
+.tier-card.t1-card{background:rgba(232,176,0,.06);border-color:rgba(232,176,0,.25)}
+.tier-card.t2-card{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.25)}
+.tier-card.t3-card{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.25)}
+.tier-card-num{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;line-height:1;margin-bottom:4px}
+.t1-card .tier-card-num{color:var(--gold)}
+.t2-card .tier-card-num{color:var(--blue-lt)}
+.t3-card .tier-card-num{color:var(--purple-lt)}
+.tier-card-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.t1-card .tier-card-label{color:var(--gold)}
+.t2-card .tier-card-label{color:var(--blue-lt)}
+.t3-card .tier-card-label{color:var(--purple-lt)}
+.tier-card-cadence{font-size:10px;color:var(--text3);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.tier-card-desc{font-size:11px;color:var(--text2);line-height:1.6}
+
+/* ── steps ── */
+.steps{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:var(--card2);border-radius:8px;border:1px solid var(--border)}
+.step-num{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold);line-height:1;min-width:24px;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.step-desc{font-size:11px;color:var(--text2);line-height:1.6}
+
+/* ── alert cards ── */
+.alert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.alert-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.alert-type{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.alert-icon{font-size:20px}
+.alert-name{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+.alert-row{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.alert-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3)}
+.alert-txt{font-size:11px;color:var(--text2);line-height:1.6}
+.inmail-box{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:11px;color:var(--text2);line-height:1.7;font-style:italic;margin-top:6px}
+.inmail-box strong{color:var(--gold);font-style:normal}
+
+/* ── notif table ── */
+.notif-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.notif-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.notif-tbl td{padding:8px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2)}
+.notif-tbl tr:last-child td{border-bottom:none}
+.dot-real{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:4px}
+.dot-digest{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:4px}
+
+/* ── day blocks ── */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.day-block{border-radius:10px;padding:16px 14px;display:flex;flex-direction:column;gap:0}
+.day-mon{background:rgba(232,176,0,.07);border:1px solid rgba(232,176,0,.2)}
+.day-tue{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2)}
+.day-wed{background:rgba(61,138,90,.07);border:1px solid rgba(61,138,90,.2)}
+.day-thu{background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.2)}
+.day-fri{background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.2)}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;letter-spacing:.5px;margin-bottom:2px}
+.day-mon .day-name{color:var(--gold)}
+.day-tue .day-name{color:var(--blue-lt)}
+.day-wed .day-name{color:var(--green-lt)}
+.day-thu .day-name{color:var(--purple-lt)}
+.day-fri .day-name{color:#FCD34D}
+.day-time{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(42,53,80,.5)}
+.day-activity{font-size:12px;color:var(--text);font-weight:600;margin-bottom:4px}
+.day-detail{font-size:10px;color:var(--text2);line-height:1.6}
+
+/* ── metrics grid ── */
+.metrics-row{display:flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:12px}
+.metric-block{flex:1;padding:16px 18px;background:var(--card2);border-right:1px solid var(--border);text-align:center}
+.metric-block:last-child{border-right:none}
+.metric-val{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.metric-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.metric-sub{font-size:10px;color:var(--text2);margin-top:2px}
+
+/* ── checklist ── */
+.progress-wrap{margin-bottom:20px}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.progress-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+.progress-pct{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold)}
+.progress-bar-bg{height:8px;background:var(--card2);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-lt));border-radius:4px;transition:width .4s ease}
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.check-item{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card2);border-radius:8px;border:1px solid var(--border);cursor:pointer;transition:all .2s;user-select:none}
+.check-item:hover{border-color:rgba(232,176,0,.3)}
+.check-item.checked{background:rgba(61,138,90,.08);border-color:rgba(61,138,90,.3)}
+.check-box{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.check-item.checked .check-box{background:var(--green);border-color:var(--green)}
+.check-mark{font-size:12px;color:#fff;display:none}
+.check-item.checked .check-mark{display:block}
+.check-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--text3);min-width:20px}
+.check-item.checked .check-num{color:var(--green-lt)}
+.check-text{flex:1;font-size:13px;color:var(--text2);font-weight:500}
+.check-item.checked .check-text{color:var(--text);text-decoration:line-through;text-decoration-color:rgba(61,138,90,.4)}
+.check-category{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-left:auto}
+.check-item.checked .check-category{color:var(--green-lt)}
+.completion-msg{display:none;padding:20px 24px;background:rgba(61,138,90,.1);border:1px solid rgba(61,138,90,.3);border-radius:10px;text-align:center}
+.completion-msg.show{display:block}
+.completion-msg h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--green-lt);margin-bottom:6px}
+.completion-msg p{font-size:12px;color:var(--text2);line-height:1.7}
+
+/* ── template box ── */
+.template-box{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 16px;font-size:12px;color:var(--text2);line-height:1.8;margin:10px 0}
+.template-box .tpl-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.template-box p{margin-bottom:6px}
+.template-box p:last-child{margin-bottom:0}
+.template-box .bracket{color:var(--gold-lt);font-weight:600}
+
+/* ── note format ── */
+.note-format{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;color:var(--text);letter-spacing:.3px;margin:10px 0}
+.note-format span{color:var(--gold)}
+
+/* ── headline variants ── */
+.headline-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px}
+.headline-badge{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.hb-b1{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.hb-b2{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+.headline-text{font-size:12px;color:var(--text);font-weight:600;line-height:1.5}
+
+/* ── move rules table ── */
+.rules-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.rules-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.rules-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.4);color:var(--text2);vertical-align:top}
+.rules-tbl tr:last-child td{border-bottom:none}
+.arrow{color:var(--gold);font-weight:700}
+
+/* ── about section template ── */
+.about-template{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-size:12px;color:var(--text2);line-height:1.9}
+.about-template .para-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-top:10px;margin-bottom:4px}
+.about-template .para-label:first-child{margin-top:0}
+.about-template p{margin-bottom:0}
+
+/* ── footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:20px;letter-spacing:.5px}
+
+/* ── responsive ── */
+@media(max-width:900px){
+  .layout{flex-direction:column;padding:24px 20px}
+  .sidebar{width:100%;position:static}
+  .sidebar-inner{padding:12px 0}
+  .nav-item{padding:7px 14px}
+  .wrap{max-width:100%}
+  .hero{padding:24px 20px}
+  .hero-title{font-size:32px}
+  .tier-row{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:1fr 1fr}
+  .alert-grid{grid-template-columns:1fr}
+  .metrics-row{flex-wrap:wrap}
+  .metric-block{flex:1 1 40%}
+}
+@media(max-width:640px){
+  .header{padding:14px 20px}
+  .hero{padding:20px 18px}
+  .hero-title{font-size:26px}
+  .hero-strip{flex-direction:column}
+  .hero-block{border-right:none;border-bottom:1px solid var(--border)}
+  .hero-block:last-child{border-bottom:none}
+  .week-grid{grid-template-columns:1fr}
+  .tier-row{grid-template-columns:1fr}
+  .type-grid{grid-template-columns:1fr}
+  .metrics-row{flex-direction:column}
+  .metric-block{border-right:none;border-bottom:1px solid var(--border)}
+  .metric-block:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+<div class="header">
+  <div class="brand">SM KWIK BDM · Command Center</div>
+  <div class="doc-title">Sales Navigator Setup</div>
+</div>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar" aria-label="Section navigation">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">Sections</div>
+      <a class="nav-item active" href="#s01" onclick="return navClick(this)">
+        <span class="nav-num">01</span>
+        <span class="nav-label">Profile Optimization</span>
+      </a>
+      <a class="nav-item" href="#s02" onclick="return navClick(this)">
+        <span class="nav-num">02</span>
+        <span class="nav-label">Saved Searches</span>
+      </a>
+      <a class="nav-item" href="#s03" onclick="return navClick(this)">
+        <span class="nav-num">03</span>
+        <span class="nav-label">Lead Lists</span>
+      </a>
+      <a class="nav-item" href="#s04" onclick="return navClick(this)">
+        <span class="nav-num">04</span>
+        <span class="nav-label">Alerts Setup</span>
+      </a>
+      <a class="nav-item" href="#s05" onclick="return navClick(this)">
+        <span class="nav-num">05</span>
+        <span class="nav-label">Weekly Ritual</span>
+      </a>
+      <a class="nav-item" href="#s06" onclick="return navClick(this)">
+        <span class="nav-num">06</span>
+        <span class="nav-label">Integration Checklist <span class="nav-badge" id="navBadge">8</span></span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Onboarding Guide · April 2026</div>
+      <div class="hero-title">Sales <span>Navigator</span> Setup</div>
+      <div class="hero-sub">Step-by-step setup guide for LinkedIn Sales Navigator — profile optimization, saved searches, lead lists, alerts, and the weekly workflow ritual for new BDMs at ServiceMaster KWIK Restore.</div>
+      <div class="hero-strip">
+        <div class="hero-block">
+          <div class="hero-label">Sections</div>
+          <div class="hero-val">6</div>
+          <div class="hero-desc">Setup phases</div>
+        </div>
+        <div class="hero-block">
+          <div class="hero-label">Saved Searches</div>
+          <div class="hero-val">4</div>
+          <div class="hero-desc">IL + WI coverage</div>
+        </div>
+        <div class="hero-block">
+          <div class="hero-label">Weekly Touch</div>
+          <div class="hero-val">75 min</div>
+          <div class="hero-desc">Total ritual time</div>
+        </div>
+        <div class="hero-block">
+          <div class="hero-label">Territories</div>
+          <div class="hero-val">B1 + B2</div>
+          <div class="hero-desc">IL &amp; WI regions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 01: Profile Optimization ── -->
+    <div class="section" id="s01">
+      <div class="sec-hd">
+        <span class="sec-num">01</span>
+        <span class="sec-title">Profile Optimization</span>
+      </div>
+
+      <!-- Headshot -->
+      <div class="card">
+        <div class="card-title">Headshot Requirements</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Professional, Well-Lit Shot</div>
+              <div class="step-desc">Use natural or softbox lighting. Avoid harsh shadows or busy backgrounds. A clean, neutral wall or professional setting is ideal.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">SM Branded Polo Preferred</div>
+              <div class="step-desc">Wear a ServiceMaster KWIK Restore branded polo or professional attire. This reinforces brand recognition and builds trust with prospects viewing your profile.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Face-Forward, Cropped to Shoulders</div>
+              <div class="step-desc">LinkedIn headshots perform best when the face occupies 60–70% of the frame. Smile naturally — approachable beats "corporate."</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">High Resolution (min 400×400px)</div>
+              <div class="step-desc">LinkedIn displays profile photos at up to 400px. Avoid pixelated or compressed images that undermine professionalism.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <div class="card">
+        <div class="card-title">Headline Formula — Territory Variants</div>
+        <div class="callout" style="margin-top:0;margin-bottom:14px">
+          <div class="callout-icon">💡</div>
+          <div class="callout-text"><strong>Why it matters:</strong> Your headline appears in every search result, connection request, and InMail. It is the single most-read line on your profile. Use it to communicate value and territory — not just a job title.</div>
+        </div>
+
+        <div class="headline-card">
+          <span class="headline-badge hb-b1">B1 — Illinois</span>
+          <div class="headline-text">Business Development | ServiceMaster KWIK Restore | IL — Lake, McHenry, Kane Counties</div>
+        </div>
+        <div class="headline-card">
+          <span class="headline-badge hb-b2">B2 — Wisconsin</span>
+          <div class="headline-text">Business Development | ServiceMaster KWIK Restore | WI — Kenosha, Racine, Milwaukee</div>
+        </div>
+        <div class="callout blue" style="margin-top:12px">
+          <div class="callout-icon">📌</div>
+          <div class="callout-text"><strong>Formula:</strong> Role | Company | State — Counties. Keep under 220 characters. LinkedIn truncates longer headlines in search results. The pipe symbol (|) creates clean visual separation that reads well on mobile.</div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="card">
+        <div class="card-title">About Section — Full Template</div>
+        <div class="callout green" style="margin-top:0;margin-bottom:14px">
+          <div class="callout-icon">🤝</div>
+          <div class="callout-text"><strong>Framing rule:</strong> Write as a partner, not a salesperson. Every paragraph should orient around how you help referral partners serve their clients — never around revenue or "winning" business. This positions you as a trusted resource, not a vendor pitching services.</div>
+        </div>
+        <div class="about-template">
+          <div class="para-label">Opening — Partner Framing</div>
+          <p>When a property manager, insurance adjuster, or real estate professional faces a water, fire, or mold emergency, their reputation is on the line alongside their client's. My role at ServiceMaster KWIK Restore is to make sure they always have a trusted restoration partner they can call with confidence — one that shows up fast, communicates clearly, and delivers results that protect both the property and the relationship.</p>
+
+          <div class="para-label">Who I Work With</div>
+          <p>I partner with real estate agents, property managers, insurance claims professionals, and adjusters across <span class="bracket">[your territory counties]</span> who need a reliable restoration resource for their clients and policyholders. My focus is on being the easiest call they ever make during a difficult situation.</p>
+
+          <div class="para-label">What We Bring to the Table</div>
+          <p>ServiceMaster KWIK Restore is a nationally recognized brand backed by decades of restoration expertise. Our local team is IICRC-certified, responds to losses 24/7, and documents everything for seamless insurance claim support. We handle water damage, fire and smoke damage, mold remediation, and biohazard cleanup — so your clients are covered across the full spectrum of property emergencies.</p>
+
+          <div class="para-label">How I Add Value to Your Network</div>
+          <p>I'm not here to make a sale — I'm here to be a resource. I offer continuing education lunch-and-learns, co-marketing opportunities, and on-call consultation whenever your clients face a loss. The best partnerships in this industry are built on trust and reliability, and that's exactly what I aim to deliver.</p>
+
+          <div class="para-label">Let's Connect</div>
+          <p>If you're a real estate or insurance professional in <span class="bracket">[territory counties]</span> who wants a restoration partner you can count on, let's connect. I'd welcome the conversation.</p>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="card">
+        <div class="card-title">Experience Section Guidance</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Current Role: Business Development Manager</div>
+              <div class="step-desc">Company: ServiceMaster KWIK Restore. Start date accurate. Description: 2–3 bullet points on territory coverage, partner categories, and key activities (networking, CE events, referral partnerships).</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Key Accomplishments to Highlight</div>
+              <div class="step-desc">Use measurable language where possible — referral network size, number of partner accounts, CE events hosted, territory coverage. Example: "Manages referral partnerships with 40+ real estate and insurance professionals across Lake, McHenry, and Kane counties." B2 example: Manages referral partnerships with 40+ real estate and insurance professionals across Kenosha, Racine, and Milwaukee counties.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Prior Experience</div>
+              <div class="step-desc">Include 1–2 prior roles to establish credibility. Focus on any sales, account management, construction, insurance, or property management background — all are relevant proof points for this role.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="card">
+        <div class="card-title">14 Prioritized Skills — Add in This Order</div>
+        <div class="callout" style="margin-top:0;margin-bottom:12px">
+          <div class="callout-icon">⭐</div>
+          <div class="callout-text"><strong>Strategy:</strong> LinkedIn displays your top 3 skills prominently. Put Restoration, Water Damage, and Fire Damage first — they are the highest-signal terms for your target referral partners when they search for resources.</div>
+        </div>
+        <div class="tags-wrap">
+          <span class="tag tag-gold"><span class="tag-num">01</span> Restoration</span>
+          <span class="tag tag-gold"><span class="tag-num">02</span> Water Damage</span>
+          <span class="tag tag-gold"><span class="tag-num">03</span> Fire Damage</span>
+          <span class="tag tag-green"><span class="tag-num">04</span> Mold Remediation</span>
+          <span class="tag tag-green"><span class="tag-num">05</span> Property Management</span>
+          <span class="tag tag-green"><span class="tag-num">06</span> Insurance Claims</span>
+          <span class="tag tag-blue"><span class="tag-num">07</span> Business Development</span>
+          <span class="tag tag-blue"><span class="tag-num">08</span> Partner Relations</span>
+          <span class="tag tag-blue"><span class="tag-num">09</span> Territory Management</span>
+          <span class="tag tag-amber"><span class="tag-num">10</span> CRM</span>
+          <span class="tag tag-amber"><span class="tag-num">11</span> Sales Navigator</span>
+          <span class="tag tag-amber"><span class="tag-num">12</span> Networking</span>
+          <span class="tag tag-purple"><span class="tag-num">13</span> Consultation</span>
+          <span class="tag tag-purple"><span class="tag-num">14</span> Project Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 02: Saved Searches ── -->
+    <div class="section" id="s02">
+      <div class="sec-hd">
+        <span class="sec-num">02</span>
+        <span class="sec-title">Saved Searches</span>
+      </div>
+
+      <div class="callout" style="margin-bottom:16px">
+        <div class="callout-icon">🔍</div>
+        <div class="callout-text"><strong>Why 4 searches?</strong> Sales Navigator allows up to 50 saved searches. Running one per partner type per territory keeps your alert feeds clean and targeted. Set each search to alert you weekly for new results so you never miss a new entrant in your market.</div>
+      </div>
+
+      <!-- Search 1 -->
+      <div class="card">
+        <div class="card-title" style="color:var(--blue-lt)">Search 1 — IL Real Estate Agents</div>
+        <div class="callout blue" style="margin-bottom:10px">
+          <div class="callout-icon">🏡</div>
+          <div class="callout-text"><strong>Strategic rationale:</strong> Real estate agents encounter water intrusion, fire damage, and mold at every listing and closing. A trusted restoration contact protects their transaction, their client, and their reputation. This is your highest-volume referral category in IL.</div>
+        </div>
+        <table class="ftbl">
+          <thead>
+            <tr>
+              <th>Filter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Job Titles (include all)</td>
+              <td>Realtor · Real Estate Agent · Real Estate Broker · Licensed Broker · Listing Agent · Buyer's Agent</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Geography</td>
+              <td>Lake County, IL · McHenry County, IL · Kane County, IL</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Industry</td>
+              <td>Real Estate</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Seniority Level</td>
+              <td>Individual Contributor · Manager · Director (exclude C-Suite for volume)</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Alert Frequency</td>
+              <td>Weekly · New results only</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Save Name</td>
+              <td>IL Real Estate — Lake/McHenry/Kane</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Search 2 -->
+      <div class="card">
+        <div class="card-title" style="color:var(--gold)">Search 2 — IL Insurance / Claims</div>
+        <div class="callout" style="margin-bottom:10px">
+          <div class="callout-icon">📋</div>
+          <div class="callout-text"><strong>Strategic rationale:</strong> Insurance agents and adjusters are direct conduits to policyholders with active claims. A relationship here translates into first-call advantage when a loss occurs. This search targets both independent agents (referral source) and claims adjusters (preferred vendor pathway).</div>
+        </div>
+        <table class="ftbl">
+          <thead>
+            <tr>
+              <th>Filter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Job Titles (include all)</td>
+              <td>Insurance Agent · Insurance Adjuster · Claims Adjuster · Claims Specialist · Independent Insurance Agent · Property Claims</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Geography</td>
+              <td>Lake County, IL · McHenry County, IL · Kane County, IL</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Industry</td>
+              <td>Insurance</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Seniority Level</td>
+              <td>Entry · Individual Contributor · Manager</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Alert Frequency</td>
+              <td>Weekly · New results only</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Save Name</td>
+              <td>IL Insurance/Claims — Lake/McHenry/Kane</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Search 3 -->
+      <div class="card">
+        <div class="card-title" style="color:var(--purple-lt)">Search 3 — WI Real Estate Agents</div>
+        <div class="callout purple" style="margin-bottom:10px">
+          <div class="callout-icon">🏠</div>
+          <div class="callout-text"><strong>Strategic rationale:</strong> The Kenosha–Racine–Milwaukee corridor is a high-density real estate market with active agent communities. Milwaukee especially has a strong broker presence. Starting WI relationships early — before the territory is fully ramped — positions you as a known resource before competitors can.</div>
+        </div>
+        <table class="ftbl">
+          <thead>
+            <tr>
+              <th>Filter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Job Titles (include all)</td>
+              <td>Realtor · Real Estate Agent · Real Estate Broker · Licensed Broker · Listing Agent · Buyer's Agent</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Geography</td>
+              <td>Kenosha County, WI · Racine County, WI · Milwaukee County, WI</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Industry</td>
+              <td>Real Estate</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Seniority Level</td>
+              <td>Individual Contributor · Manager · Director</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Alert Frequency</td>
+              <td>Weekly · New results only</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Save Name</td>
+              <td>WI Real Estate — Kenosha/Racine/Milwaukee</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Search 4 -->
+      <div class="card">
+        <div class="card-title" style="color:var(--green-lt)">Search 4 — WI Insurance / Claims</div>
+        <div class="callout green" style="margin-bottom:10px">
+          <div class="callout-icon">🛡️</div>
+          <div class="callout-text"><strong>Strategic rationale:</strong> Wisconsin's insurance landscape includes both regional carriers and national players with field adjusters in the Milwaukee metro. Building adjuster relationships in WI mirrors the IL playbook and creates direct loss-referral pipelines — the fastest path to job volume in a new territory.</div>
+        </div>
+        <table class="ftbl">
+          <thead>
+            <tr>
+              <th>Filter</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Job Titles (include all)</td>
+              <td>Insurance Agent · Insurance Adjuster · Claims Adjuster · Claims Specialist · Independent Insurance Agent · Property Claims</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Geography</td>
+              <td>Kenosha County, WI · Racine County, WI · Milwaukee County, WI</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Industry</td>
+              <td>Insurance</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Seniority Level</td>
+              <td>Entry · Individual Contributor · Manager</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Alert Frequency</td>
+              <td>Weekly · New results only</td>
+            </tr>
+            <tr>
+              <td style="color:var(--text3);font-weight:600">Save Name</td>
+              <td>WI Insurance/Claims — Kenosha/Racine/Milwaukee</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SECTION 03: Lead Lists ── -->
+    <div class="section" id="s03">
+      <div class="sec-hd">
+        <span class="sec-num">03</span>
+        <span class="sec-title">Lead Lists</span>
+      </div>
+
+      <!-- Tier overview -->
+      <div class="tier-row">
+        <div class="tier-card t1-card">
+          <div class="tier-card-num">T1</div>
+          <div class="tier-card-label">Strategic</div>
+          <div class="tier-card-cadence">Weekly Touch</div>
+          <div class="tier-card-desc">High-value referral partners with active potential or existing relationship. Receive dedicated weekly outreach, personalized content, and priority follow-up.</div>
+        </div>
+        <div class="tier-card t2-card">
+          <div class="tier-card-num">T2</div>
+          <div class="tier-card-label">Active</div>
+          <div class="tier-card-cadence">Bi-Weekly Touch</div>
+          <div class="tier-card-desc">Warm leads in the nurture phase — engaged but not yet converted to active referral partners. Regular touchpoints keep them progressing toward T1.</div>
+        </div>
+        <div class="tier-card t3-card">
+          <div class="tier-card-num">T3</div>
+          <div class="tier-card-label">Network</div>
+          <div class="tier-card-cadence">Monthly Touch</div>
+          <div class="tier-card-desc">Cold connections and long-term prospects. Low-effort touchpoints — content engagement, likes, birthday notes — to keep the relationship alive for future activation.</div>
+        </div>
+      </div>
+
+      <!-- How to add leads -->
+      <div class="card">
+        <div class="card-title">How to Add Leads from Search Results</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Run your saved search</div>
+              <div class="step-desc">Navigate to Sales Navigator → Leads → Saved Searches. Open the relevant search (IL Real Estate, WI Insurance, etc.) to see the current results pool.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Review profiles before adding</div>
+              <div class="step-desc">Scan headline, current company, and location. Confirm they match your ICP: active in the territory, working in the right role, and a plausible referral source. Skip inactive accounts (no activity in 90+ days).</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Click "Save to list" → choose tier</div>
+              <div class="step-desc">Use the Save icon on any lead card. Select the appropriate tier list: T1 Strategic, T2 Active, or T3 Network. New leads from search typically start at T2 until you've had an interaction.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Add a note immediately</div>
+              <div class="step-desc">Tap the Notes icon on the lead profile. Log the context (how you found them, what made them worth saving, next intended action). See the note format below.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <div class="step-title">Set a reminder / task</div>
+              <div class="step-desc">Use Sales Navigator's built-in task feature to schedule your next touchpoint based on tier cadence: T1 = 7 days, T2 = 14 days, T3 = 30 days.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Note format -->
+      <div class="card">
+        <div class="card-title">Note Logging Format</div>
+        <div class="callout" style="margin-top:0;margin-bottom:12px">
+          <div class="callout-icon">📝</div>
+          <div class="callout-text"><strong>Consistency matters:</strong> Use the same format for every note so you can quickly scan context during Thursday lead list reviews. This format also feeds into Luxor CRM when synced.</div>
+        </div>
+        <div class="note-format">
+          <span style="color:var(--blue-lt)">[Date]</span> · <span style="color:var(--text3)">Context:</span> <span>[How you found them / what they do / territory]</span> · <span style="color:var(--text3)">Last action:</span> <span>[connection sent / InMail sent / met in person]</span> · <span style="color:var(--text3)">Next:</span> <span style="color:var(--gold)">[specific next action + date]</span>
+        </div>
+        <div class="template-box" style="margin-top:8px">
+          <div class="tpl-label">Example note</div>
+          <p><span class="bracket">04/14/26</span> · Context: Found via IL Real Estate search, Lake County agent at @Compass, 12 years active, 180+ connections. · Last action: Connection request sent, referenced our mutual contact. · Next: <span class="bracket">Follow up with intro InMail if not connected by 04/21</span></p>
+          <p><span class="bracket">04/14/26</span> · Context: Found via WI Real Estate search, Kenosha County agent at Shorewest Realtors, 8 years active. · Last action: Connection request sent. · Next: <span class="bracket">Follow up with intro InMail if not connected by 04/21</span></p>
+        </div>
+      </div>
+
+      <!-- Tier movement rules -->
+      <div class="card">
+        <div class="card-title">Tier Movement Rules</div>
+        <table class="rules-tbl">
+          <thead>
+            <tr>
+              <th>Trigger Event</th>
+              <th>Current Tier</th>
+              <th>Action</th>
+              <th>New Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Referral received (job sent our way)</td>
+              <td><span class="tier-badge t2">T2</span></td>
+              <td class="arrow">→ Upgrade</td>
+              <td><span class="tier-badge t1">T1</span></td>
+            </tr>
+            <tr>
+              <td>Agreed to intro meeting / lunch &amp; learn</td>
+              <td><span class="tier-badge t2">T2</span></td>
+              <td class="arrow">→ Upgrade</td>
+              <td><span class="tier-badge t1">T1</span></td>
+            </tr>
+            <tr>
+              <td>First InMail response received</td>
+              <td><span class="tier-badge t3">T3</span></td>
+              <td class="arrow">→ Upgrade</td>
+              <td><span class="tier-badge t2">T2</span></td>
+            </tr>
+            <tr>
+              <td>Accepted connection request</td>
+              <td><span class="tier-badge t3">T3</span></td>
+              <td class="arrow">→ Upgrade</td>
+              <td><span class="tier-badge t2">T2</span></td>
+            </tr>
+            <tr>
+              <td>Engaged with your content (like/comment)</td>
+              <td><span class="tier-badge t3">T3</span></td>
+              <td class="arrow">→ Upgrade</td>
+              <td><span class="tier-badge t2">T2</span></td>
+            </tr>
+            <tr>
+              <td>No response after 90 days of T2 touch</td>
+              <td><span class="tier-badge t2">T2</span></td>
+              <td class="arrow">→ Downgrade</td>
+              <td><span class="tier-badge t3">T3</span></td>
+            </tr>
+            <tr>
+              <td>T1 partner goes silent for 60 days</td>
+              <td><span class="tier-badge t1">T1</span></td>
+              <td class="arrow">→ Downgrade</td>
+              <td><span class="tier-badge t2">T2</span></td>
+            </tr>
+            <tr>
+              <td>Left the industry / company (job change to non-relevant role)</td>
+              <td>Any</td>
+              <td class="arrow">→ Archive</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SECTION 04: Alerts Setup ── -->
+    <div class="section" id="s04">
+      <div class="sec-hd">
+        <span class="sec-num">04</span>
+        <span class="sec-title">Alerts Setup</span>
+      </div>
+
+      <div class="callout" style="margin-bottom:16px">
+        <div class="callout-icon">🔔</div>
+        <div class="callout-text"><strong>Enable all 4 alert types for every lead on your T1 and T2 lists.</strong> Alerts are the engine of timely outreach. A congrats message within 24 hours of a promotion gets a response rate 3–4× higher than a cold message. These touchpoints are your best excuse to reach out without being pushy.</div>
+      </div>
+
+      <div class="alert-grid">
+
+        <!-- Alert 1: Job Change -->
+        <div class="alert-card">
+          <div class="alert-type">
+            <span class="alert-icon">💼</span>
+            <span class="alert-name">Job Change</span>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">What it detects</div>
+            <div class="alert-txt">Lead has moved to a new company or role — regardless of level. Any job change triggers this alert.</div>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">Action to take</div>
+            <div class="alert-txt">Send a warm congratulatory InMail within 24 hours. If they moved to a new real estate brokerage or insurance carrier, re-qualify whether they still handle relevant transactions.</div>
+          </div>
+          <div class="alert-lbl">Sample InMail</div>
+          <div class="inmail-box">
+            <strong>Subject: Congrats on the new chapter!</strong><br>
+            Hi <span class="bracket">[Name]</span> — saw you just joined <span class="bracket">[Company]</span>, congratulations! I've been connecting with real estate professionals across <span class="bracket">[territory]</span> and would love to stay on your radar as a restoration resource whenever your clients need it. No ask — just wanted to say congrats and keep the line open.
+          </div>
+        </div>
+
+        <!-- Alert 2: Promotion -->
+        <div class="alert-card">
+          <div class="alert-type">
+            <span class="alert-icon">🏆</span>
+            <span class="alert-name">Promotion</span>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">What it detects</div>
+            <div class="alert-txt">Lead has received a title upgrade at their current company — e.g., Agent → Senior Agent, Adjuster → Senior Adjuster, or any upward title movement.</div>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">Action to take</div>
+            <div class="alert-txt">Send a brief congratulatory message. Promotions signal increased influence and often increased client volume — prime time to deepen the relationship. Consider inviting to a CE event.</div>
+          </div>
+          <div class="alert-lbl">Sample InMail</div>
+          <div class="inmail-box">
+            <strong>Subject: Well-deserved — congrats!</strong><br>
+            Hi <span class="bracket">[Name]</span> — just noticed your promotion to <span class="bracket">[new title]</span> — well deserved! If you're expanding your client base, I'd love to be a resource for any restoration or property damage situations your clients face. Happy to connect and share what we do. Congrats again!
+          </div>
+        </div>
+
+        <!-- Alert 3: Content Post -->
+        <div class="alert-card">
+          <div class="alert-type">
+            <span class="alert-icon">✍️</span>
+            <span class="alert-name">Content Post</span>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">What it detects</div>
+            <div class="alert-txt">Lead has published a post, article, or shared content on LinkedIn. Alerts you when they are actively engaging with the platform.</div>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">Action to take</div>
+            <div class="alert-txt">Engage genuinely — like the post and leave a thoughtful comment (1–2 sentences). Do not pitch. Comments build visibility and warm the relationship before a direct outreach. Aim to engage on 2–3 posts before sending an InMail.</div>
+          </div>
+          <div class="alert-lbl">Sample Comment</div>
+          <div class="inmail-box">
+            Great perspective, <span class="bracket">[Name]</span> — especially the point about <span class="bracket">[specific thing from their post]</span>. Really resonates with what we're seeing on the property damage side when listings have deferred maintenance. Thanks for sharing this.
+          </div>
+        </div>
+
+        <!-- Alert 4: Company News -->
+        <div class="alert-card">
+          <div class="alert-type">
+            <span class="alert-icon">📰</span>
+            <span class="alert-name">Company News</span>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">What it detects</div>
+            <div class="alert-txt">A lead's company has appeared in news — new office, growth announcement, leadership change, or industry recognition. Surfaces relevant business events for conversation starters.</div>
+          </div>
+          <div class="alert-row">
+            <div class="alert-lbl">Action to take</div>
+            <div class="alert-txt">Reference the news in your next outreach as a natural conversation opener. Demonstrates that you're paying attention and genuinely interested in their business — not just blasting templates.</div>
+          </div>
+          <div class="alert-lbl">Sample InMail</div>
+          <div class="inmail-box">
+            <strong>Subject: Saw the news about <span class="bracket">[Company]</span></strong><br>
+            Hi <span class="bracket">[Name]</span> — noticed <span class="bracket">[Company]</span> <span class="bracket">[brief news item]</span> — exciting growth! As you expand, having a reliable restoration partner on speed dial can be a real asset for your clients. Happy to connect and share how I support other <span class="bracket">[RE/insurance]</span> pros in the area.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Notification preferences -->
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">Notification Preference Settings</div>
+        <table class="notif-tbl">
+          <thead>
+            <tr>
+              <th>Alert Type</th>
+              <th>Recommended Delivery</th>
+              <th>Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Job Change</td>
+              <td><span class="dot-real"></span>Real-Time (email)</td>
+              <td>Time-sensitive — first responder wins. Enable immediate email notification.</td>
+            </tr>
+            <tr>
+              <td>Promotion</td>
+              <td><span class="dot-real"></span>Real-Time (email)</td>
+              <td>24-hour window for highest response rates. Don't batch this.</td>
+            </tr>
+            <tr>
+              <td>Content Post</td>
+              <td><span class="dot-digest"></span>Daily Digest</td>
+              <td>No urgency — engage during your Wednesday content block. Digest prevents notification fatigue.</td>
+            </tr>
+            <tr>
+              <td>Company News</td>
+              <td><span class="dot-digest"></span>Weekly Digest</td>
+              <td>Low urgency — review Monday morning during alert review block and plan your outreach.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SECTION 05: Weekly Ritual Blocks ── -->
+    <div class="section" id="s05">
+      <div class="sec-hd">
+        <span class="sec-num">05</span>
+        <span class="sec-title">Weekly Ritual Blocks</span>
+      </div>
+
+      <div class="callout" style="margin-bottom:16px">
+        <div class="callout-icon">⏱️</div>
+        <div class="callout-text"><strong>The Ritual Principle:</strong> 15 minutes per day, five days per week = 75 minutes of focused Sales Navigator activity. Block these times in your calendar. Consistency outperforms intensity — small daily actions compound into a high-volume referral network over 90 days.</div>
+      </div>
+
+      <div class="week-grid">
+
+        <div class="day-block day-mon">
+          <div class="day-name">MON</div>
+          <div class="day-time">⏱ 15 min · Morning</div>
+          <div class="day-activity">Review Alerts &amp; Job Changes</div>
+          <div class="day-detail">Open Sales Navigator alerts. Flag any job change or promotion alerts. Draft same-day responses for high-priority T1 leads. Log all actions in notes.</div>
+        </div>
+
+        <div class="day-block day-tue">
+          <div class="day-name">TUE</div>
+          <div class="day-time">⏱ 15 min · Morning</div>
+          <div class="day-activity">Send Connection Requests</div>
+          <div class="day-detail">Target 2–3 new connections from your saved search results. Personalize each request with 1 sentence of context. Goal: 10 connections/week total across the week.</div>
+        </div>
+
+        <div class="day-block day-wed">
+          <div class="day-name">WED</div>
+          <div class="day-time">⏱ 15 min · Midday</div>
+          <div class="day-activity">Content Engagement</div>
+          <div class="day-detail">Check your Daily Digest for lead content posts. Leave 3–5 thoughtful comments on T1/T2 lead posts. Like relevant industry content. Do not pitch in comments.</div>
+        </div>
+
+        <div class="day-block day-thu">
+          <div class="day-name">THU</div>
+          <div class="day-time">⏱ 15 min · Afternoon</div>
+          <div class="day-activity">InMail + Lead List Review</div>
+          <div class="day-detail">Send 3 InMails using alert triggers or follow-up sequences. Review T1 lead list for overdue tasks. Adjust tier assignments as needed based on recent interactions.</div>
+        </div>
+
+        <div class="day-block day-fri">
+          <div class="day-name">FRI</div>
+          <div class="day-time">⏱ 15 min · EOD</div>
+          <div class="day-activity">Metrics Review + Next Week Prep</div>
+          <div class="day-detail">Log weekly totals: connections sent, InMails sent, responses received, leads added. Note what worked. Queue next week's content comments and outreach targets.</div>
+        </div>
+
+      </div>
+
+      <!-- Metrics grid -->
+      <div class="metrics-row">
+        <div class="metric-block">
+          <div class="metric-val">10</div>
+          <div class="metric-label">Connections / Week</div>
+          <div class="metric-sub">~2 per weekday</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-val">3</div>
+          <div class="metric-label">InMails / Week</div>
+          <div class="metric-sub">Thurs send block</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-val">5</div>
+          <div class="metric-label">Comments / Week</div>
+          <div class="metric-sub">Wed content block</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-val">75</div>
+          <div class="metric-label">Minutes Total</div>
+          <div class="metric-sub">15 min × 5 days</div>
+        </div>
+        <div class="metric-block">
+          <div class="metric-val">40+</div>
+          <div class="metric-label">Network in 30 Days</div>
+          <div class="metric-sub">~10 connections/week</div>
+        </div>
+      </div>
+
+      <div class="callout green" style="margin-top:16px">
+        <div class="callout-icon">📅</div>
+        <div class="callout-text"><strong>Calendar blocking:</strong> Add recurring 15-minute calendar blocks for each day labeled "SN — [Day Activity]". Treat these like client appointments. The moment they become optional is the moment your network stagnates.</div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 06: Integration Checklist ── -->
+    <div class="section" id="s06">
+      <div class="sec-hd">
+        <span class="sec-num">06</span>
+        <span class="sec-title">Integration Checklist</span>
+      </div>
+
+      <div class="callout" style="margin-bottom:16px">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>Complete all 8 items before your first outreach week begins.</strong> Each checkbox confirms a foundational element is in place. A half-built profile or missing alert will create gaps in your workflow. The setup investment is a one-time 2–3 hour session.</div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <div class="progress-title">Setup Progress</div>
+          <div class="progress-pct" id="progressPct">0%</div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Checklist -->
+      <div class="checklist" id="checklist">
+
+        <div class="check-item" data-index="0" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">01</div>
+          <div class="check-text">Profile photo uploaded — professional, well-lit, SM polo preferred</div>
+          <div class="check-category">Profile</div>
+        </div>
+
+        <div class="check-item" data-index="1" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">02</div>
+          <div class="check-text">Headline updated with territory formula (B1 or B2 variant)</div>
+          <div class="check-category">Profile</div>
+        </div>
+
+        <div class="check-item" data-index="2" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">03</div>
+          <div class="check-text">About section written using partner-framing template</div>
+          <div class="check-category">Profile</div>
+        </div>
+
+        <div class="check-item" data-index="3" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">04</div>
+          <div class="check-text">All 4 saved searches created with correct filters and alert frequency</div>
+          <div class="check-category">Searches</div>
+        </div>
+
+        <div class="check-item" data-index="4" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">05</div>
+          <div class="check-text">Lead lists created and organized by tier (T1 Strategic, T2 Active, T3 Network)</div>
+          <div class="check-category">Lists</div>
+        </div>
+
+        <div class="check-item" data-index="5" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">06</div>
+          <div class="check-text">All 4 alert types enabled with correct notification preferences (real-time vs digest)</div>
+          <div class="check-category">Alerts</div>
+        </div>
+
+        <div class="check-item" data-index="6" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">07</div>
+          <div class="check-text">Weekly ritual calendar blocks added (15 min × 5 days, recurring)</div>
+          <div class="check-category">Ritual</div>
+        </div>
+
+        <div class="check-item" data-index="7" onclick="toggleCheck(this)">
+          <div class="check-box"><span class="check-mark">✓</span></div>
+          <div class="check-num">08</div>
+          <div class="check-text">First week of connection requests sent (10 targets selected from saved searches)</div>
+          <div class="check-category">Launch</div>
+        </div>
+
+      </div>
+
+      <!-- Completion message -->
+      <div class="completion-msg" id="completionMsg">
+        <h3>🎉 Setup Complete — You're Ready to Build</h3>
+        <p>Your Sales Navigator foundation is in place. Your profile positions you as a trusted partner, your saved searches surface fresh leads weekly, your lead lists keep outreach organized, your alerts ensure you never miss a trigger moment, and your weekly ritual keeps the engine running.<br><br>
+        Now execute the ritual. 75 minutes a week. Every week. The network you build in the next 90 days will define your referral volume for the next 12 months.</p>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="doc-footer">
+      ServiceMaster KWIK Restore &nbsp;·&nbsp; BDM Command Center &nbsp;·&nbsp; Sales Navigator Setup &nbsp;·&nbsp; April 2026 &nbsp;·&nbsp; Confidential Internal Use Only
+    </div>
+
+  </div><!-- /wrap -->
+</div><!-- /layout -->
+
+<script>
+// ── Checklist + Progress Bar ──
+const TOTAL = 8;
+const checks = new Array(TOTAL).fill(false);
+
+function toggleCheck(el) {
+  const idx = parseInt(el.dataset.index);
+  checks[idx] = !checks[idx];
+  el.classList.toggle('checked', checks[idx]);
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = checks.filter(Boolean).length;
+  const pct = Math.round((done / TOTAL) * 100);
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  // nav badge
+  const remaining = TOTAL - done;
+  const badge = document.getElementById('navBadge');
+  badge.textContent = remaining;
+  if (remaining === 0) {
+    badge.classList.add('done');
+    badge.textContent = '✓';
+  } else {
+    badge.classList.remove('done');
+  }
+
+  // completion message
+  const msg = document.getElementById('completionMsg');
+  if (done === TOTAL) {
+    msg.classList.add('show');
+  } else {
+    msg.classList.remove('show');
+  }
+}
+
+// ── Scroll-Spy ──
+const sections = ['s01','s02','s03','s04','s05','s06'];
+const navLinks = document.querySelectorAll('.nav-item');
+
+function navClick(el) {
+  navLinks.forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  return true;
+}
+
+function onScroll() {
+  const scrollY = window.scrollY || window.pageYOffset;
+  let current = sections[0];
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      const top = el.getBoundingClientRect().top + scrollY;
+      if (scrollY >= top - 80) current = id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href');
+    link.classList.toggle('active', href === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+</script>
+</body>
+</html>

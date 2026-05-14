@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IL/WI Broker Workup — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;
+  --gold:#E8B000;--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-lt:#93C5FD;
+  --amber:#D97706;--red:#EF4444;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+
+/* ── Structure ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── Hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'BW';position:absolute;right:-12px;top:-16px;font-family:'Barlow Condensed',sans-serif;font-size:180px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:640px;line-height:1.7}
+.hero-meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.hero-chip{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px}
+.hero-chip span{color:var(--text2)}
+
+/* ── Territory Header Cards ── */
+.territory-hd{border-radius:10px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.territory-hd.gold{background:rgba(232,176,0,.07);border:1px solid rgba(232,176,0,.3)}
+.territory-hd.blue{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.3)}
+.territory-icon{font-size:28px;line-height:1}
+.territory-info{}
+.territory-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:3px}
+.territory-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;line-height:1.1}
+.territory-name.gold{color:var(--gold);background:none;border:none;padding:0;margin:0}
+.territory-name.blue{color:var(--blue-lt);background:none;border:none;padding:0;margin:0}
+.territory-bdm{font-size:12px;color:var(--text3);margin-top:2px}
+.territory-bdm strong{color:var(--text2)}
+
+/* ── Tier Banner ── */
+.tier-banner{display:flex;align-items:center;gap:12px;margin:24px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.tier-badge-lg{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;padding:3px 12px;border-radius:4px}
+.tb-gold{background:rgba(232,176,0,.15);color:var(--gold);border:1px solid rgba(232,176,0,.35)}
+.tb-blue{background:rgba(59,130,246,.15);color:var(--blue-lt);border:1px solid rgba(59,130,246,.35)}
+.tb-purple{background:rgba(139,92,246,.15);color:var(--purple-lt);border:1px solid rgba(139,92,246,.35)}
+.tier-banner-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+.tier-banner-sub{font-size:12px;color:var(--text3);margin-left:auto}
+
+/* ── Broker Profile Card ── */
+.broker-card{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.broker-card.t1{border-left:4px solid var(--gold)}
+.broker-card.t2{border-left:4px solid var(--blue)}
+.broker-card.t3{border-left:4px solid var(--purple)}
+.broker-card-head{padding:16px 20px 12px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.broker-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--text);line-height:1}
+.broker-type{font-size:11px;color:var(--text3);margin-top:3px}
+.broker-badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.badge-t1{background:rgba(232,176,0,.15);color:var(--gold)}
+.badge-t2{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.badge-t3{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+.badge-hot{background:rgba(239,68,68,.15);color:#FCA5A5}
+.badge-warm{background:rgba(217,119,6,.15);color:#FCD34D}
+.badge-build{background:rgba(61,138,90,.15);color:var(--green-lt)}
+.badge-pm{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+.badge-ins{background:rgba(59,130,246,.12);color:var(--blue-lt)}
+.broker-body{padding:14px 20px}
+.broker-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.broker-field{background:var(--card2);border-radius:7px;padding:10px 13px}
+.field-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.field-value{font-size:12px;color:var(--text2);line-height:1.5}
+.field-value strong{color:var(--text);font-weight:600}
+.broker-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.broker-strategy{background:rgba(232,176,0,.05);border:1px solid rgba(232,176,0,.15);border-radius:7px;padding:12px 14px}
+.broker-strategy.blue{background:rgba(59,130,246,.05);border-color:rgba(59,130,246,.15)}
+.broker-strategy.purple{background:rgba(139,92,246,.05);border-color:rgba(139,92,246,.15)}
+.strat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.strat-label.gold{color:var(--gold)}
+.strat-label.blue{color:var(--blue-lt)}
+.strat-label.purple{color:var(--purple-lt)}
+.strat-text{font-size:12px;color:var(--text2);line-height:1.65}
+.strat-text li{margin-left:16px;margin-bottom:2px}
+
+/* ── Contacts List ── */
+.contacts-list{display:flex;flex-direction:column;gap:4px}
+.contact-row{display:flex;align-items:center;gap:8px}
+.contact-name{font-weight:600;color:var(--text);font-size:12px}
+.contact-title{font-size:11px;color:var(--text3)}
+.contact-sep{color:var(--border);font-size:10px}
+
+/* ── Why They Matter ── */
+.why-bar{display:flex;align-items:flex-start;gap:10px;background:var(--card2);border-radius:7px;padding:10px 13px;margin-bottom:10px}
+.why-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.why-text{font-size:12px;color:var(--text2);line-height:1.6}
+.why-text strong{color:var(--text)}
+
+/* ── Status indicator ── */
+.status-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-hot{background:var(--red)}
+.dot-warm{background:var(--amber)}
+.dot-build{background:var(--green)}
+.dot-prospect{background:var(--blue)}
+.status-text{font-size:12px;color:var(--text2)}
+
+/* ── Phase header ── */
+.phase-hd{border-radius:10px;padding:14px 18px;margin:24px 0 14px;display:flex;align-items:center;gap:12px}
+.phase-hd.blue{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.25)}
+.phase-hd.purple{background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.25)}
+.phase-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;padding:3px 10px;border-radius:4px;letter-spacing:.5px}
+.phase-num.blue{background:rgba(59,130,246,.2);color:var(--blue-lt)}
+.phase-num.purple{background:rgba(139,92,246,.2);color:var(--purple-lt)}
+.phase-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--text)}
+.phase-sub{font-size:11px;color:var(--text3);margin-left:auto}
+
+/* ── Divider ── */
+.part-divider{height:2px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:36px 0}
+
+/* ── Callout ── */
+.callout{display:flex;gap:14px;background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2);border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout.blue{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.2)}
+.callout.purple{background:rgba(139,92,246,.06);border-color:rgba(139,92,246,.2)}
+.callout-icon{font-size:20px;flex-shrink:0}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--gold)}
+.callout.blue .callout-text strong{color:var(--blue-lt)}
+.callout.purple .callout-text strong{color:var(--purple-lt)}
+
+/* ── Summary stat row ── */
+.stat-strip{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.stat-block{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--border)}
+.stat-block:last-child{border-right:none}
+.stat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--gold);line-height:1}
+.stat-val.blue{color:var(--blue-lt)}
+.stat-desc{font-size:10px;color:var(--text3)}
+
+/* ── Footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .header{padding:14px 18px;flex-direction:column;align-items:flex-start;gap:4px}
+  .wrap{padding:24px 16px}
+  .hero{padding:24px 18px}
+  .hero-title{font-size:30px}
+  .broker-grid,.broker-grid-3{grid-template-columns:1fr}
+  .stat-strip{flex-wrap:wrap}
+  .stat-block{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--border)}
+  .tier-banner{flex-wrap:wrap}
+  .tier-banner-sub{margin-left:0;margin-top:4px}
+  .broker-card-head{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+<div class="header">
+  <div class="brand">ServiceMaster KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">IL/WI Broker Workup</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-eyebrow">Account Intelligence · April 2026</div>
+    <div class="hero-title">IL / WI <span>Broker Workup</span></div>
+    <div class="hero-sub">Detailed account profiles and outreach intelligence for priority broker targets across Illinois and Wisconsin territories. Organized by BDM assignment, tier priority, and geographic phase.</div>
+    <div class="hero-meta">
+      <div class="hero-chip">Territory <span>IL · WI</span></div>
+      <div class="hero-chip">Cycle <span>April 2026</span></div>
+      <div class="hero-chip">BDMs <span>B1 Brandon Bynum · B2 Ben Krejcarek</span></div>
+      <div class="hero-chip">Classification <span>Confidential</span></div>
+    </div>
+  </div>
+
+  <!-- ══ PART A: ILLINOIS ══ -->
+  <div class="territory-hd gold">
+    <div class="territory-icon">🟡</div>
+    <div class="territory-info">
+      <div class="territory-label">Part A · Illinois Territory</div>
+      <div class="territory-name gold">Illinois Territory · B1 — Brandon Bynum</div>
+      <div class="territory-bdm">Primary counties: <strong>Lake · McHenry · Northern Cook</strong></div>
+    </div>
+  </div>
+
+  <!-- IL Stat Strip -->
+  <div class="stat-strip">
+    <div class="stat-block">
+      <div class="stat-label">T1 Accounts</div>
+      <div class="stat-val">5</div>
+      <div class="stat-desc">Strategic Priority</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">T2 Accounts</div>
+      <div class="stat-val">7</div>
+      <div class="stat-desc">Active Development</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Key Offices</div>
+      <div class="stat-val">14+</div>
+      <div class="stat-desc">Target Locations</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Focus Segment</div>
+      <div class="stat-val" style="font-size:16px;margin-top:4px">Residential Broker</div>
+      <div class="stat-desc">+ PM + Insurance</div>
+    </div>
+  </div>
+
+  <!-- ══ IL T1 ══ -->
+  <div class="tier-banner">
+    <div class="tier-badge-lg tb-gold">T1</div>
+    <div class="tier-banner-title">Tier 1 — Strategic Accounts</div>
+    <div class="tier-banner-sub">Maximum-effort, executive-level relationships · High revenue potential</div>
+  </div>
+
+  <!-- 1. Baird & Warner -->
+  <div class="broker-card t1">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Baird &amp; Warner</div>
+        <div class="broker-type">Independent Residential Brokerage · Largest Independent in IL</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t1">T1 Strategic</span>
+        <span class="badge badge-hot">High Priority</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Contacts</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Managing Broker — Libertyville</span></div>
+            <div class="contact-row"><span class="contact-name">Managing Broker — Crystal Lake</span></div>
+            <div class="contact-row"><span class="contact-name">Managing Broker — Gurnee</span></div>
+            <div class="contact-row"><span class="contact-name">Office Admin / Transaction Coord.</span></div>
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Office Locations</div>
+          <div class="field-value">
+            <strong>Libertyville</strong> · Lake County anchor<br>
+            <strong>Crystal Lake</strong> · McHenry primary<br>
+            <strong>Gurnee</strong> · Northern Lake Co.<br>
+            <strong>Lake Forest</strong> · Luxury corridor
+          </div>
+        </div>
+      </div>
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Specialties</div>
+          <div class="field-value">High-volume residential · First-time buyers · Relocation · Luxury listings</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Agent Count</div>
+          <div class="field-value"><strong>2,800+</strong> IL agents<br>Largest independent brokerage in state</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Current Status</div>
+          <div class="status-row"><div class="status-dot dot-warm"></div><div class="status-text">Warm — Office introductions begun</div></div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> Largest independent brokerage in Illinois means the highest sheer volume of transactions in our territory. Managing brokers at Lake and McHenry offices control referral preferences for 100s of agents. A single MB endorsement unlocks the entire office roster. Water, fire, and mold calls are constant in residential transactions — we need to be the preferred vendor before listings hit MLS.</div>
+      </div>
+      <div class="broker-strategy">
+        <div class="strat-label gold">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Office-by-office penetration model — each office treated as its own account</li>
+            <li>Managing broker lunch meeting first; then agent-level pop-by with leave-behinds</li>
+            <li>Offer CE credit "Disaster Preparedness for Real Estate Professionals" lunch &amp; learn</li>
+            <li>Provide pre-listing inspection support materials (mold, moisture, odor checklists)</li>
+            <li>Emergency line card placement at each front desk + managing broker cell</li>
+            <li>Close loop: within 48h of any referral, personal thank-you call to referring agent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Coldwell Banker Realty -->
+  <div class="broker-card t1">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Coldwell Banker Realty</div>
+        <div class="broker-type">National Franchise · North Shore &amp; Lake County Offices</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t1">T1 Strategic</span>
+        <span class="badge badge-hot">High Priority</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Contacts</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Managing Broker — Highland Park</span></div>
+            <div class="contact-row"><span class="contact-name">Managing Broker — Northbrook</span></div>
+            <div class="contact-row"><span class="contact-name">Managing Broker — Lake Forest</span></div>
+            <div class="contact-row"><span class="contact-name">Top Producing Agents (target individually)</span></div>
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Office Locations</div>
+          <div class="field-value">
+            <strong>Highland Park</strong> · North Shore flagship<br>
+            <strong>Northbrook</strong> · High-volume suburb<br>
+            <strong>Lake Forest / Lake Bluff</strong> · Luxury<br>
+            <strong>Glenview</strong> · Cook County edge
+          </div>
+        </div>
+      </div>
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Specialties</div>
+          <div class="field-value">Luxury residential · North Shore estates · Relocation services · Corporate buyers</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Market Position</div>
+          <div class="field-value">Dominant North Shore brand · High average sale price · Strong agent tenure</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Current Status</div>
+          <div class="status-row"><div class="status-dot dot-prospect"></div><div class="status-text">Prospecting — Initial outreach Q1</div></div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> High average sale price = high-value property damage claims. When a $900K Highland Park home has a water loss, both the seller and buyer want a premium, documented restoration vendor. CB agents in this market won't refer a vendor they haven't personally vetted — relationship-building is the differentiator here.</div>
+      </div>
+      <div class="broker-strategy">
+        <div class="strat-label gold">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Agent-level relationship building first (don't skip to MB cold)</li>
+            <li>Lunch &amp; learns at Highland Park and Northbrook offices — bring food, keep it 30 min</li>
+            <li>Position SM KWIK as the "white glove" restore option for luxury listings</li>
+            <li>Leave documentation portfolio: before/afters on high-end properties, IICRC certs</li>
+            <li>Target top 10 producing agents by volume for personal 1:1 outreach</li>
+            <li>Annual agent appreciation event co-sponsorship opportunity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RE/MAX -->
+  <div class="broker-card t1">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">RE/MAX (Multiple Franchises)</div>
+        <div class="broker-type">Franchise Network · Independent Owners Across Territory</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t1">T1 Strategic</span>
+        <span class="badge badge-warm">Ongoing Effort</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Franchise Locations</div>
+          <div class="field-value">
+            <strong>RE/MAX Suburban</strong> · Multiple offices<br>
+            <strong>RE/MAX Top Producers</strong> · Lake County<br>
+            <strong>RE/MAX Classic</strong> · McHenry County<br>
+            <strong>RE/MAX Premier</strong> · Waukegan area
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Key Contacts</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Franchise Owner / Broker</span><span class="contact-sep">·</span><span class="contact-title">Per location</span></div>
+            <div class="contact-row"><span class="contact-name">Top Volume Agents</span><span class="contact-sep">·</span><span class="contact-title">Target by GCI rank</span></div>
+            <div class="contact-row"><span class="contact-name">Office Coordinator</span><span class="contact-sep">·</span><span class="contact-title">Referral intake point</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Specialties</div>
+          <div class="field-value">Mixed residential · High agent independence · Strong brand recognition</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Challenge</div>
+          <div class="field-value">High agent turnover = constant re-introduction needed per location</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Current Status</div>
+          <div class="status-row"><div class="status-dot dot-warm"></div><div class="status-text">Active — Rotating coverage needed</div></div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> RE/MAX franchise agents often have strong individual brand identity and referral autonomy — they choose vendors themselves without MB gatekeeping. High agent count across independent franchises means wide referral surface. High turnover means a rotating outreach model is required; any given month there are new agents who have never heard of SM KWIK.</div>
+      </div>
+      <div class="broker-strategy">
+        <div class="strat-label gold">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Quarterly pop-bys at each franchise office — treat as re-introduction cycle</li>
+            <li>Build relationship with franchise owner first; get permission to be on vendor list</li>
+            <li>Drop new agent welcome kits to franchise offices monthly (card + magnet + brochure)</li>
+            <li>Sponsor local RE/MAX agent events where possible (quarterly awards nights)</li>
+            <li>Maintain agent contact database; track new licensees via IDFPR public records</li>
+            <li>Fast turnaround on any referral = best marketing for the next 50 agents</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. @properties Christie's -->
+  <div class="broker-card t1">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">@properties Christie's International</div>
+        <div class="broker-type">Luxury Independent Brokerage · Growing North Shore Presence</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t1">T1 Strategic</span>
+        <span class="badge badge-hot">Luxury Segment</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Contacts</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Managing Partner — North Shore</span></div>
+            <div class="contact-row"><span class="contact-name">Luxury Division Director</span></div>
+            <div class="contact-row"><span class="contact-name">Top Producing Agents (Kenilworth, Winnetka, Lake Forest area)</span></div>
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Office Locations</div>
+          <div class="field-value">
+            <strong>Chicago flagship</strong> + North Shore expansion<br>
+            <strong>Evanston · Winnetka</strong> offices<br>
+            <strong>Lake Forest</strong> · Growth market<br>
+            <strong>Highland Park</strong> · Competitor to CB
+          </div>
+        </div>
+      </div>
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Specialties</div>
+          <div class="field-value">Ultra-luxury residential · Christie's auction integration · International buyer networks</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Avg. Sale Price</div>
+          <div class="field-value">North Shore market: <strong>$1.2M–$4M+</strong> luxury tier listings</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Current Status</div>
+          <div class="status-row"><div class="status-dot dot-prospect"></div><div class="status-text">Prospect — No relationship yet</div></div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> A water or fire loss at a $2M+ property creates pressure for the agent to produce an immediate, impeccable restoration vendor. @properties agents handle the most image-conscious clients in the territory — they need a vendor who presents professionally and communicates at a high level. One successful high-profile job here = word of mouth across the luxury agent community.</div>
+      </div>
+      <div class="broker-strategy">
+        <div class="strat-label gold">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Position SM KWIK around "high-value property damage response" — not just restoration</li>
+            <li>Develop a luxury-tier one-pager: white-glove process, discretion, documentation quality</li>
+            <li>Intro meeting with managing partner — bring credential portfolio + case studies</li>
+            <li>Offer to be an exclusive referral resource for their agents' "emergency vendor" need</li>
+            <li>Co-branding opportunity: "SM KWIK · Preferred by @properties North Shore"</li>
+            <li>Follow up with hand-written notes + premium leave-behinds (not cheap flyers)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Marc Realty Group -->
+  <div class="broker-card t1">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Marc Realty Group</div>
+        <div class="broker-type">Commercial / Investment + Property Management Arm</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t1">T1 Strategic</span>
+        <span class="badge badge-pm">PM Arm</span>
+        <span class="badge badge-hot">Recurring Revenue</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Contacts</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Property Management Director</span></div>
+            <div class="contact-row"><span class="contact-name">Commercial Leasing Lead</span></div>
+            <div class="contact-row"><span class="contact-name">Maintenance Coordinator</span></div>
+            <div class="contact-row"><span class="contact-name">Facilities Manager</span></div>
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Portfolio Overview</div>
+          <div class="field-value">
+            Commercial office/retail · Multi-unit residential<br>
+            <strong>Property management</strong> of 3rd-party assets<br>
+            Investment acquisition active<br>
+            Northern IL focus area
+          </div>
+        </div>
+      </div>
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Specialties</div>
+          <div class="field-value">Commercial brokerage · Tenant rep · Investment sales · Active PM division</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Revenue Potential</div>
+          <div class="field-value">PM arm = <strong>recurring</strong> emergency restoration calls at managed properties</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Current Status</div>
+          <div class="status-row"><div class="status-dot dot-warm"></div><div class="status-text">Warm — PM contact identified</div></div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> The property management arm is the highest-recurring-revenue relationship possible in the commercial segment. Managed properties have water, fire, and mold events regularly — and the PM director controls vendor selection for ALL of them. One approved-vendor relationship here can mean 10–20+ jobs per year without additional prospecting.</div>
+      </div>
+      <div class="broker-strategy">
+        <div class="strat-label gold">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Lead with PM relationship — not brokerage side; different decision makers</li>
+            <li>Meet maintenance coordinator and PM director separately; both influence vendor choice</li>
+            <li>Offer preferred vendor agreement with guaranteed response time SLA (e.g., 2-hour dispatch)</li>
+            <li>Present commercial capabilities: large-loss, desiccant drying, temporary power, tent drying</li>
+            <li>Quarterly account check-in with PM director; provide emergency contact card for all staff</li>
+            <li>Offer to conduct a free property vulnerability assessment for key managed assets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ IL T2 ══ -->
+  <div class="tier-banner">
+    <div class="tier-badge-lg tb-blue">T2</div>
+    <div class="tier-banner-title">Tier 2 — Active Development</div>
+    <div class="tier-banner-sub">Consistent outreach · Build to preferred vendor status over 60–90 days</div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-text"><strong>T2 Strategy:</strong> These accounts receive bi-monthly pop-bys, email cadence, and event sponsorship where available. Goal is to move each account to preferred-vendor status within 90 days. Track every touchpoint. Convert best performers to T1 in the next cycle review.</div>
+  </div>
+
+  <!-- T2: Century 21 -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Century 21 Affiliated</div>
+        <div class="broker-type">National Franchise · Regional IL Presence</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-warm">Active</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Offices &amp; Focus</div>
+          <div class="field-value">Multiple Lake/McHenry County offices · Mid-market residential · Strong agent count</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Approach</div>
+          <div class="field-value">Office manager introductions · Agent email drip · Quarterly pop-by with leave-behinds</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Mid-market residential volume is strong. Focus on office manager as gatekeeper; get on the approved vendor board. C21 agents respond well to speed-of-service messaging — emphasize our 24/7 dispatch and average on-site time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: Compass -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Compass</div>
+        <div class="broker-type">Tech-Forward National Brokerage · Growing IL Footprint</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-build">Emerging</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Profile</div>
+          <div class="field-value">High-end agent recruitment focus · Digital-first culture · Concierge services for listings</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Approach</div>
+          <div class="field-value">LinkedIn outreach to agents · Compass Concierge program angle · Premium positioning</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Compass agents are tech-savvy and research vendors before calling. Ensure our Google profile, reviews, and website are top-tier before outreach. Lead with Compass Concierge alignment — position SM KWIK as a pre-listing service partner that can help agents get homes show-ready faster after damage.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: BHHS -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Berkshire Hathaway HomeServices</div>
+        <div class="broker-type">Premium Franchise · Lake &amp; Northern Cook County</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-hot">Premium Segment</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Profile</div>
+          <div class="field-value">Premium brand positioning · Affluent client base · High average transaction value · Strong agent retention</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Approach</div>
+          <div class="field-value">Managing broker lunch · CE credit lunch &amp; learn · Luxury positioning materials</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Brand alignment matters here — Berkshire agents expect their vendors to match their premium image. Bring documentation portfolio, IICRC master certifications, and insurance-grade reporting capabilities. Sell the agent's reputation protection, not just the restoration service.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: Keller Williams -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Keller Williams (Regional Offices)</div>
+        <div class="broker-type">National Franchise · Multiple Regional Markets</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-warm">Active</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Locations</div>
+          <div class="field-value">KW One Chicagoland · KW North Shore · KW McHenry County · Agent-run team model</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Approach</div>
+          <div class="field-value">Team lead outreach · Mega agent relationships · Vendor referral network integration</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">KW is agent-centric — mega agents run large teams and make their own vendor decisions. Identify top team leaders by volume and approach them directly. KW culture values education; pitch a team meeting presentation on disaster preparedness. Get into the team lead's referral Rolodex and they'll distribute to their whole team.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: Local Boutiques -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Local Boutique Brokerages</div>
+        <div class="broker-type">Crystal Lake · Geneva · St. Charles · McHenry Corridor</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-build">Building</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Firms</div>
+          <div class="field-value">
+            <strong>Hometown Real Estate</strong> · Crystal Lake<br>
+            <strong>Fox &amp; Field</strong> · Geneva/St. Charles corridor<br>
+            <strong>McHenry County boutiques</strong> · Independent<br>
+            <strong>Downtown Geneva brokerages</strong> · Niche market
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Approach</div>
+          <div class="field-value">Owner-operator direct outreach · Community involvement · Local sponsorships · Highly personal approach</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Boutique owners are the broker AND the top agent. One strong relationship = the whole firm. Lean heavily on local community identity — sponsor their office events, join the same Chamber of Commerce, attend local RE board meetings. These relationships take longer to build but generate extremely loyal referrals once established.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: Insurance Agencies -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Key Insurance Agency Clusters</div>
+        <div class="broker-type">State Farm · Allstate · Independent Agents — Lake &amp; McHenry Counties</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-ins">Insurance</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Clusters</div>
+          <div class="field-value">
+            <strong>State Farm agents</strong> · Libertyville, Waukegan, Gurnee clusters<br>
+            <strong>Allstate agents</strong> · Lake County independent operators<br>
+            <strong>Independent agents</strong> · High referral autonomy<br>
+            <strong>Erie / Farmers agents</strong> · McHenry County
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Contact Targets</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Agent Owner / Principal</span><span class="contact-sep">·</span><span class="contact-title">Direct referral decision</span></div>
+            <div class="contact-row"><span class="contact-name">Claims Liaison (if applicable)</span></div>
+            <div class="contact-row"><span class="contact-name">Office Manager</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Insurance agents are a top-tier referral source — they're often the first call when a client has a water or fire loss. State Farm and Allstate agents have preferred vendor lists but also personal relationships. Independent agents have full autonomy. Message: we work with all major carriers, handle documentation for claims, and make the agent look like a hero to their client. Offer to conduct a claims process walkthrough at their office.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- T2: Property Managers -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Regional Property Management Companies</div>
+        <div class="broker-type">Residential &amp; Commercial PM — Lake/McHenry/Northern Cook</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">T2 Development</span>
+        <span class="badge badge-pm">PM Segment</span>
+        <span class="badge badge-hot">Recurring Revenue</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Companies</div>
+          <div class="field-value">
+            <strong>Inland Real Estate Income Trust</strong> · Regional PM<br>
+            <strong>Westward360</strong> · Chicago/suburban PM<br>
+            <strong>Associa Midwest</strong> · HOA/condo<br>
+            <strong>Local independents</strong> · 50–500 unit portfolios
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Decision Makers</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Maintenance Director</span><span class="contact-sep">·</span><span class="contact-title">Primary contact</span></div>
+            <div class="contact-row"><span class="contact-name">Property Manager</span><span class="contact-sep">·</span><span class="contact-title">Per-property authority</span></div>
+            <div class="contact-row"><span class="contact-name">VP Operations</span><span class="contact-sep">·</span><span class="contact-title">Approved vendor list</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">PM companies generate the most consistent restoration revenue of any referral category. Water losses in multi-unit buildings, HVAC leaks, and storm damage are recurring. Pitch a preferred vendor agreement with documented SLA: 2-hour response, 24/7 availability, direct billing, insurance-ready documentation. A single PM company managing 200+ units could generate 15–30+ annual jobs.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PART B DIVIDER ══ -->
+  <div class="part-divider"></div>
+
+  <!-- ══ PART B: WISCONSIN ══ -->
+  <div class="territory-hd blue">
+    <div class="territory-icon">🔵</div>
+    <div class="territory-info">
+      <div class="territory-label">Part B · Wisconsin Territory</div>
+      <div class="territory-name blue">Wisconsin Territory · B2 — Ben Krejcarek</div>
+      <div class="territory-bdm">Geographic phasing: <strong>Kenosha County → Racine County → Milwaukee (Phase 3)</strong></div>
+    </div>
+  </div>
+
+  <!-- WI Stat Strip -->
+  <div class="stat-strip">
+    <div class="stat-block">
+      <div class="stat-label">Phase 1</div>
+      <div class="stat-val blue">Kenosha</div>
+      <div class="stat-desc">Anchor County — Active Now</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Phase 2</div>
+      <div class="stat-val blue">Racine</div>
+      <div class="stat-desc">Build While Phase 1 Matures</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Phase 3</div>
+      <div class="stat-val" style="font-size:18px;color:var(--purple-lt);margin-top:4px">Milwaukee</div>
+      <div class="stat-desc">Selective Entry Only</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">Strategy</div>
+      <div class="stat-val" style="font-size:14px;color:var(--text2);margin-top:6px">County-by-County Depth</div>
+      <div class="stat-desc">Not broad — deep penetration</div>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <div class="callout-icon">🗺️</div>
+    <div class="callout-text"><strong>WI Territory Philosophy:</strong> The Wisconsin expansion follows a phased, geographic model. Establish Kenosha County as a fully-penetrated anchor before expanding significantly into Racine. Milwaukee is a Phase 3 target — selective entry only when Phase 1 and Phase 2 relationships are generating consistent work. Do not spread thin across all three simultaneously.</div>
+  </div>
+
+  <!-- ══ PHASE 1 ══ -->
+  <div class="phase-hd blue">
+    <div class="phase-num blue">Phase 1</div>
+    <div class="phase-title">Kenosha County — Anchor Accounts</div>
+    <div class="phase-sub">Priority: Active Now · Full Penetration Target</div>
+  </div>
+
+  <!-- WI: Kenosha Realtors -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Kenosha Area Realtors &amp; Association Members</div>
+        <div class="broker-type">Kenosha-Racine Association of Realtors (KRAR) · Active Agents</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 1</span>
+        <span class="badge badge-hot">Priority</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Agent Targets</div>
+          <div class="field-value">
+            <strong>Top 20 agents by volume</strong> · KRAR rankings<br>
+            <strong>Managing brokers</strong> · Shorewest Kenosha office<br>
+            <strong>Re/Max agents</strong> · Kenosha market<br>
+            <strong>First Weber Kenosha</strong> · Regional franchise
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Association Touchpoints</div>
+          <div class="field-value">
+            KRAR monthly meetings · Attend as guest<br>
+            Agent education events · CE credit opportunities<br>
+            KRAR annual charity events · Sponsorship<br>
+            Kenosha Chamber of Commerce
+          </div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> The Kenosha real estate market is tight-knit. Agents know each other and share vendor recommendations frequently at association meetings. Getting one or two visible endorsements from respected KRAR members will cascade quickly through the local agent community. Attend KRAR meetings as a sponsor or vendor presenter early.</div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Attend KRAR monthly meetings — introduce SM KWIK, hand cards personally</li>
+            <li>Sponsor a KRAR quarterly event (catered lunch, golf outing, or awards night)</li>
+            <li>Target top 20 agents for personal 1:1 lunch meetings over 90 days</li>
+            <li>Office pop-bys: Shorewest Kenosha, First Weber, RE/MAX, Coldwell local office</li>
+            <li>CE credit presentation offer — "Protecting Your Listing: Water &amp; Fire Damage Basics"</li>
+            <li>Build a Kenosha agent contact list from KRAR directory; track all touchpoints</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Kenosha PM -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Kenosha County Property Management Companies</div>
+        <div class="broker-type">Residential &amp; Commercial PM · High Recurring Revenue Potential</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 1</span>
+        <span class="badge badge-pm">PM Segment</span>
+        <span class="badge badge-hot">Recurring Revenue</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Companies</div>
+          <div class="field-value">
+            <strong>Inland Management</strong> · Multi-unit residential<br>
+            <strong>Kenosha PM independents</strong> · 50–300 unit range<br>
+            <strong>HOA management firms</strong> · Condo associations<br>
+            <strong>Commercial property owners</strong> · Industrial/retail
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Contact Targets</div>
+          <div class="field-value contacts-list">
+            <div class="contact-row"><span class="contact-name">Maintenance Supervisor</span><span class="contact-sep">·</span><span class="contact-title">Primary gatekeeper</span></div>
+            <div class="contact-row"><span class="contact-name">Property Manager</span><span class="contact-sep">·</span><span class="contact-title">Daily dispatch authority</span></div>
+            <div class="contact-row"><span class="contact-name">Operations Director</span><span class="contact-sep">·</span><span class="contact-title">Vendor approval</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Kenosha PM companies managing multi-family residential are the fastest path to recurring revenue in Phase 1. Water intrusion events happen monthly in multi-unit buildings. Preferred vendor agreement with guaranteed 2-hour response time is the pitch. Offer a free emergency preparedness walkthrough of their top 3 properties to begin the relationship.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Kenosha Insurance -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Kenosha Insurance Agency Clusters</div>
+        <div class="broker-type">Independent Agents · State Farm · Allstate · Captive Agents</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 1</span>
+        <span class="badge badge-ins">Insurance</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Agent Types</div>
+          <div class="field-value">
+            <strong>Independent agents</strong> · Full referral autonomy<br>
+            <strong>State Farm cluster</strong> · Kenosha/Pleasant Prairie<br>
+            <strong>Allstate agents</strong> · Kenosha city offices<br>
+            <strong>Erie Insurance agents</strong> · SE Wisconsin presence
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Outreach Method</div>
+          <div class="field-value">Office pop-bys · Agent lunch meetings · Claims process presentation · Emergency card placement</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Insurance agents in Kenosha are often first-call for policyholders after a loss. SM KWIK being top of mind when that call comes in is the entire objective. Key message: we work seamlessly with all carriers, our documentation is insurance-grade, and we protect the agent's relationship with their client by handling the chaos professionally. Meet every agent within 20 miles of downtown Kenosha in Phase 1.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Kenosha Contractors -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Kenosha Area Contractor Network</div>
+        <div class="broker-type">GCs · Plumbers · HVAC · Roofing — Referral &amp; Networking Partners</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 1</span>
+        <span class="badge badge-build">Network</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Trades</div>
+          <div class="field-value">
+            <strong>General contractors</strong> · Remodel/build firms<br>
+            <strong>Plumbers</strong> · Emergency water calls<br>
+            <strong>Roofing companies</strong> · Storm damage partners<br>
+            <strong>HVAC contractors</strong> · Moisture/mold referrals
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Strategy</div>
+          <div class="field-value">Cross-referral network · Lunch with top GCs · Kenosha Builders Association · Chamber networking events</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Contractors are referral partners, not clients. A plumber who finds a burst pipe refers the mitigation work; a GC doing a remodel might find hidden mold. Build the contractor network in parallel with broker outreach. Join the Kenosha/Racine Builders Association. The contractor-to-SM KWIK referral loop is bidirectional — we can refer reconstruction work back to GCs, creating mutual value.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PHASE 2 ══ -->
+  <div class="phase-hd blue">
+    <div class="phase-num blue">Phase 2</div>
+    <div class="phase-title">Racine County — Building Accounts</div>
+    <div class="phase-sub">Begin while Phase 1 matures · Targeted, not saturated</div>
+  </div>
+
+  <!-- WI: Racine Realtors -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Racine Board of Realtors Members</div>
+        <div class="broker-type">Racine County Association · Active Agent Network</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 2</span>
+        <span class="badge badge-warm">Building</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Key Targets</div>
+          <div class="field-value">
+            <strong>Shorewest Racine</strong> · Dominant regional brand<br>
+            <strong>First Weber Racine</strong> · Statewide franchise<br>
+            <strong>RE/MAX Racine franchises</strong> · Multiple offices<br>
+            <strong>Local independent brokers</strong> · Racine city
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Association Access</div>
+          <div class="field-value">Racine County Association of Realtors (RCAR) · Monthly meetings · Annual education events · Board sponsorship opportunities</div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> Racine County has a steady residential market with strong homeowner density. Shorewest and First Weber are the dominant brands here — a preferred vendor relationship with either is a significant win. The Racine market is close-knit; early relationships with key agents will drive word-of-mouth quickly.</div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Outreach Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Begin RCAR attendance after 60 days of Kenosha Phase 1 outreach is underway</li>
+            <li>Target Shorewest Racine managing broker as top Phase 2 priority</li>
+            <li>First Weber Racine — replicate IL franchise model, office manager first</li>
+            <li>Sponsor RCAR quarterly event; introduce SM KWIK to broader agent community</li>
+            <li>Racine market messaging: emphasize quick dispatch from Kenosha base (short drive time)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Burlington/Waterford -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Burlington / Waterford Area Brokers</div>
+        <div class="broker-type">Rural-Suburban Transition · Racine County West</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 2</span>
+        <span class="badge badge-build">Emerging</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Market Profile</div>
+          <div class="field-value">Rural/suburban hybrid · Older housing stock = higher moisture/mold risk · Fewer vendors competing · Strong local loyalty</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Key Targets</div>
+          <div class="field-value">
+            <strong>Local independent brokers</strong> · Burlington city<br>
+            <strong>Century 21 Affiliated</strong> · SE WI offices<br>
+            <strong>Boutique firms</strong> · Waterford, Union Grove area<br>
+            <strong>Local insurance agents</strong> · Farmers/State Farm
+          </div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Burlington/Waterford represent lower volume but less competition. Older housing stock in these markets creates recurring mold and moisture remediation needs. A single "go-to" restoration vendor often wins the entire local agent community. Attend Burlington Area Chamber events. Emphasize response time advantage from Kenosha base — still within 30 minutes of these markets.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Racine PM -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Racine County Property Managers</div>
+        <div class="broker-type">Multi-Family · Commercial · HOA Management</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 2</span>
+        <span class="badge badge-pm">PM Segment</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Companies</div>
+          <div class="field-value">Racine residential PM firms · Waterford HOA management · Local commercial property owners · Multi-family operators</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Approach</div>
+          <div class="field-value">Same preferred vendor agreement model as Kenosha PM approach · Leverage any Kenosha PM references as proof of service quality</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Use any completed Kenosha PM jobs as case studies and references when approaching Racine PMs. Word travels between PM directors — a strong performance in Kenosha becomes the pitch in Racine. Prioritize Racine city multi-family buildings (older stock, higher event frequency) over suburban single-family PM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI: Racine Commercial -->
+  <div class="broker-card t2">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Racine Commercial &amp; Industrial Contacts</div>
+        <div class="broker-type">Commercial Real Estate · Industrial Properties · Racine Harbor District</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t2">Phase 2</span>
+        <span class="badge badge-build">Commercial</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Segments</div>
+          <div class="field-value">
+            <strong>Racine Harbor / Downtown</strong> · Redevelopment contacts<br>
+            <strong>Industrial park operators</strong> · Johnson Controls area<br>
+            <strong>Commercial RE brokers</strong> · NAI, CBRE Racine contacts<br>
+            <strong>Retail property managers</strong> · Strip center operators
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Why Commercial in Racine</div>
+          <div class="field-value">Racine has active commercial redevelopment, aging industrial stock, and harbor district renewal — all generating large-loss restoration opportunities</div>
+        </div>
+      </div>
+      <div class="broker-strategy blue">
+        <div class="strat-label blue">Strategy Notes</div>
+        <div class="strat-text">Commercial large-loss jobs in Racine represent high revenue per event. Target commercial RE brokers and facility managers at larger employers. The Racine harbor redevelopment zone creates contacts with property owners doing active renovation — pre-position SM KWIK as a restoration partner for renovation-related water/mold discoveries. Join Racine County Business Alliance for networking access.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PHASE 3 ══ -->
+  <div class="phase-hd purple">
+    <div class="phase-num purple">Phase 3</div>
+    <div class="phase-title">Milwaukee — Selective Entry</div>
+    <div class="phase-sub">When Phase 1 + 2 established · Not broad coverage</div>
+  </div>
+
+  <div class="callout purple">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-text"><strong>Phase 3 Philosophy:</strong> Milwaukee is a large, competitive market. SM KWIK enters selectively — targeting specific neighborhoods and account types where response time from Kenosha is competitive and where competition is thinner. Do NOT attempt broad Milwaukee coverage before Phase 1 and 2 are generating consistent referral flow. Quality over quantity.</div>
+  </div>
+
+  <!-- Milwaukee: Shorewest + First Weber -->
+  <div class="broker-card t3">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Shorewest Realtors &amp; First Weber</div>
+        <div class="broker-type">Dominant Wisconsin Statewide Brokerages · Milwaukee Market Leaders</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t3">Phase 3</span>
+        <span class="badge badge-pm">Flagship WI Brands</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Shorewest Profile</div>
+          <div class="field-value">
+            <strong>Largest WI-based brokerage</strong><br>
+            Family-owned, 70+ years<br>
+            Strong South Side Milwaukee presence<br>
+            30+ offices statewide
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">First Weber Profile</div>
+          <div class="field-value">
+            <strong>Statewide franchise network</strong><br>
+            Strong Milwaukee metro presence<br>
+            Corporate relocation division<br>
+            Active new construction segment
+          </div>
+        </div>
+      </div>
+      <div class="why-bar">
+        <div class="why-icon">⭐</div>
+        <div class="why-text"><strong>Why They Matter:</strong> Shorewest and First Weber are THE two dominant Wisconsin brands. A vendor relationship with either carries enormous credibility across the state. However, these are large organizations with established vendor lists — entry requires either a warm introduction from a known agent contact (build in Phase 1/2) or a compelling case study from successful SE Wisconsin work. Do not cold-approach at the corporate level.</div>
+      </div>
+      <div class="broker-strategy purple">
+        <div class="strat-label purple">Phase 3 Entry Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Use Phase 1/2 agent relationships as warm introductions to Milwaukee-office counterparts</li>
+            <li>Target Shorewest South Side offices first — closest to Kenosha base, strongest response time</li>
+            <li>First Weber: approach individual office managing brokers, not corporate; same model as IL</li>
+            <li>Build a Wisconsin-specific case study portfolio before approaching Milwaukee offices</li>
+            <li>Attend Wisconsin Realtors Association (WRA) events to build statewide brand presence</li>
+            <li>Phase 3 KPI: preferred vendor status at 2 Shorewest offices and 1 First Weber office</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milwaukee: South Side Focus -->
+  <div class="broker-card t3">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">South Side Milwaukee Focus Area</div>
+        <div class="broker-type">Bay View · Walker's Point · Lincoln Village · Residential Dense Market</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t3">Phase 3</span>
+        <span class="badge badge-build">Geographic Focus</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Why South Side First</div>
+          <div class="field-value">Closest to Kenosha base (30–40 min drive) · Dense older housing stock · High mold/water event frequency · Active agent community</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Target Agents</div>
+          <div class="field-value">Bay View specialists · Polish/Hispanic corridor agents · Urban infill specialists · South Side boutique brokerages</div>
+        </div>
+      </div>
+      <div class="broker-strategy purple">
+        <div class="strat-label purple">Phase 3 Entry Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Bay View is trendy and agent-heavy — active social media and community presence matters</li>
+            <li>South Side housing stock is 1920s–1960s vintage: high mold, moisture, lead paint comorbidity</li>
+            <li>Position SM KWIK as the urban restoration specialist with appropriate certifications</li>
+            <li>Attend South Side neighborhood business events and real estate meetups</li>
+            <li>Target agents active in Bay View, Walker's Point, and Lincoln Village MLS data</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milwaukee: Commercial/Industrial -->
+  <div class="broker-card t3">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Milwaukee Commercial &amp; Industrial Contacts</div>
+        <div class="broker-type">Commercial RE Brokers · Industrial Property Owners · Facility Managers</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t3">Phase 3</span>
+        <span class="badge badge-build">Commercial</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid">
+        <div class="broker-field">
+          <div class="field-label">Target Segment</div>
+          <div class="field-value">
+            <strong>CBRE / JLL Milwaukee</strong> · Major CRE firms<br>
+            <strong>Colliers Milwaukee</strong> · Industrial specialists<br>
+            <strong>Local industrial park operators</strong><br>
+            <strong>Menomonee Valley contacts</strong> · Active redevelopment
+          </div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Approach Timing</div>
+          <div class="field-value">Phase 3 only — requires established WI reputation and demonstrated large-loss commercial capability from Phase 1/2 work</div>
+        </div>
+      </div>
+      <div class="broker-strategy purple">
+        <div class="strat-label purple">Phase 3 Entry Strategy</div>
+        <div class="strat-text">
+          <ul>
+            <li>Commercial Milwaukee requires IICRC large-loss credentials front and center</li>
+            <li>CBRE and JLL have formal vendor approval processes — begin application in Phase 2 prep</li>
+            <li>Menomonee Valley redevelopment contacts accessible via Milwaukee 7 economic network</li>
+            <li>Target facility managers at major Milwaukee employers (healthcare, manufacturing, education)</li>
+            <li>Consider joining BOMA Wisconsin for commercial property access and networking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milwaukee: Phase 3 Strategy Summary -->
+  <div class="broker-card t3">
+    <div class="broker-card-head">
+      <div>
+        <div class="broker-name">Milwaukee Entry — Strategic Overview</div>
+        <div class="broker-type">Selective Penetration Model · Not Broad Coverage</div>
+      </div>
+      <div class="broker-badges">
+        <span class="badge badge-t3">Phase 3 Summary</span>
+      </div>
+    </div>
+    <div class="broker-body">
+      <div class="broker-grid-3">
+        <div class="broker-field">
+          <div class="field-label">Geographic Priority</div>
+          <div class="field-value"><strong>South Side first</strong> — closest to base<br>Then Bay View, Walker's Point<br>North Side / Downtown: Phase 3b</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Entry Criteria</div>
+          <div class="field-value">Phase 1 generating 8+ jobs/mo<br>Phase 2 generating 4+ jobs/mo<br>WI reputation established</div>
+        </div>
+        <div class="broker-field">
+          <div class="field-label">Phase 3 KPI</div>
+          <div class="field-value">2 Shorewest office relationships<br>1 First Weber office<br>3 Milwaukee PM accounts<br>1 commercial RE firm</div>
+        </div>
+      </div>
+      <div class="broker-strategy purple">
+        <div class="strat-label purple">Strategic Rationale</div>
+        <div class="strat-text">
+          Milwaukee is 60–75 minutes from Kenosha. Response time competitiveness is limited for North/West Milwaukee. SM KWIK Milwaukee entry focuses on high-value, high-margin accounts where relationship and reputation outweigh raw response time. Commercial large-loss jobs and luxury residential are the primary targets — not commodity water calls that require hyper-local response. Build the Milwaukee brand through excellent Kenosha/Racine work that agents and PMs talk about.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<div class="doc-footer">
+  ServiceMaster KWIK Restore · BDM Command Center · IL/WI Broker Workup · April 2026 · Confidential Internal Use Only
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Command Center Training — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;
+  --border:#2A3550;--gold:#E8B000;--gold-bg:rgba(232,176,0,.08);
+  --gold-br:rgba(232,176,0,.25);--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-bg:rgba(61,138,90,.1);--green-br:rgba(61,138,90,.35);--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-bg:rgba(59,130,246,.1);--blue-br:rgba(59,130,246,.3);--blue-lt:#93C5FD;
+  --amber:#D97706;--amber-bg:rgba(217,119,6,.1);--amber-lt:#FCD34D;
+  --red:#EF4444;--red-bg:rgba(239,68,68,.1);--red-br:rgba(239,68,68,.3);--red-lt:#FCA5A5;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px}
+
+/* ── SHELL ── */
+.shell{display:flex;flex-direction:column;height:100vh}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy2);border-bottom:2px solid var(--gold);padding:0 24px;height:52px;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:16px}
+.hdr-brand{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;color:var(--gold)}
+.hdr-brand span{color:var(--text3);font-weight:400;font-size:13px;margin-left:8px}
+.progress-track{flex:1;max-width:260px;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar{height:100%;background:var(--gold);border-radius:3px;transition:width .4s}
+.hdr-pct{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--gold);min-width:36px}
+
+/* ── BODY ── */
+.body-wrap{display:flex;flex:1;overflow:hidden}
+
+/* ── LEFT NAV ── */
+.left-nav{width:220px;background:var(--navy2);border-right:1px solid var(--border);
+  overflow-y:auto;flex-shrink:0;padding:12px 0}
+.ln-section{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text3);padding:8px 16px 4px;margin-top:6px}
+.ln-item{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;
+  border-left:2px solid transparent;transition:all .12s;font-size:11px;font-weight:600;color:var(--text3)}
+.ln-item:hover{background:rgba(255,255,255,.03);color:var(--text2)}
+.ln-item.active{background:var(--gold-bg);border-left-color:var(--gold);color:var(--gold)}
+.ln-item.done{color:var(--green-lt)}
+.ln-item.done .ln-check{color:var(--green-lt)}
+.ln-ico{font-size:13px;width:16px;text-align:center;flex-shrink:0}
+.ln-label{flex:1}
+.ln-check{font-size:10px;color:var(--text3);flex-shrink:0}
+
+/* ── MAIN CONTENT ── */
+.main{flex:1;overflow-y:auto;padding:28px 32px;max-width:860px}
+
+/* ── LESSON PANEL ── */
+.lesson{display:none;animation:fadeIn .25s ease}
+.lesson.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.lesson-eyebrow{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:8px}
+.lesson-title{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;
+  color:var(--text);line-height:1.05;margin-bottom:10px}
+.lesson-lead{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:20px;max-width:660px}
+
+/* ── MOCK UI ── */
+.mock-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;margin-bottom:20px;position:relative}
+.mock-topbar{background:var(--navy2);border-bottom:1px solid var(--border);
+  height:40px;display:flex;align-items:center;padding:0 14px;gap:10px}
+.mock-brand{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold)}
+.mock-pill{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;
+  padding:2px 8px;border-radius:4px;background:var(--gold-bg);color:var(--gold);
+  border:1px solid var(--gold-br)}
+.mock-body{display:flex;height:220px}
+.mock-sidebar{width:140px;background:var(--navy2);border-right:1px solid var(--border);
+  padding:8px 0;flex-shrink:0}
+.mock-nav-sec{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--text3);padding:5px 10px 2px}
+.mock-nav{padding:5px 10px;font-size:10px;font-weight:600;color:var(--text3);
+  border-left:2px solid transparent;display:flex;align-items:center;gap:5px}
+.mock-nav.active{background:var(--gold-bg);border-left-color:var(--gold);color:var(--gold)}
+.mock-content{flex:1;padding:12px;overflow:hidden}
+
+/* Highlight overlay for callouts */
+.mock-highlight{position:absolute;border:2px solid var(--gold);border-radius:6px;
+  box-shadow:0 0 0 4px rgba(232,176,0,.15);pointer-events:none;
+  animation:highlightPulse 2s infinite}
+@keyframes highlightPulse{0%,100%{box-shadow:0 0 0 4px rgba(232,176,0,.15)}
+  50%{box-shadow:0 0 0 8px rgba(232,176,0,.08)}}
+
+/* ── CALLOUT BOX ── */
+.callout-box{display:flex;gap:12px;border-radius:8px;padding:13px 16px;margin:14px 0;
+  border-left:3px solid}
+.callout-box.tip{background:var(--gold-bg);border-color:var(--gold)}
+.callout-box.info{background:var(--blue-bg);border-color:var(--blue)}
+.callout-box.warn{background:var(--amber-bg);border-color:var(--amber)}
+.callout-box.do{background:var(--green-bg);border-color:var(--green)}
+.callout-box.dont{background:var(--red-bg);border-color:var(--red)}
+.callout-ico{font-size:18px;flex-shrink:0;margin-top:1px}
+.callout-body{font-size:12px;line-height:1.8}
+.callout-body strong{font-weight:700}
+.callout-box.tip .callout-body{color:var(--text2)} .callout-box.tip .callout-body strong{color:var(--gold)}
+.callout-box.info .callout-body{color:var(--blue-lt)} .callout-box.info .callout-body strong{color:var(--text)}
+.callout-box.warn .callout-body{color:var(--amber-lt)}
+.callout-box.do .callout-body{color:var(--green-lt)}
+.callout-box.dont .callout-body{color:var(--red-lt)}
+
+/* ── STEP LIST ── */
+.step-list{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.step-row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.step-row:last-child{border-bottom:none}
+.step-num{background:var(--gold);color:#0B1220;font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;font-size:12px;width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.step-desc{font-size:12px;color:var(--text2);line-height:1.6}
+
+/* ── TRY IT ZONE ── */
+.try-zone{background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;margin:14px 0}
+.try-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.try-input{background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:8px 12px;color:var(--text);font-size:13px;font-family:'Barlow',sans-serif;
+  outline:none;width:100%;margin-bottom:8px;transition:border-color .15s}
+.try-input:focus{border-color:var(--gold-br)}
+.try-select{background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:7px 10px;color:var(--text);font-size:12px;font-family:'Barlow',sans-serif;
+  outline:none;width:100%;margin-bottom:8px}
+.try-result{display:none;padding:10px 12px;border-radius:6px;font-size:12px;font-weight:600;margin-top:6px}
+.try-result.show{display:block}
+.try-result.pass{background:var(--green-bg);border:1px solid var(--green-br);color:var(--green-lt)}
+.try-result.fail{background:var(--red-bg);border:1px solid var(--red-br);color:var(--red-lt)}
+
+/* ── QUIZ ── */
+.quiz-q{font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.quiz-opt{background:var(--card2);border:1px solid var(--border);border-radius:7px;
+  padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text2);
+  transition:all .12s;display:flex;align-items:center;gap:10px}
+.quiz-opt:hover{border-color:var(--gold-br);color:var(--text)}
+.quiz-opt.correct{background:var(--green-bg);border-color:var(--green-br);color:var(--green-lt)}
+.quiz-opt.wrong{background:var(--red-bg);border-color:var(--red-br);color:var(--red-lt)}
+.quiz-opt.reveal{background:var(--green-bg);border-color:var(--green-br);color:var(--green-lt)}
+.quiz-opt-letter{background:var(--border);color:var(--text3);width:22px;height:22px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;flex-shrink:0}
+.quiz-feedback{padding:10px 14px;border-radius:7px;font-size:12px;font-weight:600;
+  margin-top:8px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.pass{background:var(--green-bg);border:1px solid var(--green-br);color:var(--green-lt)}
+.quiz-feedback.fail{background:var(--red-bg);border:1px solid var(--red-br);color:var(--red-lt)}
+
+/* ── SCORE CARD ── */
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:32px;text-align:center;max-width:500px;margin:20px auto}
+.score-n{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;line-height:1}
+.score-label{font-size:13px;color:var(--text2);margin-top:6px}
+.score-bar{height:10px;background:var(--border);border-radius:5px;
+  overflow:hidden;margin:16px 0}
+.score-fill{height:100%;border-radius:5px;transition:width 1s ease}
+
+/* ── NAV BUTTONS ── */
+.lesson-nav{display:flex;align-items:center;gap:10px;margin-top:24px;padding-top:16px;
+  border-top:1px solid var(--border)}
+.nav-btn{padding:9px 20px;border-radius:7px;font-size:12px;font-weight:700;
+  font-family:'Barlow',sans-serif;cursor:pointer;border:1px solid transparent;
+  text-transform:uppercase;letter-spacing:.4px;transition:all .15s}
+.btn-next{background:var(--gold);color:#0B1220;border-color:var(--gold)}
+.btn-next:hover{background:var(--gold-lt)}
+.btn-prev{background:transparent;color:var(--text3);border-color:var(--border)}
+.btn-prev:hover{color:var(--text2)}
+.lesson-counter{flex:1;text-align:center;font-size:11px;color:var(--text3)}
+
+/* ── MINI MOCKUPS ── */
+.mini-hub{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:100%}
+.hub-ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--card2);border-radius:8px;padding:10px}
+.hub-ring{width:60px;height:60px;border-radius:50%;border:4px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;position:relative}
+.hub-ring-n{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold)}
+.hub-ring-label{font-size:8px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.hub-recent{background:var(--card2);border-radius:8px;padding:8px;overflow:hidden}
+.hub-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);font-size:9px}
+.hub-row:last-child{border-bottom:none}
+.hub-row-name{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70px}
+.hub-row-type{color:var(--text3)}
+
+.mini-route{display:flex;flex-direction:column;gap:6px;height:100%}
+.route-day{background:var(--card2);border-radius:6px;padding:6px 8px;display:flex;align-items:center;gap:6px;border-left:2px solid var(--gold)}
+.route-day-name{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--gold);width:28px}
+.route-day-county{font-size:9px;color:var(--text2);flex:1}
+.route-day-n{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:900;color:var(--text3)}
+
+.mini-consult{padding:4px 0}
+.consult-type-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ct-chip{padding:3px 8px;border-radius:4px;font-size:9px;font-weight:700;cursor:pointer;
+  background:var(--card2);border:1px solid var(--border);color:var(--text3);transition:all .1s}
+.ct-chip.sel{background:var(--gold-bg);border-color:var(--gold-br);color:var(--gold)}
+.consult-form-row{display:flex;gap:6px;margin-bottom:5px}
+.consult-fi{background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:4px 7px;color:var(--text3);font-size:9px;font-family:'Barlow',sans-serif;flex:1}
+
+/* ── ROLE BADGE ── */
+.role-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;
+  border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.rb-b1{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-br)}
+.rb-b2{background:var(--blue-bg);color:var(--blue-lt);border:1px solid var(--blue-br)}
+.rb-d1{background:rgba(139,92,246,.1);color:var(--purple-lt);border:1px solid rgba(139,92,246,.3)}
+.rb-all{background:var(--card2);color:var(--text2);border:1px solid var(--border)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-brand">Command Center Training <span>BDM Platform Guide</span></div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+  <div class="hdr-pct" id="pctLabel">0%</div>
+</div>
+
+<div class="body-wrap">
+
+<!-- LEFT NAV -->
+<div class="left-nav" id="leftNav"></div>
+
+<!-- MAIN -->
+<div class="main" id="mainContent"></div>
+
+</div><!-- body-wrap -->
+</div><!-- shell -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  CURRICULUM
+// ═══════════════════════════════════════════════════════════════════
+var SECTIONS = [
+  { label:'Getting Started', lessons:[
+    'welcome','roles','navigation'
+  ]},
+  { label:'Daily Operations', lessons:[
+    'weekly_hub','dispatch','routing','daily_planner'
+  ]},
+  { label:'Pipeline Tools', lessons:[
+    'consultation','pricing_estimator','assessment_scheduler','consult_log'
+  ]},
+  { label:'Tracking & Logging', lessons:[
+    'activity_log','referral_tracker'
+  ]},
+  { label:'Growth Tools', lessons:[
+    'sales_nav','territory','vertical_database','reengagement'
+  ]},
+  { label:'Data & Import', lessons:[
+    'import_upload','training_section','reporting'
+  ]},
+  { label:'Director (D1)', lessons:[
+    'dir_overview','dept_report','meeting_agenda','one_on_one'
+  ]},
+  { label:'Backend & Settings', lessons:[
+    'supabase_backend','settings_panel','data_sync'
+  ]},
+  { label:'Knowledge Check', lessons:[
+    'quiz','completion'
+  ]},
+];
+
+// ── LESSON CONTENT ──────────────────────────────────────────────────
+var LESSONS = {
+
+welcome: {
+  title:'Welcome to the Command Center',
+  eyebrow:'Module 1 of 27 — Getting Started',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The BDM Command Center is your all-in-one field operations platform — built specifically for the ServiceMaster KWIK Restore team. Powered by a Supabase cloud backend, your data syncs in real-time across devices and roles. This training will walk you through every section so you can use it confidently from day one.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar">
+        <div class="mock-brand">SM KWIK <em style="color:var(--gold)">Command Center</em></div>
+        <div class="mock-pill">B1</div>
+        <div style="flex:1"></div>
+        <div style="font-size:10px;color:var(--text3)">⚙️ Settings</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;height:160px;flex-direction:column;gap:10px;background:var(--navy)">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--text)">BDM Command Center</div>
+        <div style="font-size:12px;color:var(--text3)">Select your role to continue</div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <div style="background:var(--card);border:1px solid var(--gold-br);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold)">B1</div>
+            <div style="font-size:9px;color:var(--text2)">Brandon</div>
+          </div>
+          <div style="background:var(--card);border:1px solid var(--blue-br);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--blue-lt)">B2</div>
+            <div style="font-size:9px;color:var(--text2)">Ben</div>
+          </div>
+          <div style="background:var(--card);border:1px solid rgba(139,92,246,.3);border-radius:8px;padding:10px 16px;text-align:center;min-width:80px;position:relative">
+            <div style="position:absolute;top:4px;right:4px;background:var(--card2);border-radius:3px;padding:1px 4px;font-size:7px;font-weight:700;color:var(--text3)">🔐 PIN</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--purple-lt)">D1</div>
+            <div style="font-size:9px;color:var(--text2)">Dan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Three roles, one platform.</strong> B1 (Brandon — Illinois), B2 (Ben — Wisconsin), and D1 (Dan — Director). B1 and B2 open directly. D1 requires a 4-digit PIN — Dan sets this in Settings.</div></div>
+
+    <div class="callout-box do"><div class="callout-ico">✅</div><div class="callout-body"><strong>Cloud-powered backend.</strong> All form submissions — touchpoints, consultations, assessments, dispatch entries, referrals, meetings, and 1-on-1s — are pushed to Supabase in real-time. Your data is always backed up and accessible from any device.</div></div>
+  `
+},
+
+roles: {
+  title:'Understanding the 3 Roles',
+  eyebrow:'Module 2 of 27 — Getting Started',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">Each role unlocks a different view of the dashboard. B1 and B2 are field BDM views. D1 is the director leadership view with team oversight tools.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px">
+      <div style="background:var(--card);border:1px solid var(--gold-br);border-radius:10px;padding:16px;text-align:center">
+        <div class="role-badge rb-b1" style="margin:0 auto 8px">B1 — Brandon</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Illinois territory<br>Lake, McHenry, Kane<br>Full BDM feature set<br><strong style="color:var(--green-lt)">Open — no PIN</strong></div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--blue-br);border-radius:10px;padding:16px;text-align:center">
+        <div class="role-badge rb-b2" style="margin:0 auto 8px">B2 — Ben</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Wisconsin territory<br>Kenosha, Racine, Milwaukee<br>Full BDM feature set<br><strong style="color:var(--green-lt)">Open — no PIN</strong></div>
+      </div>
+      <div style="background:var(--card);border:1px solid rgba(139,92,246,.3);border-radius:10px;padding:16px;text-align:center">
+        <div class="role-badge rb-d1" style="margin:0 auto 8px">D1 — Dan</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">All territories<br>Director tools<br>Team oversight<br><strong style="color:var(--amber-lt)">PIN required</strong></div>
+      </div>
+    </div>
+
+    <div class="callout-box warn"><div class="callout-ico">⚠️</div><div class="callout-body"><strong>Default D1 PIN is 1111.</strong> This must be changed immediately. Dan goes to Settings (⚙️ gear icon in the topbar) → D1 PIN section → enter and confirm a new 4-digit number.</div></div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Select your role card on the opening screen</div><div class="step-desc">B1 and B2 go straight to the dashboard. D1 shows the PIN pad first.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Your selection is remembered</div><div class="step-desc">The dashboard saves your last role. Use "Switch Role" in the topbar to change at any time.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Data is stored per-role per-week</div><div class="step-desc">B1 data and B2 data are kept completely separate. D1 can view both teams' data simultaneously.</div></div></div>
+    </div>
+  `
+},
+
+navigation: {
+  title:'Navigating the Dashboard',
+  eyebrow:'Module 3 of 27 — Getting Started',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The dashboard has three zones: the topbar (top), the sidebar (left), and the content area (center). Every feature is one click away from the sidebar.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar">
+        <div class="mock-brand">SM KWIK <em style="color:var(--gold)">Command Center</em></div>
+        <div class="mock-pill">B1 — Brandon Bynum</div>
+        <div style="flex:1"></div>
+        <div style="font-size:10px;color:var(--text3);display:flex;gap:8px;align-items:center">
+          <span style="color:var(--green-lt)">● Sheet</span>
+          <span style="color:var(--text3)">⚙️</span>
+          <span style="color:var(--text3);font-size:10px;cursor:pointer">Switch Role</span>
+        </div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-sidebar">
+          <div class="mock-nav-sec">Overview</div>
+          <div class="mock-nav active">⚡ Weekly Hub</div>
+          <div class="mock-nav-sec">Dispatch</div>
+          <div class="mock-nav">📅 Calendar</div>
+          <div class="mock-nav-sec">Routing</div>
+          <div class="mock-nav">🗺 Planner</div>
+          <div class="mock-nav">🧭 Route Guide</div>
+          <div class="mock-nav-sec">Consult</div>
+          <div class="mock-nav">📝 Intake</div>
+        </div>
+        <div class="mock-content">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--text);margin-bottom:4px">Weekly Hub</div>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:10px">Week of Apr 7 — B1 Illinois &nbsp;<span style="color:var(--blue-lt)">| B2 Wisconsin</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--gold)">23</div>
+              <div style="font-size:8px;color:var(--text3)">Touchpoints / 40</div>
+            </div>
+            <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+              <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--amber-lt)">57%</div>
+              <div style="font-size:8px;color:var(--text3)">Weekly Goal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Topbar</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Role pill · Sheet sync status · Settings gear · Switch Role</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Sidebar</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">All navigation. Sections change based on your role. D1 has a field/director toggle.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Content</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Every page renders here. Data pushes automatically to Supabase.</div>
+      </div>
+    </div>
+
+    <div class="callout-box do"><div class="callout-ico">✅</div><div class="callout-body"><strong>All data saves automatically.</strong> There\'s no Save button. Every touchpoint, appointment, and entry pushes to Supabase the moment you submit it. The status dots in the topbar confirm your connection — green means live.</div></div>
+  `
+},
+
+weekly_hub: {
+  title:'Weekly Hub — Your Command Center',
+  eyebrow:'Module 4 of 27 — Daily Operations',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Weekly Hub is your homepage. It shows your real-time progress toward the 40-touchpoint goal, a day-by-day breakdown, recent entries, and your Luxor CRM pending flag. Start here every morning.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar"><div class="mock-brand">Weekly Hub</div><div style="flex:1"></div><div style="font-size:10px;color:var(--text3)">Week of Apr 7</div></div>
+      <div class="mock-body" style="height:180px">
+        <div class="mock-sidebar">
+          <div class="mock-nav active">⚡ Weekly Hub</div>
+          <div class="mock-nav">📅 Calendar</div>
+          <div class="mock-nav">🗺 Routing</div>
+        </div>
+        <div class="mock-content">
+          <div class="mini-hub">
+            <div class="hub-ring-wrap">
+              <div class="hub-ring"><div class="hub-ring-n">23</div></div>
+              <div class="hub-ring-label">of 40 this week</div>
+            </div>
+            <div class="hub-recent">
+              <div style="font-size:8px;font-weight:700;color:var(--text3);margin-bottom:4px">RECENT</div>
+              <div class="hub-row"><span class="hub-row-name">Sarah Miller</span><span class="hub-row-type">Drop-in</span></div>
+              <div class="hub-row"><span class="hub-row-name">Marc Realty</span><span class="hub-row-type">Meeting</span></div>
+              <div class="hub-row"><span class="hub-row-name">BNI Crystal Lake</span><span class="hub-row-type">Event</span></div>
+              <div class="hub-row" style="opacity:.7"><span class="hub-row-name" style="color:var(--blue-lt)">BNI Kenosha</span><span class="hub-row-type" style="color:var(--blue-lt)">Event</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Check your weekly ring first thing every morning</div><div class="step-desc">The ring shows your touchpoints vs. the 40-point goal. Gold = on pace. Red = behind. Green = goal hit.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Watch the Luxor pending flag</div><div class="step-desc">A red flag means you have route entries that haven't been marked as logged in Luxor CRM. Clear this by end of day — every entry needs a Luxor record.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Recent touchpoints show the last 5 entries</div><div class="step-desc">Quick audit of what you logged. If a name looks wrong or missing, go to Routing Planner to correct it.</div></div></div>
+    </div>
+
+    <div class="try-zone">
+      <div class="try-label">🎯 Quick Check — What does a RED ring on the Hub mean?</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="quiz-opt" onclick="tryAnswer(this,'wrong','red-ring')">
+          <div class="quiz-opt-letter">A</div>You have a new message
+        </div>
+        <div class="quiz-opt" onclick="tryAnswer(this,'wrong','red-ring')">
+          <div class="quiz-opt-letter">B</div>Your sheet sync failed
+        </div>
+        <div class="quiz-opt" onclick="tryAnswer(this,'correct','red-ring')">
+          <div class="quiz-opt-letter">C</div>You are below 40% of the weekly touchpoint goal
+        </div>
+        <div class="quiz-opt" onclick="tryAnswer(this,'wrong','red-ring')">
+          <div class="quiz-opt-letter">D</div>Luxor entries are missing
+        </div>
+      </div>
+      <div class="quiz-feedback" id="fb-red-ring"></div>
+    </div>
+  `
+},
+
+dispatch: {
+  title:'Dispatch — Calendar & Scheduling',
+  eyebrow:'Module 5 of 27 — Daily Operations',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">Dispatch is your calendar and scheduling hub. View upcoming assessments, meetings, and follow-ups in a weekly calendar view. Add new entries, set reminders, and keep your field schedule organized. Every dispatch entry pushes to Supabase automatically.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar"><div class="mock-brand">Calendar & Dispatch</div></div>
+      <div class="mock-body" style="height:180px">
+        <div class="mock-sidebar">
+          <div class="mock-nav">⚡ Weekly Hub</div>
+          <div class="mock-nav active">📅 Dispatch</div>
+          <div class="mock-nav">🗺 Routing</div>
+        </div>
+        <div class="mock-content">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px">
+            ${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>
+              '<div style="background:var(--card2);border-radius:4px;padding:6px;text-align:center;font-size:9px">' +
+                '<div style="font-weight:800;color:var(--gold);margin-bottom:4px">' + d + '</div>' +
+                '<div style="color:var(--text3);font-size:8px">' + (i===1?'10a Assessment':'') + (i===2?'2p Team Mtg':'') + (i===4?'9a Follow-up':'') + '</div>' +
+              '</div>'
+            ).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Click "+ Add Entry" to schedule an event</div><div class="step-desc">Set the date, time, type (Assessment, Meeting, Follow-Up, Call), contact name, and any notes. The entry appears on the calendar immediately.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">View your week at a glance</div><div class="step-desc">The calendar grid shows Mon–Fri with color-coded entries. Click any entry to expand details, edit, or mark as completed.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Dispatch entries push to Supabase</div><div class="step-desc">Every entry you save is immediately pushed to the dispatch table in Supabase via the pushDispatch function. D1 can see all scheduled events across both territories.</div></div></div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Plan before you drive.</strong> Check Dispatch every morning alongside the Weekly Hub. Know where you\'re going and who you\'re seeing before you leave the office. Combine Dispatch with your Routing Planner for maximum field efficiency.</div></div>
+  `
+},
+
+routing: {
+  title:'Routing Planner — Logging Touchpoints',
+  eyebrow:'Module 6 of 27 — Daily Operations',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Routing Planner is where you log every touchpoint. Each entry records who you saw, what company, which county, the activity type, and whether it was logged in Luxor. This is your primary field logging tool.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar"><div class="mock-brand">Routing Planner</div></div>
+      <div class="mock-body" style="height:200px">
+        <div class="mock-sidebar">
+          <div class="mock-nav">⚡ Weekly Hub</div>
+          <div class="mock-nav active">🗺 Routing Planner</div>
+        </div>
+        <div class="mock-content">
+          <div class="mini-route">
+            <div class="route-day"><div class="route-day-name">Mon</div><div class="route-day-county">Lake County</div><div class="route-day-n">8</div></div>
+            <div class="route-day" style="border-left-color:var(--blue)"><div class="route-day-name" style="color:var(--blue-lt)">Tue</div><div class="route-day-county">McHenry County</div><div class="route-day-n">6</div></div>
+            <div class="route-day" style="border-left-color:var(--border);opacity:.5"><div class="route-day-name" style="color:var(--text3)">Wed</div><div class="route-day-county">Kane County — today</div><div class="route-day-n">2</div></div>
+          </div>
+          <div style="font-size:8px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin:8px 0 4px;letter-spacing:.6px">B2 — Wisconsin example</div>
+          <div class="mini-route">
+            <div class="route-day" style="border-left-color:var(--blue)"><div class="route-day-name" style="color:var(--blue-lt)">Mon</div><div class="route-day-county">Kenosha County</div><div class="route-day-n">8</div></div>
+            <div class="route-day" style="border-left-color:var(--blue)"><div class="route-day-name" style="color:var(--blue-lt)">Tue</div><div class="route-day-county">Racine County</div><div class="route-day-n">6</div></div>
+            <div class="route-day" style="border-left-color:var(--border);opacity:.5"><div class="route-day-name" style="color:var(--text3)">Wed</div><div class="route-day-county">Milwaukee South — today</div><div class="route-day-n">2</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Click "+ Add Touchpoint" on any day tab</div><div class="step-desc">Enter contact name, company, county, activity type (In-Person, Drop-In, Event, Lunch, Referral Conversation), tier, and notes. Hit Save. Note: Phone calls are logged as Internal Notes and do not count toward the 40-touchpoint goal.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Log same day — never batch at end of week</div><div class="step-desc">The Luxor pending flag will turn red if you have entries without a Luxor log marked. Same-day logging is the rule.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Mark Luxor status on each entry</div><div class="step-desc">After logging in Luxor CRM, flip the Luxor toggle on the entry card to green. This clears it from the pending count on the Hub.</div></div></div>
+    </div>
+
+    <div class="callout-box dont"><div class="callout-ico">🚫</div><div class="callout-body"><strong>Never batch-log on Friday.</strong> Logging 40 touchpoints on Friday afternoon defeats the purpose. Data is worthless if it\'s fabricated after the fact. Log as you go — even a 30-second entry from your car is fine.</div></div>
+
+    <div class="callout-box dont"><div class="callout-ico">🚫</div><div class="callout-body"><strong>Phone calls are NOT touchpoints.</strong> Per Director policy, T3 phone calls do not count toward your weekly 40-touchpoint goal. They can be logged as Internal Notes for your own tracking, but they will not appear in corporate-facing reports or franchise metrics. Touchpoints = in-person meetings, drop-in visits, networking events, lunch/L&Ls, and referral conversations only.</div></div>
+  `
+},
+
+daily_planner: {
+  title:'Daily Planner — Focus for the Day',
+  eyebrow:'Module 7 of 27 — Daily Operations',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Daily Planner is your tactical tool for a single day. Set your Top 3 priorities, check off tasks, and capture any referrals you receive. Access it from the sidebar under each day (Mon–Fri).</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Top 3 for Today</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--text)"><span style="color:var(--gold);font-weight:900">1.</span> Follow up: Marc Realty meeting <span style="color:var(--blue-lt);font-size:10px">(B2: BEAR Real Estate)</span></div>
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--text)"><span style="color:var(--gold);font-weight:900">2.</span> Drop in: 3 Crystal Lake offices <span style="color:var(--blue-lt);font-size:10px">(B2: 3 Kenosha corridor offices)</span></div>
+          <div style="display:flex;gap:8px;font-size:12px;color:var(--text)"><span style="color:var(--text3);font-weight:900">3.</span> <span style="color:var(--text3)">Log all Tue entries in Luxor</span></div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px">
+        <div style="font-size:10px;font-weight:700;color:var(--green-lt);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Referrals Captured</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Log referrals here as they come in — partner name, property, job type, estimated value. These feed the Referral Tracker.</div>
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Top 3 drives focus.</strong> You have 40 touchpoints to hit this week but hundreds of possible activities. Writing down the 3 most important things before you leave your car creates intentionality. Don't skip this step.</div></div>
+  `
+},
+
+consultation: {
+  title:'Consultation — Intake & Proposal',
+  eyebrow:'Module 8 of 27 — Pipeline Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">When a partner contact has a property situation, you open a Consultation. Select the service type, fill in the property details, conditions, and urgency. This feeds directly into the Pricing Estimator and Proposal Generator.</div>
+
+    <div class="mock-wrap">
+      <div class="mock-topbar"><div class="mock-brand">Intake & Proposal</div></div>
+      <div class="mock-body" style="height:200px">
+        <div class="mock-sidebar">
+          <div class="mock-nav active">📝 Intake & Proposal</div>
+          <div class="mock-nav">💰 Pricing Estimator</div>
+        </div>
+        <div class="mock-content">
+          <div class="mini-consult">
+            <div style="font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:5px">Service Type</div>
+            <div class="consult-type-row">
+              <div class="ct-chip sel">💧 Water</div>
+              <div class="ct-chip">🔥 Fire/Smoke</div>
+              <div class="ct-chip">🌿 Mold</div>
+              <div class="ct-chip">🌀 Air Duct</div>
+              <div class="ct-chip">🏢 National</div>
+            </div>
+            <div class="consult-form-row">
+              <input class="consult-fi" placeholder="Client name" readonly>
+              <input class="consult-fi" placeholder="Property address" readonly>
+            </div>
+            <div class="consult-form-row">
+              <input class="consult-fi" placeholder="Conditions observed" readonly>
+              <input class="consult-fi" placeholder="Urgency" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Select the service type first</div><div class="step-desc">Water Damage, Fire/Smoke, Mold, Environmental, Air Duct Cleaning, General Restoration, Pre-Listing Inspection, or National Service Account. This determines the proposal template.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Fill in client, address, conditions, and urgency</div><div class="step-desc">Be specific on conditions — "water intrusion from second floor bathroom, Category 2, affecting approx 400 sq ft of hardwood." Vague entries produce weak proposals.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Click "Generate Proposal Preview"</div><div class="step-desc">If you've built an estimate in the Pricing Estimator first, the cost table auto-populates. Copy the preview into the Google Doc template to finalize.</div></div></div>
+    </div>
+
+    <div class="callout-box warn"><div class="callout-ico">⚠️</div><div class="callout-body"><strong>All proposals include the Production disclaimer:</strong> "Pricing is subject to change pending Production department review and actual site conditions confirmed during work execution." This is automatically included — do not remove it.</div></div>
+  `
+},
+
+pricing_estimator: {
+  title:'Pricing Estimator — Building the Scope',
+  eyebrow:'Module 9 of 27 — Pipeline Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Pricing Estimator contains all 87 line items from the Self-Pay Rate Sheet. Select DH (During Hours) or AH (After Hours) rates, add quantities for each applicable item, and the total calculates live. Save it and it auto-populates the proposal.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Rate Toggle</div>
+        <div style="display:flex;gap:6px">
+          <div style="background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--gold)">DH — During Hours</div>
+          <div style="background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:11px;color:var(--text3)">AH — After Hours</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Categories</div>
+        <div style="font-size:10px;color:var(--text2);line-height:1.8">Extraction · Drying Equipment · Flooring · Walls & Ceilings · Antimicrobial · Contents · Documentation · Air Quality · Specialty</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Select DH or AH rate first</div><div class="step-desc">DH = standard business hours. AH = after hours (typically 1.5x). The toggle changes all rates at once.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Enter quantities for applicable line items</div><div class="step-desc">You don't need to fill in everything — only the items that apply to this job. Tab through the categories and enter quantities where relevant.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Click "Save to Consultation Log"</div><div class="step-desc">This saves the estimate and links it to the open consultation. When you generate the proposal, the cost table pulls directly from this estimate.</div></div></div>
+    </div>
+
+    <div class="callout-box info"><div class="callout-ico">ℹ️</div><div class="callout-body"><strong>Estimator → Proposal is automatic.</strong> Build your estimate first, then go to Intake & Proposal and click Generate Proposal Preview. The cost breakdown by category populates the proposal text block automatically — no manual entry needed.</div></div>
+  `
+},
+
+assessment_scheduler: {
+  title:'Assessment Scheduler — Booking Site Visits',
+  eyebrow:'Module 10 of 27 — Pipeline Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">You book assessments. Production schedules jobs. The Assessment Scheduler is your tool for tracking when site visits are booked and their status. Never call it a "job scheduler" — that's Production's role.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--green-br);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--green-lt);text-transform:uppercase;margin-bottom:6px">BDM Role (You)</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Book the assessment → Log it here → Hand off to Production with scope details</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin-bottom:6px">Production Role</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Reviews the scope → Assigns crew → Schedules the actual job execution</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Click "+ Book Assessment"</div><div class="step-desc">Enter client name, address, job type, date, time, and any pre-assessment notes. Select the service type (same 8 types as Consultation).</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Track status through the pipeline</div><div class="step-desc">Booked → In Progress → Completed → On Hold. Update the status card as the situation develops.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Hand off to Production verbally and via notes</div><div class="step-desc">The scheduler is your record. The actual job coordination happens with the Production team directly — they don't log in the BDM dashboard.</div></div></div>
+    </div>
+  `
+},
+
+consult_log: {
+  title:'Consultation Log — Tracking Your Pipeline',
+  eyebrow:'Module 11 of 27 — Pipeline Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Consultation Log is your active deal pipeline. Every consultation you save shows here with its status. Move entries through the pipeline from Proposal Draft → Under Review → Accepted → Job Booked.</div>
+
+    <div style="display:flex;gap:6px;margin:14px 0;flex-wrap:wrap">
+      ${['Proposal Draft','Under Review','Accepted — Job Booked','Declined','On Hold'].map((s,i)=>{
+        const cols=['var(--gold)','var(--blue-lt)','var(--green-lt)','var(--red-lt)','var(--text3)'];
+        const bgs=['var(--gold-bg)','var(--blue-bg)','var(--green-bg)','var(--red-bg)','rgba(42,53,80,.3)'];
+        return `<div style="background:${bgs[i]};border:1px solid ${cols[i]};border-radius:4px;padding:4px 10px;font-size:10px;font-weight:700;color:${cols[i]}">${s}</div>`;
+      }).join('')}
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Accepted = referral won.</strong> When a consultation reaches "Accepted — Job Booked" status, that is a pipeline win. D1 can see all accepted consultations in the Department Report — this is how your conversion rate gets tracked.</div></div>
+
+    <div class="callout-box do"><div class="callout-ico">✅</div><div class="callout-body"><strong>Log every consultation, even the ones that don't close.</strong> Declined consultations give Dan visibility into what objections you're hitting and which account types convert. Don't hide them.</div></div>
+  `
+},
+
+activity_log: {
+  title:'Activity Log — Full History',
+  eyebrow:'Module 12 of 27 — Tracking & Logging',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Activity Log is your complete, searchable history of every touchpoint, consultation, assessment, and referral you\'ve logged. Use it to review past activity, spot patterns, and prepare for 1-on-1s with Dan.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:10px">📊 Activity Log View</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+        ${['All Activity','Touchpoints','Consultations','Assessments','Referrals'].map((l,i)=>'<div style="background:'+(i===0?'var(--gold)':'var(--card2)')+';color:'+(i===0?'#0B1220':'var(--text3)')+';padding:4px 10px;border-radius:4px;font-size:10px;font-weight:700">' + l + '</div>').join('')}
+      </div>
+      <div style="font-size:10px;color:var(--text3);border-top:1px solid var(--border);padding-top:8px">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;font-weight:700;margin-bottom:4px"><span>Contact</span><span>Type</span><span>Date</span><span>County</span></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;color:var(--text2);font-size:9px;padding:3px 0;border-bottom:1px solid var(--border)"><span>Sarah Miller</span><span style="color:var(--gold)">Drop-in</span><span>Apr 10</span><span>Lake</span></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;color:var(--text2);font-size:9px;padding:3px 0;border-bottom:1px solid var(--border)"><span>Marc Realty</span><span style="color:var(--blue-lt)">Meeting</span><span>Apr 10</span><span>McHenry</span></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;color:var(--text2);font-size:9px;padding:3px 0;border-bottom:1px solid var(--border)"><span>BNI Crystal Lake</span><span style="color:var(--green-lt)">Event</span><span>Apr 9</span><span>Kane</span></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;color:var(--blue-lt);font-size:9px;padding:3px 0;border-bottom:1px solid var(--border);opacity:.85"><span>BEAR Real Estate</span><span style="color:var(--blue-lt)">Drop-in</span><span>Apr 10</span><span>Kenosha</span></div>
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4px;color:var(--blue-lt);font-size:9px;padding:3px 0;opacity:.85"><span>Guy Lloyd Inc</span><span style="color:var(--gold)">Meeting</span><span>Apr 9</span><span>Racine</span></div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Filter by activity type</div><div class="step-desc">Use the filter tabs to view only touchpoints, consultations, assessments, or referrals. Or show all activity in a unified timeline.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Search by contact name or company</div><div class="step-desc">Type in the search bar to find all interactions with a specific contact. Great for prepping before a follow-up visit.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">All entries are read from Supabase</div><div class="step-desc">The Activity Log pulls from all Supabase tables — touchpoints, consultations, assessments, dispatch, and referrals. Your full history is always current and complete.</div></div></div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Pre-meeting prep.</strong> Before your weekly 1-on-1 with Dan, open the Activity Log and filter the last 7 days. This gives you a clear picture of your week\'s activity to discuss.</div></div>
+  `
+},
+
+referral_tracker: {
+  title:'Referral Tracker — Partner Pipeline',
+  eyebrow:'Module 13 of 27 — Tracking & Logging',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Referral Tracker is where you log and manage every referral that comes in from your partner network. Track the source, property details, job type, estimated value, and status. Every referral pushes to Supabase via pushReferral.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--green-br);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--green-lt);text-transform:uppercase;margin-bottom:6px">Active Referrals</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--green-lt)">7</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:2px">In progress this month</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--gold-br);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:6px">Estimated Pipeline</div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold)">$42K</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:2px">Combined estimated value</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Click "+ Add Referral" to log a new one</div><div class="step-desc">Enter the referring partner, property address, job type, estimated value, urgency, and any notes. The entry saves and pushes to Supabase immediately.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Update status as the referral progresses</div><div class="step-desc">Move referrals through: New → Assessment Booked → Proposal Sent → Job Won → Completed. Or mark as Lost with a reason.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">D1 sees all referrals in the Department Report</div><div class="step-desc">Dan\'s Director view aggregates all referrals from B1 and B2. This is a key conversion metric — referrals are the ultimate proof your partner network is generating revenue.</div></div></div>
+    </div>
+
+    <div class="callout-box do"><div class="callout-ico">✅</div><div class="callout-body"><strong>Log every referral, even small ones.</strong> A $500 air duct cleaning referral from an agent matters just as much as a $20K water damage job. Volume builds trust, and Dan needs complete data to track partner ROI.</div></div>
+  `
+},
+
+sales_nav: {
+  title:'Sales Navigator Tracker',
+  eyebrow:'Module 14 of 27 — Growth Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Sales Navigator Tracker manages your LinkedIn outreach — InMail credit usage, 5 lead lists, the weekly ritual checklist, and the 3-line InMail formula. Run through the ritual every weekday (15–30 min total).</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold)">50</div>
+        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px">InMail Credits / Mo</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--blue-lt)">5</div>
+        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px">Lead Lists</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--green-lt)">3</div>
+        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px">Line Formula</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">3-Line InMail Formula</div><div class="step-desc"><strong style="color:var(--gold)">Line 1:</strong> Reference their recent post, job change, or news. <strong style="color:var(--gold)">Line 2:</strong> One sentence on what you do and why it's relevant to them. <strong style="color:var(--gold)">Line 3:</strong> Low-friction ask — "Worth a quick call?" or "Open to 10 minutes?"</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Track InMail usage — 50 credits per month</div><div class="step-desc">Log each InMail sent in the tracker. The credit counter updates automatically. Wednesday is InMail day — send 2–4 per week maximum to keep engagement quality high.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">5 lead lists — one per segment</div><div class="step-desc">Agents, PMs, Investors, Commercial Brokers, Inspectors. Keep each list updated with your top 50 contacts. New searches feed into the appropriate list.</div></div></div>
+    </div>
+  `
+},
+
+territory: {
+  title:'Territory Map & Route Guide',
+  eyebrow:'Module 15 of 27 — Growth Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Territory Map opens a full county-level interactive map of your territory. The Route Guide is your editable template for planning your weekly county cluster routing — which areas you hit on which days.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:10px">B1 — Illinois Weekly Cluster Routing</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+        ${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>{
+          const counties=['Lake','McHenry','Kane','Cook N','Cary'];
+          const tps=['6-10','6-10','6-10','6-8','4-6'];
+          return `<div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold)">${d}</div>
+            <div style="font-size:9px;color:var(--text2);margin-top:2px">${counties[i]}</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--text3);margin-top:4px">${tps[i]}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--blue-br);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin-bottom:10px">B2 — Wisconsin Weekly Cluster Routing</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+        ${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>{
+          const counties=['Kenosha','Racine','Milwaukee S','Pleasant Prairie','Hartford'];
+          const tps=['6-10','6-10','6-10','6-8','4-6'];
+          return `<div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--blue-lt)">${d}</div>
+            <div style="font-size:9px;color:var(--text2);margin-top:2px">${counties[i]}</div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--text3);margin-top:4px">${tps[i]}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Cluster routing is the secret to hitting 40.</strong> Hit the same county every week on the same day. A broker in Crystal Lake who sees you three Tuesdays in a row enters the Remembered stage faster than one you visit once a month from different directions. <span style="color:var(--blue-lt)">B2 — same principle applies in Wisconsin: a broker in Kenosha who sees you three Mondays in a row enters the Remembered stage faster than one you visit sporadically.</span></div></div>
+  `
+},
+
+vertical_database: {
+  title:'Vertical Database — Account Universe',
+  eyebrow:'Module 16 of 27 — Growth Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Vertical Database (formerly "Verticals & Targets") is your complete account universe. Add, edit, and manage every strategic account you\'re pursuing — organized by tier (T1/T2/T3) and territory. This is how you track who you\'re pursuing and where they stand. Data syncs with your Google Sheet tabs (IL Verticals, WI Verticals).</div>
+
+    <div style="display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap">
+      ${['All Accounts','Tier 1','Tier 2','Tier 3','National Accts'].map((l,i)=>'<div style="background:'+(i===0?'var(--gold)':'var(--card2)')+';color:'+(i===0?'#0B1220':'var(--text3)')+';padding:5px 12px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer">' + l + '</div>').join('')}
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+      <div style="background:var(--card);border:1px solid var(--gold-br);border-left:3px solid var(--gold);border-radius:8px;padding:12px">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:4px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text)">Marc Realty Group</div>
+          <span style="background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-br);padding:2px 7px;border-radius:3px;font-size:9px;font-weight:800">T1</span>
+        </div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:5px">Commercial Broker · Multifamily & Mixed-Use</div>
+        <select style="background:var(--card2);border:1px solid var(--gold-br);border-radius:3px;color:var(--gold);font-size:9px;font-weight:800;padding:2px 6px">
+          <option>Pursuing</option><option>Active Conversation</option><option>Partner Won</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Use "Add Account" to add any target</div><div class="step-desc">Set the name, type, tier, why this account matters, your positioning pitch, and current status. All fields save automatically.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Update status inline — no modal needed</div><div class="step-desc">Use the dropdown on each card to move an account from Pursuing → Active Conversation → Partner Won without opening the edit modal.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">National Service Accounts have their own section</div><div class="step-desc">Section 05 on each territory tab. NSA accounts are enterprise-level with multi-location portfolios — accessed through ServiceMaster corporate relationships.</div></div></div>
+    </div>
+
+    <div class="callout-box info"><div class="callout-ico">ℹ️</div><div class="callout-body"><strong>Sheet-connected.</strong> The Vertical Database reads from your Google Sheet tabs (IL Verticals / WI Verticals). Accounts you add locally also appear here. For bulk imports, use the Import / Upload tool to load CSVs directly into the database.</div></div>
+  `
+},
+
+reengagement: {
+  title:'Re-Engagement — Cold Contact Recovery',
+  eyebrow:'Module 17 of 27 — Growth Tools',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Re-Engagement list tracks contacts who have gone cold — partners you haven\'t touched in 30+ days, accounts that went dark mid-pipeline, or prospects who didn\'t convert on the first pass. This is your structured re-entry tool.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--amber-lt);border-left:3px solid var(--amber-lt);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--amber-lt);text-transform:uppercase;margin-bottom:4px">🔄 30+ Days Cold</div>
+        <div style="font-size:11px;color:var(--text2)">No touchpoint logged in 30+ days. Time to re-engage.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--red-br);border-left:3px solid var(--red-lt);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--red-lt);text-transform:uppercase;margin-bottom:4px">❌ Lost Pipeline</div>
+        <div style="font-size:11px;color:var(--text2)">Consultations that declined or went on hold. Worth a second try.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--blue-br);border-left:3px solid var(--blue-lt);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin-bottom:4px">📥 No Response</div>
+        <div style="font-size:11px;color:var(--text2)">InMail or email sent, no reply. Schedule a drop-in or call.</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Review your Re-Engagement list weekly</div><div class="step-desc">Every Friday, scan contacts tagged for re-engagement. Prioritize Tier 1 and high-value pipeline items. Add them to next week\'s routing plan.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Log the re-engagement touchpoint</div><div class="step-desc">When you re-engage a cold contact, log it as a touchpoint in the Routing Planner. The contact moves off the re-engagement list automatically when a new activity is recorded.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Sheet data feeds the list</div><div class="step-desc">Re-Engagement reads from your Sheet tabs (IL Re-Engagement / WI Re-Engagement). Dan can also flag contacts for re-engagement from the Director view.</div></div></div>
+    </div>
+
+    <div class="callout-box warn"><div class="callout-ico">⚠️</div><div class="callout-body"><strong>Cold doesn\'t mean dead.</strong> 60% of partnerships are built after the third or fourth contact. If someone went cold, it usually means timing was off — not that they said no forever. Re-engagement is where deals get rescued.</div></div>
+  `
+},
+
+import_upload: {
+  title:'Import / Upload — Bulk Data Loading',
+  eyebrow:'Module 18 of 27 — Data & Import',
+  roles:['B1','B2'],
+  content:`
+    <div class="lesson-lead">The Import / Upload tool lets you load bulk data into the Command Center. Import Luxor CRM exports (CSV or Excel), contact lists, or account data. Map columns to the correct fields and the system processes everything into the right tabs.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:10px">📥 Import Workflow</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div style="background:var(--card2);border-radius:6px;padding:8px 14px;font-size:11px;font-weight:700;color:var(--gold)">1. Upload File</div>
+        <div style="color:var(--text3);font-size:14px">→</div>
+        <div style="background:var(--card2);border-radius:6px;padding:8px 14px;font-size:11px;font-weight:700;color:var(--blue-lt)">2. Map Columns</div>
+        <div style="color:var(--text3);font-size:14px">→</div>
+        <div style="background:var(--card2);border-radius:6px;padding:8px 14px;font-size:11px;font-weight:700;color:var(--green-lt)">3. Preview & Confirm</div>
+        <div style="color:var(--text3);font-size:14px">→</div>
+        <div style="background:var(--card2);border-radius:6px;padding:8px 14px;font-size:11px;font-weight:700;color:var(--amber-lt)">4. Import Complete</div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Upload a CSV or Excel file</div><div class="step-desc">Drag and drop or click to browse. Supported formats: .csv, .xlsx, .xls. The system auto-detects column headers.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Map columns to dashboard fields</div><div class="step-desc">Match your file\'s columns (Company Name, Contact, Phone, etc.) to the Command Center fields. The mapper shows a preview of each column\'s data to help you match correctly.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Assign tier and territory</div><div class="step-desc">Set the default tier (T1/T2/T3) and territory assignment for the imported batch. You can edit individual records after import.</div></div></div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Luxor exports work great.</strong> Export your Luxor CRM contacts as CSV, upload here, and the mapper will recognize common Luxor column names automatically. This is the fastest way to populate your Vertical Database with existing account data.</div></div>
+  `
+},
+
+training_section: {
+  title:'Training & SOPs Library',
+  eyebrow:'Module 19 of 27 — Data & Import',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The Training & SOPs section contains all operational reference materials. 10 interactive modules covering onboarding, Luxor CRM, Sales Navigator, the 40-touchpoint framework, partner positioning, territory playbooks, the Broker Workup tool, and this Command Center training itself.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0">
+      ${[
+        ['📋',"5 C's of Onboarding",'Interactive','tag-gold'],
+        ['💻','Luxor CRM Training','6 Modules','tag-blue'],
+        ['🏗','40-Touchpoint Framework','SOP','tag-gold'],
+        ['🤝','Partner Positioning','Field Reference','tag-purple'],
+        ['🗺','Territory Playbook','Both Territories','tag-gold'],
+        ['📋','BDM Operations Guide','Operations','tag-amber'],
+        ['🔍','IL/WI Broker Workup','Interactive','tag-blue'],
+      ].map(([ico,title,badge,badgeColor])=>`
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer">
+          <div style="font-size:18px">${ico}</div>
+          <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">${title}</div>
+          <span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:3px;background:var(--card2);color:var(--text3)">${badge}</span></div>
+        </div>`).join('')}
+    </div>
+
+    <div class="callout-box info"><div class="callout-ico">📁</div><div class="callout-body"><strong>Local file mode:</strong> Training modules open in a new tab when you\'re running the dashboard locally. All training HTML files must be in the same folder as the main dashboard file. When accessed via the deployed URL, modules open in an embedded viewer.</div></div>
+  `
+},
+
+reporting: {
+  title:'Reports & Weekly Export',
+  eyebrow:'Module 20 of 27 — Data & Import',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The Reports section generates your Weekly Report — a branded, print-ready summary of your week including touchpoint breakdown, Luxor status, consultation log, and all-time stats. Use this for your D1 weekly check-in.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--text)">Weekly Report — B1</div>
+        <div style="display:flex;gap:6px">
+          <div style="background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:4px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--gold)">🖨 Print / PDF</div>
+          <div style="background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:4px 10px;font-size:10px;font-weight:700;color:var(--text3)">↓ CSV</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        ${[['28','Touchpoints','var(--gold)'],['72%','Weekly Goal','var(--amber-lt)'],['3','Consults','var(--blue-lt)'],['0','Luxor Pending','var(--green-lt)']].map(([n,l,col])=>`
+          <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:${col}">${n}</div>
+            <div style="font-size:8px;color:var(--text3);margin-top:2px">${l}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Generate your report every Friday.</strong> Use Print / PDF to save or email it. Use CSV Export to share raw data with Dan if needed. The report auto-fills from your logged data — there's nothing to manually enter.</div></div>
+  `
+},
+
+dir_overview: {
+  title:'D1 — Director Overview',
+  eyebrow:'Module 21 of 27 — Director Tools',
+  roles:['D1'],
+  content:`
+    <div class="lesson-lead">When Dan logs in as D1, the sidebar shows the full Director Suite. A field/director toggle lets Dan switch between his own field logging and the team oversight view. All BDM data is visible from the Director sections.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--purple-lt);text-transform:uppercase;margin-bottom:10px">D1 Sidebar — Director Mode</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        ${[['📊','Team Overview','Director'],['🟡','B1 — Illinois','Director'],['🔵','B2 — Wisconsin','Director'],['📈','Department Report','Leadership'],['📋','Meeting Agenda','Leadership'],['🤝','1-on-1 / Performance','Leadership'],['🎯','New Hire Onboarding','Team Mgmt'],['📝','Hiring Checklist','Team Mgmt']].map(([ico,label,section])=>`
+          <div style="background:var(--card2);border-radius:5px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text2)">
+            <span>${ico}</span><span style="flex:1">${label}</span>
+            <span style="font-size:8px;color:var(--text3)">${section}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Field/Director toggle.</strong> At the top of D1's sidebar is a toggle that switches between "Director Overview" (team data) and "Field Mode" (personal BDM logging). Dan can use the dashboard for his own field work too.</div></div>
+  `
+},
+
+dept_report: {
+  title:'D1 — Department Report',
+  eyebrow:'Module 22 of 27 — Director Tools',
+  roles:['D1'],
+  content:`
+    <div class="lesson-lead">The Department Report gives Dan a real-time view of both BDMs' performance — combined touchpoints, Luxor pending flags, consultation counts, a 4-week trend chart, and automatic coaching flags when thresholds are hit.</div>
+
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0">
+      ${[['85%','Team Goal','var(--gold)'],['68','Combined TPs','var(--text)'],['0','Luxor Pending','var(--green-lt)'],['5','Consultations','var(--blue-lt)'],['2','Jobs Won','var(--green-lt)']].map(([n,l,col])=>`
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:${col}">${n}</div>
+          <div style="font-size:8px;color:var(--text3);text-transform:uppercase;margin-top:3px">${l}</div>
+        </div>`).join('')}
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px">
+      <div style="font-size:10px;font-weight:700;color:var(--amber-lt);text-transform:uppercase;margin-bottom:8px">⚑ Coaching Flags (auto-generated)</div>
+      <div style="font-size:11px;color:var(--text2);line-height:2">
+        • B1 below 25 TPs by Thursday → reach out same day<br>
+        • B2 has 6+ Luxor pending entries → address in next 1:1<br>
+        • Team goal reached this week → acknowledge in team comms
+      </div>
+    </div>
+
+    <div class="callout-box do"><div class="callout-ico">✅</div><div class="callout-body"><strong>Export to CSV or Print to PDF.</strong> Use the export buttons at the top of the report to share with ownership or document for franchise compliance. The report auto-generates from live data — no manual entry needed.</div></div>
+  `
+},
+
+meeting_agenda: {
+  title:'D1 — Meeting Agenda & 1-on-1',
+  eyebrow:'Module 23 of 27 — Director Tools',
+  roles:['D1'],
+  content:`
+    <div class="lesson-lead">Meeting Agenda has three templates: Weekly Wednesday Team Meeting, 1-on-1 Individual, and New Hire Kick-Off. Build the agenda, add notes during the meeting, save it, and sync to the BDMs' Wednesday planners with one click.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:8px">Meeting Templates</div>
+        ${['Weekly Wed Team Meeting','1-on-1 Individual','New Hire Kick-Off'].map((t,i)=>`<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--text2);display:flex;gap:6px"><span style="color:var(--text3)">${i+1}.</span>${t}</div>`).join('')}
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:8px">1-on-1 Performance Dimensions</div>
+        ${['TP Attainment','Luxor Discipline','Tier 1 Progress','Pipeline Quality','Positioning Execution','Admin Follow-Through'].map(d=>`<div style="padding:3px 0;font-size:10px;color:var(--text2)">• ${d}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Sync to Team</strong> pushes the agenda to a shared key that BDMs can read in their Wednesday planners. Dan builds the agenda before the meeting, hits Sync, and the team sees it when they open their Dashboard that morning.</div></div>
+  `
+},
+
+one_on_one: {
+  title:'D1 — Onboarding & Hiring',
+  eyebrow:'Module 24 of 27 — Director Tools',
+  roles:['D1'],
+  content:`
+    <div class="lesson-lead">New Hire Onboarding tracks a 51-item checklist across 7 categories for every new team member. Hiring Checklist is the end-to-end process for bringing someone on. Both support multiple hires as the team grows.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:8px">Onboarding Categories</div>
+        ${['Day 1 — Before They Arrive','Day 1 — Arrival & Setup','Week 1 — Systems Training','Week 1 — Knowledge','Week 2 — Field Ramp','30-Day Milestone','IICRC & Compliance'].map(s=>`<div style="padding:3px 0;font-size:10px;color:var(--text2)">• ${s}</div>`).join('')}
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin-bottom:8px">Hiring Checklist Phases</div>
+        ${['Pre-Approval','Sourcing','Screening','Interview Process','Offer & Pre-Start','First Day Essentials','Tools Setup'].map(s=>`<div style="padding:3px 0;font-size:10px;color:var(--text2)">• ${s}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box warn"><div class="callout-ico">⚠️</div><div class="callout-body"><strong>IICRC note is in the checklist.</strong> Brandon and Ben are NOT IICRC certified. Dan Falese holds that credential. This is spelled out in the onboarding checklist — every new BDM needs to understand this before any client-facing work.</div></div>
+  `
+},
+
+supabase_backend: {
+  title:'Supabase Backend — How Your Data Flows',
+  eyebrow:'Module 25 of 27 — Backend & Settings',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The Command Center is powered by Supabase — a cloud database that stores all operational data in real-time. Every form submission triggers a push function that writes directly to a Supabase table. This means your data is always backed up, accessible from any device, and visible to D1 across both territories.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--green-lt);text-transform:uppercase;margin-bottom:10px">🟢 7 Push Functions → Supabase</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        ${[
+          ['pushTouchpoint','Routing entries → touchpoints table'],
+          ['pushConsultation','Intake forms → consultations table'],
+          ['pushAssessment','Scheduled visits → assessments table'],
+          ['pushDispatch','Calendar entries → dispatch table'],
+          ['pushReferral','Partner referrals → referrals table'],
+          ['pushMeeting','D1 meeting notes → meetings table'],
+          ['pushOneOnOne','1-on-1 reviews → one_on_ones table'],
+        ].map(([fn,desc])=>'<div style="background:var(--card2);border-radius:5px;padding:6px 10px;font-size:10px"><span style="color:var(--green-lt);font-weight:700;font-family:monospace">' + fn + '</span><br><span style="color:var(--text3)">' + desc + '</span></div>').join('')}
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:10px">🟡 Status Indicators (Topbar)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+          <div style="color:var(--green-lt);font-size:16px;margin-bottom:4px">●</div>
+          <div style="font-size:10px;font-weight:700;color:var(--green-lt)">Connected</div>
+          <div style="font-size:9px;color:var(--text3)">Data is pushing live</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+          <div style="color:var(--amber-lt);font-size:16px;margin-bottom:4px">●</div>
+          <div style="font-size:10px;font-weight:700;color:var(--amber-lt)">Syncing</div>
+          <div style="font-size:9px;color:var(--text3)">Connecting to backend</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:8px;text-align:center">
+          <div style="color:var(--red-lt);font-size:16px;margin-bottom:4px">●</div>
+          <div style="font-size:10px;font-weight:700;color:var(--red-lt)">Offline</div>
+          <div style="font-size:9px;color:var(--text3)">Data saves locally until reconnect</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Check the status dots in the topbar</div><div class="step-desc">Green = Supabase connected and pushing data. Amber = syncing. Red = offline (data still saves locally and will sync when reconnected).</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Every form submit triggers a push</div><div class="step-desc">You don\'t need to do anything special. When you submit a touchpoint, consultation, assessment, or any entry, it pushes to Supabase automatically in the background.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">D1 sees all data across roles</div><div class="step-desc">Because all data lives in Supabase, Dan\'s Director view pulls from the same tables. He sees real-time activity from B1 and B2 without either BDM needing to export or share anything.</div></div></div>
+    </div>
+
+    <div class="callout-box info"><div class="callout-ico">ℹ️</div><div class="callout-body"><strong>8 Supabase tables:</strong> touchpoints, consultations, assessments, dispatch, referrals, meetings, one_on_ones, and new_hires. All have Row Level Security (RLS) enabled. The dashboard connects using a project-specific API key embedded in the code.</div></div>
+  `
+},
+
+settings_panel: {
+  title:'Settings — Configuration & PIN',
+  eyebrow:'Module 26 of 27 — Backend & Settings',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">The Settings panel (⚙️ gear in the topbar) is available from any role. It lets you update the Google Sheet ID, edit team info, adjust weekly goals, and change the D1 PIN. All changes save immediately.</div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:10px">⚙️ Settings Sections</div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        ${[
+          ['Google Sheet Sync','Update Sheet ID and resync cross-device data'],
+          ['Team Info','Edit names, emails, phones for B1, B2, and D1'],
+          ['Weekly Goals','Change the 40-TP target or InMail credit ceiling'],
+          ['D1 PIN','Set or change Dan\'s 4-digit access PIN'],
+          ['Data','Clear all locally stored data (cannot be undone)'],
+        ].map(([title,desc])=>`
+          <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);align-items:center">
+            <div style="width:140px;font-size:11px;font-weight:700;color:var(--text);flex-shrink:0">${title}</div>
+            <div style="font-size:11px;color:var(--text3)">${desc}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="callout-box dont"><div class="callout-ico">🚫</div><div class="callout-body"><strong>Never clear data without a backup.</strong> "Clear All Local Data" removes locally cached data. Your Supabase records are safe in the cloud, but local preferences and unsync\'d entries will be lost. Export a CSV from the Reports section before clearing anything.</div></div>
+  `
+},
+
+data_sync: {
+  title:'Google Sheet Sync — Read Layer',
+  eyebrow:'Module 27 of 27 — Backend & Settings',
+  roles:['all'],
+  content:`
+    <div class="lesson-lead">In addition to the Supabase backend (where all form data is written), the Command Center reads from a Google Sheet for Vertical Database entries, Re-Engagement lists, and territory account data. The Sheet is the read layer — Supabase is the write layer.</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0">
+      <div style="background:var(--card);border:1px solid var(--green-br);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--green-lt);text-transform:uppercase;margin-bottom:6px">✍️ Write Layer — Supabase</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Touchpoints, consultations, assessments, dispatch, referrals, meetings, 1-on-1s</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:4px">7 push functions → cloud database</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--blue-br);border-radius:8px;padding:12px">
+        <div style="font-size:10px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;margin-bottom:6px">📖 Read Layer — Google Sheet</div>
+        <div style="font-size:11px;color:var(--text2);line-height:1.7">Vertical Database, Re-Engagement lists, territory accounts, weekly routing data</div>
+        <div style="font-size:9px;color:var(--text3);margin-top:4px">13 Sheet tabs synced on load</div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+      <div style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;margin-bottom:8px">📄 13 Google Sheet Tabs</div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        ${['Weekly Hub','Monday','Tuesday','Wednesday','Thursday','Friday','Activity Log','Referral Tracker','Territory Development','IL Verticals','IL Re-Engagement','WI Verticals','WI Re-Engagement'].map(t=>'<div style="background:var(--card2);border-radius:4px;padding:3px 8px;font-size:9px;font-weight:600;color:var(--text2)">' + t + '</div>').join('')}
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row"><div class="step-num">1</div><div class="step-body"><div class="step-title">Sheet ID is pre-configured</div><div class="step-desc">The team Sheet ID is already set in Settings. You can update it in ⚙️ Settings → Google Sheet Sync if the Sheet changes.</div></div></div>
+      <div class="step-row"><div class="step-num">2</div><div class="step-body"><div class="step-title">Sheet must be shared as "Anyone with link — Viewer"</div><div class="step-desc">The dashboard reads from the Sheet using a public Viewer link. No write access is needed — all writes go to Supabase.</div></div></div>
+      <div class="step-row"><div class="step-num">3</div><div class="step-body"><div class="step-title">Green dot = Sheet connected</div><div class="step-desc">The topbar shows a green dot next to "Sheet" when all 13 tabs loaded successfully. An error dot means the Sheet ID is wrong or sharing permissions aren\'t set.</div></div></div>
+    </div>
+
+    <div class="callout-box tip"><div class="callout-ico">💡</div><div class="callout-body"><strong>Two systems, one dashboard.</strong> Supabase handles all the data you create (forms, entries, logs). Google Sheets provides the reference data you work from (account lists, territory maps, routing plans). Both connect automatically on load.</div></div>
+  `
+},
+
+quiz: {
+  title:'Knowledge Check',
+  eyebrow:'Final Module — Test Your Knowledge',
+  roles:['all'],
+  isQuiz: true,
+  content:'' // built dynamically
+},
+
+completion: {
+  title:'Training Complete',
+  eyebrow:'You Did It',
+  roles:['all'],
+  isCompletion: true,
+  content:'' // built dynamically
+}
+
+};
+
+// ── QUIZ DATA ────────────────────────────────────────────────────────
+var QUIZ = [
+  {
+    q:'What is the weekly touchpoint target for each BDM?',
+    opts:['20','30','40','50'],
+    correct:2,
+    explanation:'40 qualifying touchpoints per week, per BDM — approximately 8 per field day across Monday through Friday.'
+  },
+  {
+    q:'When should you log touchpoints in Luxor CRM?',
+    opts:['End of the week on Friday','The day they happen — same-day logging','Within 3 business days','Monthly during the team review'],
+    correct:1,
+    explanation:'Same-day logging is the rule. Batch logging at end of week loses context, inflates apparent numbers, and creates data integrity issues for D1 reporting.'
+  },
+  {
+    q:'What does the Luxor "pending flag" on the Hub mean?',
+    opts:['A new message from D1','You have route entries that haven\'t been marked as logged in Luxor CRM','Your sheet sync failed','You haven\'t hit 40 touchpoints'],
+    correct:1,
+    explanation:'The pending flag counts entries where the Luxor toggle hasn\'t been flipped to green. Every touchpoint entry needs a corresponding Luxor CRM record — the flag tells you which ones are missing.'
+  },
+  {
+    q:'What is the difference between the Assessment Scheduler and the Job Scheduler?',
+    opts:['They are the same thing','BDMs book assessments. Production schedules jobs. There is no Job Scheduler.','The Assessment Scheduler is for D1 only','The Job Scheduler is in the Reports section'],
+    correct:1,
+    explanation:'BDMs book site assessments — that\'s your role in the pipeline. Production schedules the actual job execution. The dashboard reflects this: it\'s an Assessment Scheduler, not a Job Scheduler.'
+  },
+  {
+    q:'Which consultation type was recently added for HVAC-related work?',
+    opts:['Environmental','General Restoration','Air Duct Cleaning','Contents Cleaning'],
+    correct:2,
+    explanation:'Air Duct Cleaning was added as a consultation type to support the growing HVAC/IAQ work vertical. National Service Account was also added at the same time.'
+  },
+  {
+    q:'What pricing disclaimer must appear in every proposal?',
+    opts:['Prices valid for 30 days','Pricing is subject to change pending Production department review','This is an estimate only — final price TBD','All pricing is final upon signature'],
+    correct:1,
+    explanation:'"Pricing is subject to change pending Production department review and actual site conditions confirmed during work execution." This is automatically included in every generated proposal — do not remove it.'
+  },
+  {
+    q:'Who holds the IICRC certification on the SMKWIK BDM team?',
+    opts:['Brandon Bynum (B1)','Ben Krejcarek (B2)','Dan Falese (D1)','All three team members'],
+    correct:2,
+    explanation:'Dan Falese (D1) holds the IICRC certification. Brandon and Ben are not certified. This must be clearly understood — BDMs should never represent themselves as IICRC certified in any client communication.'
+  },
+  {
+    q:'What is the default D1 PIN and what should happen immediately after first login?',
+    opts:['0000 — change it in Luxor','1111 — Dan must change it in Settings immediately','Dan\'s employee ID — it never changes','Set by IT during onboarding'],
+    correct:1,
+    explanation:'The default PIN is 1111. Dan must go to ⚙️ Settings → D1 PIN section and change it immediately on first use. Only Dan should know the PIN.'
+  },
+  {
+    q:'What does "Sync to Team" do in the Meeting Agenda tool?',
+    opts:['Exports the agenda to Google Drive','Sends an email to all BDMs','Pushes the agenda to a shared key that BDMs see in their Wednesday planners','Syncs the agenda to the Google Sheet'],
+    correct:2,
+    explanation:'"Sync to Team" writes the agenda to a shared key. When B1 or B2 opens their dashboard on Wednesday, the synced agenda appears in their planner — no email or Google Drive needed.'
+  },
+  {
+    q:'Where does your form data go when you submit a touchpoint, consultation, or referral?',
+    opts:['It saves only to your browser\'s local storage','It emails the data to Dan','It pushes to a Supabase cloud database in real-time','It writes to the Google Sheet'],
+    correct:2,
+    explanation:'All form submissions push to Supabase via dedicated push functions (pushTouchpoint, pushConsultation, pushReferral, etc.). The data is stored in cloud tables and is immediately accessible to D1 and other roles.'
+  },
+  {
+    q:'What is the correct positioning statement for ServiceMaster KWIK Restore?',
+    opts:['The best cleaning company in the Chicago suburbs','The escalation partner — the call when a situation exceeds what a standard team can handle','A full-service general contractor with restoration capabilities','The preferred vendor for all maintenance and restoration needs'],
+    correct:1,
+    explanation:'ServiceMaster KWIK Restore is the escalation partner — not a replacement for maintenance vendors, not a general cleaning company. The call agents, PMs, and investors make when things go beyond what their current team can handle.'
+  }
+];
+
+// ═══════════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════════
+var allLessons = [];
+SECTIONS.forEach(sec => sec.lessons.forEach(l => allLessons.push(l)));
+
+var currentIdx   = 0;
+var completed    = JSON.parse(localStorage.getItem('smkwik_training_cc')||'[]');
+var quizAnswers  = {};
+var quizScore    = 0;
+
+// ═══════════════════════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════════════════════
+function renderNav(){
+  var nav = document.getElementById('leftNav');
+  var html = '';
+  SECTIONS.forEach(sec => {
+    html += '<div class="ln-section">'+sec.label+'</div>';
+    sec.lessons.forEach(key => {
+      var lesson = LESSONS[key];
+      if(!lesson) return;
+      var idx   = allLessons.indexOf(key);
+      var done  = completed.includes(key);
+      var active= idx === currentIdx;
+      var check = done ? '✓' : '';
+      html += '<div class="ln-item'+(active?' active':'')+(done?' done':'')+'" onclick="goTo('+idx+')">' +
+        '<div class="ln-ico">'+(active?'▶':'')+'</div>' +
+        '<div class="ln-label">'+lesson.title.slice(0,28)+(lesson.title.length>28?'…':'')+'</div>' +
+        '<div class="ln-check">'+check+'</div>' +
+        '</div>';
+    });
+  });
+  nav.innerHTML = html;
+}
+
+function renderLesson(idx){
+  var key    = allLessons[idx];
+  var lesson = LESSONS[key];
+  if(!lesson) return;
+
+  var main = document.getElementById('mainContent');
+
+  if(lesson.isQuiz){
+    renderQuiz(main);
+  } else if(lesson.isCompletion){
+    renderCompletion(main);
+  } else {
+    main.innerHTML = `
+      <div class="lesson active" id="currentLesson">
+        <div class="lesson-eyebrow">${lesson.eyebrow || ''}</div>
+        <div class="lesson-title">${lesson.title}</div>
+        ${lesson.content}
+        <div class="lesson-nav">
+          ${idx > 0 ? '<button class="nav-btn btn-prev" onclick="goTo('+(idx-1)+')">← Previous</button>' : '<div></div>'}
+          <div class="lesson-counter">Lesson ${idx+1} of ${allLessons.length}</div>
+          ${idx < allLessons.length-1 ? '<button class="nav-btn btn-next" onclick="completeAndNext()">Next →</button>' : ''}
+        </div>
+      </div>`;
+  }
+
+  updateProgress();
+  renderNav();
+}
+
+function renderQuiz(el){
+  var allAnswered = Object.keys(quizAnswers).length === QUIZ.length;
+  var html = `
+    <div class="lesson active">
+      <div class="lesson-eyebrow">Final Module — Knowledge Check</div>
+      <div class="lesson-title">Command Center Quiz</div>
+      <div class="lesson-lead">11 questions covering the full platform. Select your answer and get instant feedback. You need 8/11 to pass.</div>`;
+
+  QUIZ.forEach((q, i) => {
+    var answered = quizAnswers[i] !== undefined;
+    var correct  = quizAnswers[i] === q.correct;
+    html += `<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;margin-bottom:6px">Question ${i+1}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">`;
+
+    q.opts.forEach((opt, j) => {
+      var cls = '';
+      if(answered){
+        if(j === q.correct) cls = 'reveal';
+        else if(j === quizAnswers[i] && j !== q.correct) cls = 'wrong';
+      }
+      html += `<div class="quiz-opt ${cls}" onclick="answerQuiz(${i},${j},${q.correct},this)" ${answered?'style="pointer-events:none"':''}>
+        <div class="quiz-opt-letter">${'ABCD'[j]}</div>${opt}</div>`;
+    });
+
+    html += `</div>`;
+    if(answered){
+      html += `<div class="quiz-feedback show ${correct?'pass':'fail'}">${correct?'✓ Correct — ':'✗ Incorrect — '}${q.explanation}</div>`;
+    }
+    html += `</div>`;
+  });
+
+  if(allAnswered){
+    quizScore = Object.entries(quizAnswers).filter(([i,a]) => a === QUIZ[i].correct).length;
+    html += `<div class="lesson-nav"><div class="lesson-counter">${quizScore}/${QUIZ.length} correct</div>
+      <button class="nav-btn btn-next" onclick="completeAndNext()">See Results →</button></div>`;
+  } else {
+    html += `<div class="lesson-nav">
+      ${currentIdx > 0 ? '<button class="nav-btn btn-prev" onclick="goTo('+(currentIdx-1)+')">← Back</button>' : '<div></div>'}
+      <div class="lesson-counter">${Object.keys(quizAnswers).length}/${QUIZ.length} answered</div>
+      <div></div></div>`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function renderCompletion(el){
+  var pct  = Math.round(quizScore/QUIZ.length*100);
+  var col  = pct>=80?'var(--green-lt)':pct>=60?'var(--gold)':'var(--amber-lt)';
+  var msg  = pct>=80?'Outstanding — you know this platform.' : pct>=60?'Solid pass — review any areas you missed.' : 'Review the lessons and try again.';
+  el.innerHTML = `
+    <div class="lesson active" style="text-align:center">
+      <div class="lesson-eyebrow" style="text-align:center">Training Complete</div>
+      <div class="lesson-title" style="text-align:center;margin-bottom:20px">Command Center Certified</div>
+      <div class="score-card">
+        <div class="score-n" style="color:${col}">${pct}%</div>
+        <div class="score-label">${quizScore}/${QUIZ.length} correct — ${msg}</div>
+        <div class="score-bar"><div class="score-fill" style="width:${pct}%;background:${col}"></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <div style="background:var(--card2);border-radius:6px;padding:10px;text-align:center">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--gold)">${completed.length}</div>
+            <div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px">Lessons Completed</div>
+          </div>
+          <div style="background:var(--card2);border-radius:6px;padding:10px;text-align:center">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--green-lt)">${allLessons.length}</div>
+            <div style="font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px">Total Modules</div>
+          </div>
+        </div>
+        <button onclick="restartTraining()" style="margin-top:14px;background:var(--gold);color:#0B1220;border:none;padding:9px 24px;border-radius:6px;font-family:'Barlow',sans-serif;font-size:12px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.4px;width:100%">Restart Training</button>
+      </div>
+    </div>`;
+}
+
+function updateProgress(){
+  var pct = Math.round((completed.length / allLessons.length)*100);
+  document.getElementById('progressBar').style.width = pct+'%';
+  document.getElementById('pctLabel').textContent = pct+'%';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════════════════════════════════
+function goTo(idx){
+  currentIdx = idx;
+  renderLesson(idx);
+  document.getElementById('mainContent').scrollTop = 0;
+}
+
+function completeAndNext(){
+  var key = allLessons[currentIdx];
+  if(!completed.includes(key)) completed.push(key);
+  localStorage.setItem('smkwik_training_cc', JSON.stringify(completed));
+  if(currentIdx < allLessons.length-1) goTo(currentIdx+1);
+}
+
+function answerQuiz(qIdx, ansIdx, correct, el){
+  if(quizAnswers[qIdx] !== undefined) return;
+  quizAnswers[qIdx] = ansIdx;
+  // Re-render quiz
+  renderLesson(currentIdx);
+}
+
+function tryAnswer(el, type, id){
+  var opts = el.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents='none');
+  el.classList.add(type);
+  var fb = document.getElementById('fb-'+id);
+  if(fb){
+    fb.className = 'quiz-feedback show '+(type==='correct'?'pass':'fail');
+    fb.textContent = type==='correct' ? '✓ Correct!' : '✗ Not quite — try again.';
+  }
+}
+
+function restartTraining(){
+  completed = []; quizAnswers = {}; quizScore = 0;
+  localStorage.removeItem('smkwik_training_cc');
+  goTo(0);
+}
+
+// Init
+renderLesson(0);
+</script>
+</body>
+</html>

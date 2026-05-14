@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BDM Operations Guide — SM KWIK</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;--gold:#E8B000;--gold-lt:#F5CC4A;--green:#3D8A5A;--green-lt:#5CB87A;--blue:#3B82F6;--blue-lt:#93C5FD;--amber:#D97706;--amber-lt:#FCD34D;--red:#EF4444;--purple:#8B5CF6;--purple-lt:#C4B5FD;--text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+
+/* ── chrome ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+
+/* ── layout ── */
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'OPS';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:680px;line-height:1.7}
+.team-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.team-card{background:var(--card2);border-radius:8px;padding:12px 14px;border-top:2px solid}
+.team-role{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.team-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--text)}
+.team-info{font-size:10px;color:var(--text3);margin-top:3px;line-height:1.6}
+
+/* ── sections ── */
+.section{margin-bottom:28px;scroll-margin-top:20px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+
+/* ── card ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* ── callout ── */
+.callout{display:flex;gap:14px;border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout.gold{background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2)}
+.callout.red{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.22)}
+.callout.blue{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.22)}
+.callout.green{background:rgba(61,138,90,.06);border:1px solid rgba(61,138,90,.22)}
+.callout-ico{font-size:20px;flex-shrink:0}
+.callout-body{font-size:12px;line-height:1.75}
+.callout.gold .callout-body{color:var(--text2)}
+.callout.gold .callout-body strong{color:var(--gold)}
+.callout.red .callout-body{color:#FCA5A5}
+.callout.red .callout-body strong{color:#FCA5A5}
+.callout.blue .callout-body{color:var(--blue-lt)}
+.callout.blue .callout-body strong{color:#fff}
+.callout.green .callout-body{color:var(--green-lt)}
+.callout.green .callout-body strong{color:#fff}
+
+/* ── table ── */
+.ops-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.ops-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.ops-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.45);color:var(--text2);vertical-align:top}
+.ops-tbl tr:last-child td{border-bottom:none}
+
+/* ── KPI stat row ── */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.kpi-box{background:var(--card2);border-radius:8px;padding:14px 12px;text-align:center;border-top:2px solid var(--gold)}
+.kpi-n{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.kpi-unit{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--gold-lt)}
+.kpi-l{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:5px}
+
+/* ── timeline ── */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-block{display:flex;gap:0;position:relative}
+.tl-block::before{content:'';position:absolute;left:39px;top:52px;bottom:0;width:2px;background:var(--border);z-index:0}
+.tl-block:last-child::before{display:none}
+.tl-time{width:80px;flex-shrink:0;text-align:right;padding-right:16px;padding-top:14px}
+.tl-time-label{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.tl-dot{width:16px;height:16px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:17px;z-index:1;box-shadow:0 0 0 3px rgba(232,176,0,.15)}
+.tl-body{flex:1;padding:10px 0 24px 16px}
+.tl-block-title{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.tl-items{display:flex;flex-direction:column;gap:3px}
+.tl-item{font-size:12px;color:var(--text2);display:flex;gap:8px;line-height:1.5}
+.tl-item::before{content:'→';color:var(--gold);flex-shrink:0}
+
+/* ── day cards ── */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.day-card{background:var(--card2);border-radius:8px;padding:12px 10px;border-top:3px solid}
+.day-card.mon{border-top-color:var(--blue)}
+.day-card.tue{border-top-color:var(--green)}
+.day-card.wed{border-top-color:var(--purple)}
+.day-card.thu{border-top-color:var(--amber)}
+.day-card.fri{border-top-color:var(--gold)}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--text);margin-bottom:2px}
+.day-territory{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.day-card.mon .day-territory{color:var(--blue-lt)}
+.day-card.tue .day-territory{color:var(--green-lt)}
+.day-card.wed .day-territory{color:var(--purple-lt)}
+.day-card.thu .day-territory{color:var(--amber-lt)}
+.day-card.fri .day-territory{color:var(--gold-lt)}
+.day-tasks{display:flex;flex-direction:column;gap:4px}
+.day-task{font-size:10px;color:var(--text2);padding:3px 0;border-bottom:1px solid rgba(42,53,80,.4);line-height:1.5}
+.day-task:last-child{border-bottom:none}
+
+/* ── pipeline flow ── */
+.pipe-flow{display:flex;flex-direction:column;gap:0}
+.pipe-step{display:flex;gap:0;position:relative}
+.pipe-step::before{content:'';position:absolute;left:19px;top:42px;bottom:-1px;width:2px;background:var(--border);z-index:0}
+.pipe-step:last-child::before{display:none}
+.pipe-num{width:40px;height:40px;border-radius:50%;background:rgba(232,176,0,.1);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--gold);flex-shrink:0;z-index:1;margin-right:16px;margin-top:2px}
+.pipe-body{flex:1;padding-bottom:22px}
+.pipe-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.pipe-desc{font-size:12px;color:var(--text2);line-height:1.65}
+.pipe-meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.pipe-tag{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.tag-gold{background:rgba(232,176,0,.12);color:var(--gold);border:1px solid rgba(232,176,0,.25)}
+.tag-blue{background:rgba(59,130,246,.12);color:var(--blue-lt);border:1px solid rgba(59,130,246,.25)}
+.tag-green{background:rgba(61,138,90,.12);color:var(--green-lt);border:1px solid rgba(61,138,90,.25)}
+.tag-red{background:rgba(239,68,68,.12);color:#FCA5A5;border:1px solid rgba(239,68,68,.25)}
+.pipe-bench{font-size:10px;color:var(--text3)}
+
+/* ── activity codes ── */
+.code-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.code-card{background:var(--card2);border-radius:7px;padding:11px 13px;border-left:3px solid}
+.code-card.q{border-left-color:var(--green)}
+.code-card.nq{border-left-color:var(--red)}
+.code-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.code-card.q .code-label{color:var(--green-lt)}
+.code-card.nq .code-label{color:#FCA5A5}
+.code-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.code-def{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* ── vertical cards ── */
+.vertical-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:12px}
+.vert-card{background:var(--card2);border-radius:8px;padding:12px 10px;text-align:center}
+.vert-icon{font-size:22px;margin-bottom:6px}
+.vert-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);margin-bottom:3px}
+.vert-note{font-size:10px;color:var(--text3);line-height:1.4}
+
+/* ── checklist ── */
+.checklist{display:flex;flex-direction:column;gap:5px}
+.check-item{display:flex;align-items:flex-start;gap:10px;background:var(--card2);border-radius:6px;padding:9px 12px}
+.check-box{width:16px;height:16px;border-radius:3px;border:2px solid var(--border);flex-shrink:0;margin-top:1px;background:transparent}
+.check-text{font-size:12px;color:var(--text2);line-height:1.5}
+.check-text strong{color:var(--text);font-weight:600}
+.check-phase{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 5px;padding-left:2px}
+
+/* ── report summary blocks ── */
+.report-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.report-block{background:var(--card2);border-radius:8px;padding:14px 14px}
+.report-label{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.report-items{display:flex;flex-direction:column;gap:3px}
+.report-item{font-size:11px;color:var(--text2);display:flex;gap:6px;line-height:1.5}
+.report-item::before{content:'·';color:var(--gold);flex-shrink:0}
+
+/* ── footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px}
+
+/* ── responsive ── */
+@media(max-width:640px){
+  .header{padding:12px 16px}
+  .wrap{padding:20px 14px}
+  .hero{padding:22px 18px}
+  .hero-title{font-size:30px}
+  .hero::before{font-size:110px}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .team-row{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:1fr 1fr;gap:6px}
+  .vertical-grid{grid-template-columns:repeat(3,1fr)}
+  .code-grid{grid-template-columns:1fr}
+  .report-row{grid-template-columns:1fr}
+  .tl-time{width:60px}
+  .tl-time-label{font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<div class="gold-bar"></div>
+<div class="header">
+  <div class="brand">ServiceMaster KWIK Restore · BDM Team</div>
+  <div class="doc-title">BDM Operations Guide</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <div class="hero">
+    <div class="hero-eyebrow">Operations Manual · April 2026</div>
+    <div class="hero-title">BDM <span>Operations</span> Guide</div>
+    <div class="hero-sub">The complete operational playbook for Business Development Managers at ServiceMaster KWIK Restore — daily routines, performance standards, pipeline processes, and reporting requirements.</div>
+    <div class="team-row">
+      <div class="team-card" style="border-top-color:var(--purple)">
+        <div class="team-role" style="color:var(--purple-lt)">D1 — Director</div>
+        <div class="team-name">Dan Falese</div>
+        <div class="team-info">630.768.6950<br>28 Years Restoration · All Territories</div>
+      </div>
+      <div class="team-card" style="border-top-color:var(--blue)">
+        <div class="team-role" style="color:var(--blue-lt)">B1 — Illinois</div>
+        <div class="team-name">Brandon Bynum</div>
+        <div class="team-info">979.637.8453<br>Lake · McHenry · Kane</div>
+      </div>
+      <div class="team-card" style="border-top-color:var(--green)">
+        <div class="team-role" style="color:var(--green-lt)">B2 — Wisconsin</div>
+        <div class="team-name">Ben Krejcarek</div>
+        <div class="team-info">920.217.0431<br>Kenosha · Racine · Milwaukee</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 01 MISSION ═══════════ -->
+  <div class="section" id="mission">
+    <div class="sec-hd"><span class="sec-num">01</span><div class="sec-title">Mission &amp; Positioning</div></div>
+
+    <div class="card">
+      <div class="card-title">The BDM Mission</div>
+      <p style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:14px">Build and maintain a partner network that generates consistent restoration referrals. The BDM's role is not to sell services — it's to establish ServiceMaster KWIK Restore as the <strong style="color:var(--gold)">Escalation Partner</strong> for every agent, property manager, investor, and commercial broker in the territory. Not the replacement for their current vendor — the call they make when things go beyond what their current vendor can handle.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--card2);border-radius:6px;padding:12px 14px;border-left:3px solid var(--green)">
+          <div style="font-size:9px;font-weight:800;color:var(--green-lt);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">✓ We Are</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.75">The escalation partner for water, fire, mold &amp; environmental<br>The fast-response call when a deal is at risk<br>The certified team insurance adjusters work with<br>The preferred vendor on the PM's speed dial</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:12px 14px;border-left:3px solid var(--red)">
+          <div style="font-size:9px;font-weight:800;color:#FCA5A5;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">✗ We Are Not</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.75">A general cleaning company<br>A replacement for a maintenance team<br>A vendor that competes on price<br>An option — we are the standard</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Found → Chosen → Remembered</div>
+      <p style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px">Every touchpoint moves a contact through this three-stage pipeline. The BDM's job is to advance contacts — not just accumulate them.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div style="background:var(--card2);border-radius:7px;padding:13px 14px;border-top:2px solid var(--blue)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--blue-lt);margin-bottom:5px">FOUND</div>
+          <div style="font-size:11px;color:var(--text3);line-height:1.6">Contact exists in territory. Aware of SM KWIK. Has not yet engaged meaningfully. Goal: generate interest signal through repeated presence.</div>
+        </div>
+        <div style="background:var(--card2);border-radius:7px;padding:13px 14px;border-top:2px solid var(--gold)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--gold);margin-bottom:5px">CHOSEN</div>
+          <div style="font-size:11px;color:var(--text3);line-height:1.6">Contact has engaged, responded, or shown interest. Working toward a consultation, proposal, or preferred vendor status. Goal: deliver value, deepen trust.</div>
+        </div>
+        <div style="background:var(--card2);border-radius:7px;padding:13px 14px;border-top:2px solid var(--green)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--green-lt);margin-bottom:5px">REMEMBERED</div>
+          <div style="font-size:11px;color:var(--text3);line-height:1.6">Active referring partner. Has sent a job or is in regular contact. Goal: maintain cadence, close the thank-you loop every time, protect the relationship.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">🎯</div>
+      <div class="callout-body"><strong>The goal is not to be known — it's to be the first call.</strong> That only happens through repeated, consistent, value-driven presence in the territory. Positioning as an Escalation Partner (not a salesperson) removes the defensive reaction from prospects and opens conversations that a traditional sales approach would close.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 02 METRICS ═══════════ -->
+  <div class="section" id="metrics">
+    <div class="sec-hd"><span class="sec-num">02</span><div class="sec-title">Key Performance Metrics</div></div>
+
+    <div class="kpi-row">
+      <div class="kpi-box">
+        <div class="kpi-n">40</div>
+        <div class="kpi-l">Touchpoints / Week</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-n">5<span class="kpi-unit">+</span></div>
+        <div class="kpi-l">Field Days / Week</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-n">35<span class="kpi-unit">%</span></div>
+        <div class="kpi-l">Win Rate Target</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-n">≥90<span class="kpi-unit">%</span></div>
+        <div class="kpi-l">Same-Day Logging</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-title">Weekly Targets</div>
+      <table class="ops-tbl">
+        <thead>
+          <tr><th>Metric</th><th>Weekly Target</th><th>How It's Measured</th><th>Where It Lives</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600">Touchpoints</td><td><strong style="color:var(--gold)">40 qualifying</strong></td><td>Logged activities meeting definition in Luxor</td><td>Luxor CRM + Dashboard</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">New Contacts Added</td><td><strong style="color:var(--gold)">3–5</strong></td><td>New records created in Luxor this week</td><td>Luxor CRM</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Proposals Generated</td><td><strong style="color:var(--gold)">Track all</strong></td><td>Proposals created in Consultation log</td><td>Dashboard · Consultation</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Consultations Booked</td><td><strong style="color:var(--gold)">Track all</strong></td><td>Scheduled on-site assessments</td><td>Dashboard · Job Scheduler</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Same-Day Log Rate</td><td><strong style="color:var(--gold)">≥90%</strong></td><td>% of touchpoints logged same day they occur</td><td>Luxor CRM audit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Monthly Targets</div>
+      <table class="ops-tbl">
+        <thead>
+          <tr><th>Metric</th><th>Monthly Target</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600">Referrals Received</td><td><strong style="color:var(--gold)">Track every one</strong></td><td>Any job referred by a partner contact — log in Referral Tracker</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Jobs Converted</td><td><strong style="color:var(--gold)">35%+ win rate</strong></td><td>Proposals accepted ÷ proposals sent</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Revenue Pipeline</td><td><strong style="color:var(--gold)">Report to D1</strong></td><td>Total estimated value of open consultations + proposals</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Tier 1 Account Coverage</td><td><strong style="color:var(--gold)">Weekly contact</strong></td><td>Every Tier 1 account touched at least once per week</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">D1 Report Submitted</td><td><strong style="color:var(--gold)">By Fri 5 PM</strong></td><td>Full weekly report every Friday — no exceptions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════ 03 DAILY ROUTINE ═══════════ -->
+  <div class="section" id="routine">
+    <div class="sec-hd"><span class="sec-num">03</span><div class="sec-title">Daily Routine Structure</div></div>
+
+    <div class="card">
+      <div class="card-title">Standard Field Day Schedule</div>
+      <div class="timeline">
+
+        <div class="tl-block">
+          <div class="tl-time"><div class="tl-time-label" style="color:var(--amber-lt)">7:30–8:30</div></div>
+          <div class="tl-dot" style="background:var(--amber)"></div>
+          <div class="tl-body">
+            <div class="tl-block-title">Morning Block — Prep &amp; Route</div>
+            <div class="tl-items">
+              <div class="tl-item">Open Luxor — review open follow-ups due today</div>
+              <div class="tl-item">Confirm day's route: territory, contacts, sequence of stops</div>
+              <div class="tl-item">Check Sales Navigator alerts (10 min)</div>
+              <div class="tl-item">Prep any materials, case studies, or cards for the day</div>
+              <div class="tl-item">Respond to any warm email/InMail replies from overnight</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-block">
+          <div class="tl-time"><div class="tl-time-label" style="color:var(--gold)">8:30–4:00</div></div>
+          <div class="tl-dot"></div>
+          <div class="tl-body">
+            <div class="tl-block-title">Field Block — Territory Execution</div>
+            <div class="tl-items">
+              <div class="tl-item">Execute county route — cluster stops geographically to minimize drive time</div>
+              <div class="tl-item">Touchpoints: in-person drop-ins, scheduled meetings, events</div>
+              <div class="tl-item">Log each touchpoint in Luxor <em style="color:var(--gold)">as it happens</em> — not at end of day</div>
+              <div class="tl-item">Note outcome and next step in real time, while details are fresh</div>
+              <div class="tl-item">Do not batch-log at end of day — same-day rule is non-negotiable</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-block">
+          <div class="tl-time"><div class="tl-time-label" style="color:var(--blue-lt)">4:00–5:00</div></div>
+          <div class="tl-dot" style="background:var(--blue)"></div>
+          <div class="tl-body">
+            <div class="tl-block-title">Admin Block — Log, Follow-Through, Prep</div>
+            <div class="tl-items">
+              <div class="tl-item">Complete all Luxor entries from the day — zero pending</div>
+              <div class="tl-item">Send same-day follow-up emails where promised in the field</div>
+              <div class="tl-item">Update Dashboard touchpoint tally</div>
+              <div class="tl-item">Schedule next-step appointments for warm contacts</div>
+              <div class="tl-item">Flag any hot leads or escalations for D1 awareness</div>
+              <div class="tl-item">Confirm tomorrow's route and confirm any appointments</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-ico">⚠️</div>
+      <div class="callout-body"><strong>Same-day logging is not optional.</strong> Touchpoints logged the following day or in batch at week-end are flagged in the Dashboard as "Luxor Pending" and count against same-day log rate. D1 visibility depends on real-time data. Log it when it happens.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 04 WEEKLY RHYTHM ═══════════ -->
+  <div class="section" id="rhythm">
+    <div class="sec-hd"><span class="sec-num">04</span><div class="sec-title">Weekly Rhythm</div></div>
+
+    <div class="week-grid" style="margin-bottom:14px">
+      <div class="day-card mon">
+        <div class="day-name">Monday</div>
+        <div class="day-territory">Route Planning</div>
+        <div class="day-tasks">
+          <div class="day-task">IL: Lake County<br>WI: Kenosha North</div>
+          <div class="day-task">Set the week — review Dashboard Hub</div>
+          <div class="day-task">Confirm route + Tier 1 coverage</div>
+          <div class="day-task">New SalesNav connections (10 target)</div>
+          <div class="day-task">Review weekend email replies</div>
+        </div>
+      </div>
+      <div class="day-card tue">
+        <div class="day-name">Tuesday</div>
+        <div class="day-territory">Core Territory</div>
+        <div class="day-tasks">
+          <div class="day-task">IL: McHenry County<br>WI: Kenosha / Racine</div>
+          <div class="day-task">Field day — 8–10 touchpoints</div>
+          <div class="day-task">SalesNav: engage content (5 target)</div>
+          <div class="day-task">Log in Luxor same-day</div>
+        </div>
+      </div>
+      <div class="day-card wed">
+        <div class="day-name">Wednesday</div>
+        <div class="day-territory">Expansion Day</div>
+        <div class="day-tasks">
+          <div class="day-task">IL: Kane County<br>WI: Racine County</div>
+          <div class="day-task">Field day — 8–10 touchpoints</div>
+          <div class="day-task">SalesNav InMail day (3 target)</div>
+          <div class="day-task">Log in Luxor same-day</div>
+        </div>
+      </div>
+      <div class="day-card thu">
+        <div class="day-name">Thursday</div>
+        <div class="day-territory">Flex / Overflow</div>
+        <div class="day-tasks">
+          <div class="day-task">IL or WI overflow territory</div>
+          <div class="day-task">Flex stops + warm follow-ups</div>
+          <div class="day-task">Luxor catch-up — all week entries current</div>
+          <div class="day-task">SalesNav: lead list review</div>
+          <div class="day-task">Check pace — at 40? Adjust Friday.</div>
+        </div>
+      </div>
+      <div class="day-card fri">
+        <div class="day-name">Friday</div>
+        <div class="day-territory">Admin + D1 Check-In</div>
+        <div class="day-tasks">
+          <div class="day-task">Cary office base day</div>
+          <div class="day-task">Follow-up calls on warm contacts</div>
+          <div class="day-task">Submit weekly report by 5 PM</div>
+          <div class="day-task">Weekly Hub review — confirm 40 TP</div>
+          <div class="day-task">D1 check-in call / pipeline review</div>
+          <div class="day-task">SalesNav: alerts review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">📅</div>
+      <div class="callout-body"><strong>Friday is the accountability checkpoint.</strong> Weekly report due D1 by 5 PM. Confirm 40 touchpoints in Dashboard. Zero Luxor pending entries. Set next week's route before signing off. If you're short of 40 by Thursday EOD — use Friday field time to make it up.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 05 TOUCHPOINT TO PIPELINE ═══════════ -->
+  <div class="section" id="touchpoints">
+    <div class="sec-hd"><span class="sec-num">05</span><div class="sec-title">Touchpoint to Pipeline — The Process</div></div>
+
+    <div class="card">
+      <div class="card-title">Pipeline Conversion Flow</div>
+      <div class="pipe-flow">
+
+        <div class="pipe-step">
+          <div class="pipe-num">1</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Touchpoint — Make Contact</div>
+            <div class="pipe-desc">In-person drop-in, scheduled meeting, phone call, networking event, or LinkedIn connection. Lead with curiosity — ask about their business before talking about yours. The goal is presence and positioning, not pitch.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-blue">Stage: Found</span><span class="pipe-bench">Benchmark: 40/week</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">2</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Interest Signal — Log &amp; Advance</div>
+            <div class="pipe-desc">Contact responds positively, asks a question, takes your card, or books a follow-up. Log immediately in Luxor with outcome note and next step. Advance their stage from Found → Chosen. Assign or confirm their account tier.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-gold">Stage: Chosen</span><span class="pipe-bench">Benchmark: 15–20% of touchpoints generate a signal</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">3</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Consultation Booked — Assess the Property</div>
+            <div class="pipe-desc">Contact has a live property situation. Book the on-site assessment. Open a Consultation in the Dashboard — log scope, property address, client name, and urgency level. Confirm with ops team for scheduling.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-gold">Stage: Chosen → Active</span><span class="pipe-bench">Benchmark: track every consultation — no exceptions</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">4</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Proposal Sent — Deliver the Estimate</div>
+            <div class="pipe-desc">Use the Pricing Estimator in the Dashboard to build the estimate. Generate the proposal from the Google Doc template. Send within 24 hours of on-site assessment. Log the send date and dollar value in the Consultation log.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-gold">Pipeline Velocity</span><span class="pipe-bench">Proposal must be sent within 24 hours of consultation</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">5</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Job Won — Advance to Remembered</div>
+            <div class="pipe-desc">Proposal accepted. Log job in Job Scheduler. Track to completion. After the job closes — call the referring partner. Thank them. Tell them the outcome. This close-the-loop call is what converts a Chosen contact to a Remembered partner and generates repeat referrals.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-green">Stage: Remembered</span><span class="pipe-bench">Target: 35% win rate on proposals sent</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">⚡</div>
+      <div class="callout-body"><strong>Pipeline velocity matters as much as volume.</strong> A touchpoint that doesn't advance to a next step within 7 days decays. Set a next-step date in Luxor for every contact you want to keep warm. If there's no next step — the relationship stalls in the Found stage permanently.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 06 LUXOR ═══════════ -->
+  <div class="section" id="luxor">
+    <div class="sec-hd"><span class="sec-num">06</span><div class="sec-title">Luxor CRM — Required Standards</div></div>
+
+    <div class="callout red">
+      <div class="callout-ico">⚠️</div>
+      <div class="callout-body"><strong>Same-day logging rule: non-negotiable.</strong> Luxor is the system of record. Every partner contact, every touchpoint, every next step must live in Luxor and be logged the same day it occurs. If it's not in Luxor, it didn't happen. D1 reporting and franchise compliance both depend on this data being accurate and current.</div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">Required Fields — Every Contact Record</div>
+      <table class="ops-tbl">
+        <thead><tr><th>Field</th><th>What to Enter</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--gold);font-weight:600">Contact Name</td><td>First + Last — no initials, no nicknames</td><td>Searchable and reportable; drives dedup logic</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Company / Brokerage</td><td>Official company name — no abbreviations</td><td>Enables company-level reporting and segmentation</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Activity Type</td><td>Use code from activity table below</td><td>Qualifying flag determines if TP counts toward 40</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Date</td><td>Date the activity occurred — not the log date</td><td>Same-day compliance audit uses activity date</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Outcome Note</td><td>1–2 sentences: what was said, what was agreed</td><td>Context for future touches; required for D1 review</td></tr>
+          <tr><td style="color:var(--gold);font-weight:600">Next Step</td><td>Specific action + target date</td><td>Drives follow-up cadence and pipeline velocity</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Activity Codes — Qualifying vs. Non-Qualifying</div>
+      <div class="code-grid">
+        <div class="code-card q">
+          <div class="code-label">✓ Qualifying</div>
+          <div class="code-name">In-Person Drop-In (DI)</div>
+          <div class="code-def">Unannounced visit to a partner's office or property. Must include contact name and outcome note.</div>
+        </div>
+        <div class="code-card q">
+          <div class="code-label">✓ Qualifying</div>
+          <div class="code-name">Scheduled Meeting (SM)</div>
+          <div class="code-def">Pre-booked in-person or phone meeting with a contact. Minimum 10 minutes of substantive conversation.</div>
+        </div>
+        <div class="code-card q">
+          <div class="code-label">✓ Qualifying</div>
+          <div class="code-name">Outbound Call (OC)</div>
+          <div class="code-def">Outbound phone call that reaches the contact (not voicemail). Must document substance of conversation.</div>
+        </div>
+        <div class="code-card q">
+          <div class="code-label">✓ Qualifying</div>
+          <div class="code-name">Networking Event (NE)</div>
+          <div class="code-def">BNI, AMSpirit, investor night, or industry event. Must document at least one named contact interaction.</div>
+        </div>
+        <div class="code-card q">
+          <div class="code-label">✓ Qualifying</div>
+          <div class="code-name">LinkedIn InMail Sent (LI)</div>
+          <div class="code-def">InMail or direct connection message sent via Sales Navigator. Must be personalized — no bulk templates.</div>
+        </div>
+        <div class="code-card nq">
+          <div class="code-label">✗ Non-Qualifying</div>
+          <div class="code-name">Voicemail Left (VM)</div>
+          <div class="code-def">Voicemail with no live contact. Log for record-keeping but does not count toward weekly 40.</div>
+        </div>
+        <div class="code-card nq">
+          <div class="code-label">✗ Non-Qualifying</div>
+          <div class="code-name">Email Sent (ES)</div>
+          <div class="code-def">Outbound email without prior engagement signal. Log for follow-up tracking — does not count toward 40.</div>
+        </div>
+        <div class="code-card nq">
+          <div class="code-label">✗ Non-Qualifying</div>
+          <div class="code-name">Admin / Internal (AI)</div>
+          <div class="code-def">CRM entry, report prep, route planning. Never counts as a touchpoint — log separately under Admin.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Data Hygiene Rules</div>
+      <table class="ops-tbl">
+        <thead><tr><th>Rule</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600">No Duplicates</td><td>Before adding a new contact, search by name and company. Merge duplicates using Broker Workup tool.</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Naming Convention</td><td>Company names: Title Case, full legal name. No "LLC", "Inc" unless needed to distinguish.</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Contact Type Required</td><td>Every record must have a type: Agent / PM / Investor / Commercial / Inspector / Other.</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Territory Assignment</td><td>Assign to county. B1 = Lake / McHenry / Kane. B2 = Kenosha / Racine / Milwaukee.</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Weekly Hygiene</td><td>Friday EOD: review records with no next-step date. Assign one or archive the contact.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════ 07 SALES NAV ═══════════ -->
+  <div class="section" id="salesnav">
+    <div class="sec-hd"><span class="sec-num">07</span><div class="sec-title">LinkedIn Sales Navigator — Weekly Ritual</div></div>
+
+    <div class="card">
+      <div class="card-title">5-Day Sales Navigator Routine</div>
+      <table class="ops-tbl">
+        <thead><tr><th>Day</th><th>Time</th><th>Action</th><th>Pipeline Stage</th></tr></thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--gold);font-weight:700">Monday</td>
+            <td>20 min</td>
+            <td>Review saved search alerts. Scan new leads, save top 3–5 to lists with notes. Send new connection requests (target: 10/week).</td>
+            <td><span class="pipe-tag tag-blue">Found</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--gold);font-weight:700">Tuesday</td>
+            <td>15 min</td>
+            <td>Check activity alerts — job changes, promotions, posts. Comment on 2–3 target posts with substantive responses (not emoji). Engage content (target: 5/week).</td>
+            <td><span class="pipe-tag tag-blue">Found</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--gold);font-weight:700">Wednesday</td>
+            <td>30 min</td>
+            <td>InMail day. Send 3 InMails using the 3-line formula on contacts with trigger events — job changes, posts, company news (target: 3 InMails/week).</td>
+            <td><span class="pipe-tag tag-gold">Chosen</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--gold);font-weight:700">Thursday</td>
+            <td>15 min</td>
+            <td>Check replies and connection accepts. Respond same-day. Move accepted connections to Warm Lead list. Book any who respond to an in-person meeting.</td>
+            <td><span class="pipe-tag tag-gold">Chosen</span></td>
+          </tr>
+          <tr>
+            <td style="color:var(--gold);font-weight:700">Friday</td>
+            <td>15 min</td>
+            <td>Review lead list — any stale contacts to archive or advance? Sync at least 2 SalesNav interactions this week to Luxor as formal contact records.</td>
+            <td><span class="pipe-tag tag-green">Remembered</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Weekly Targets — SalesNav</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <div style="background:var(--card2);border-radius:7px;padding:12px;text-align:center;border-top:2px solid var(--blue)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--blue-lt);line-height:1">10</div>
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px">New Connections</div>
+        </div>
+        <div style="background:var(--card2);border-radius:7px;padding:12px;text-align:center;border-top:2px solid var(--gold)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--gold);line-height:1">3</div>
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px">InMails Sent</div>
+        </div>
+        <div style="background:var(--card2);border-radius:7px;padding:12px;text-align:center;border-top:2px solid var(--green)">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--green-lt);line-height:1">5</div>
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px">Content Engagements</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3-Line InMail Formula</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:var(--card2);border-radius:6px;padding:10px 14px;border-left:3px solid var(--blue)">
+          <div style="font-size:9px;font-weight:800;color:var(--blue-lt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Line 1 — The Trigger</div>
+          <div style="font-size:12px;color:var(--text2)">Reference their post, job change, or company news. One sentence that shows you did your homework and are paying attention to their world.</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:10px 14px;border-left:3px solid var(--gold)">
+          <div style="font-size:9px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Line 2 — The Value</div>
+          <div style="font-size:12px;color:var(--text2)">One sentence: what SM KWIK does and why it's specifically relevant to their situation, property type, or business challenge.</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:10px 14px;border-left:3px solid var(--green)">
+          <div style="font-size:9px;font-weight:800;color:var(--green-lt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Line 3 — The Low-Friction Ask</div>
+          <div style="font-size:12px;color:var(--text2)">"Worth a quick call?" or "Open to 10 minutes?" — never a hard pitch, never a calendar link, never more than one ask. Remove all friction from saying yes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-ico">🔗</div>
+      <div class="callout-body"><strong>Luxor integration:</strong> Every SalesNav contact who accepts a connection, replies to an InMail, or books a call must be logged in Luxor within 24 hours. Use activity code LI. SalesNav generates the opening — Luxor tracks the relationship from there.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 08 VERTICAL OUTREACH ═══════════ -->
+  <div class="section" id="verticals">
+    <div class="sec-hd"><span class="sec-num">08</span><div class="sec-title">Vertical &amp; Power Partner Outreach</div></div>
+
+    <div class="card">
+      <div class="card-title">The 5 Verticals</div>
+      <div class="vertical-grid">
+        <div class="vert-card">
+          <div class="vert-icon">🏠</div>
+          <div class="vert-name">Real Estate</div>
+          <div class="vert-note">Residential agents, brokers, teams. Water/mold in transactions.</div>
+        </div>
+        <div class="vert-card">
+          <div class="vert-icon">📋</div>
+          <div class="vert-name">Insurance</div>
+          <div class="vert-note">Adjusters, independent agents, TPA networks.</div>
+        </div>
+        <div class="vert-card">
+          <div class="vert-icon">🏢</div>
+          <div class="vert-name">Property Mgmt</div>
+          <div class="vert-note">Residential PMs, HOAs, multi-family management firms.</div>
+        </div>
+        <div class="vert-card">
+          <div class="vert-icon">🔧</div>
+          <div class="vert-name">Contractors</div>
+          <div class="vert-note">GCs, plumbers, roofers — who finds water/mold issues first.</div>
+        </div>
+        <div class="vert-card">
+          <div class="vert-icon">🏗️</div>
+          <div class="vert-name">Commercial</div>
+          <div class="vert-note">Commercial brokers, facility managers, property owners.</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--text2);line-height:1.7">Each vertical requires a different approach, different language, and different trigger events. The restoration scenario that resonates with a residential agent (deal-at-risk mold) is different from what resonates with a commercial facility manager (business continuity). Customize messaging by vertical.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Power Partner Concept</div>
+      <p style="font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:12px">Power Partners are the top 10 accounts in your territory that drive the majority of referrals — typically 80% of referral volume comes from 20% of partner accounts. These are named strategic relationships requiring dedicated outreach, not just periodic touchpoints.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div style="background:var(--card2);border-radius:6px;padding:12px 14px;border-left:3px solid var(--gold)">
+          <div style="font-size:9px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Power Partner Standards</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.75">Minimum weekly touchpoint<br>Named in D1 review every month<br>Tracked in Referral Tracker individually<br>Quarterly in-person visit minimum<br>Thank-you loop closed on every referral</div>
+        </div>
+        <div style="background:var(--card2);border-radius:6px;padding:12px 14px;border-left:3px solid var(--border)">
+          <div style="font-size:9px;font-weight:800;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">Vertical Outreach (Broad)</div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.75">Wide-net targeting across a contact type<br>Goal: awareness + identifying receptive contacts<br>Longer cadence, lighter ask per touch<br>Subagent email sequences + SalesNav<br>Converts to Power Partner when relationship deepens</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Quarterly Vertical Review</div>
+      <table class="ops-tbl">
+        <thead><tr><th>Review Item</th><th>Frequency</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600">Power Partner list review</td><td>Quarterly</td><td>Update top 10 list based on referral volume over past quarter</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Vertical penetration audit</td><td>Quarterly</td><td>Count active contacts per vertical; identify gaps</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Vertical messaging refresh</td><td>Quarterly</td><td>Update SalesNav saved searches and email templates per vertical</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">D1 territory strategy</td><td>Quarterly</td><td>Align vertical focus with franchise growth targets for next quarter</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">⚡</div>
+      <div class="callout-body"><strong>The rule:</strong> Vertical outreach fills the top of the pipeline. Power Partner outreach closes it. Both run simultaneously. The BDM's job is to convert broad vertical contacts into named Power Partners through sustained, value-driven engagement over time.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 09 REFERRAL FLOW ═══════════ -->
+  <div class="section" id="referral">
+    <div class="sec-hd"><span class="sec-num">09</span><div class="sec-title">Referral Flow — When a Partner Sends a Job</div></div>
+
+    <div class="card">
+      <div class="card-title">Step-by-Step Referral Process</div>
+      <div class="pipe-flow">
+
+        <div class="pipe-step">
+          <div class="pipe-num">1</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Partner Calls — Capture the Referral</div>
+            <div class="pipe-desc">Partner calls, texts, or emails with a property situation. Get immediately: property address, property type, issue description (water / fire / mold / environmental), urgency level, property owner contact, and permission to use the partner's name with the client.</div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">2</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Dispatch Notified — Within 15 Minutes</div>
+            <div class="pipe-desc">Contact ops/dispatch with full job details. Confirm response window. Response time standard: acknowledge the partner's referral within 1 hour of receiving the call. Do not leave the partner waiting without confirmation that the job is in the queue.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-red">SLA: 1 hour acknowledgment</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">3</div>
+          <div class="pipe-body">
+            <div class="pipe-title">BDM Confirms Receipt — Log in Referral Tracker</div>
+            <div class="pipe-desc">Open the Referral Tracker in the Dashboard. Log: partner name, company, property address, job type, estimated value, referral date. This is how individual partner performance is measured over time — every referral must be logged, no exceptions.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-gold">Dashboard · Referral Tracker</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">4</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Job Tracked — Partner Updated Within 24 Hours</div>
+            <div class="pipe-desc">Update the referring partner on job status within 24 hours of the initial call. If scoping is complete, share the outcome. If still in progress, give them a timeline. Partners need to know their referral was handled professionally — their reputation with their client is on the line.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-red">SLA: 24-hour partner update</span></div>
+          </div>
+        </div>
+
+        <div class="pipe-step">
+          <div class="pipe-num">5</div>
+          <div class="pipe-body">
+            <div class="pipe-title">Thank-You Follow-Up — The Loop That Creates Repeat Referrals</div>
+            <div class="pipe-desc">After the job closes or the scope is delivered — call the partner. Thank them specifically. Tell them what happened and how it went. This call is what separates occasional referral partners from Remembered repeat referrers. Skip this step and the relationship stalls.</div>
+            <div class="pipe-meta"><span class="pipe-tag tag-green">Stage: Remembered</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">🔁</div>
+      <div class="callout-body"><strong>The thank-you loop is what creates repeat referrals.</strong> Most vendors never close the loop. When you call a partner after a job to tell them how it went and genuinely thank them, you become the person they think of every time a restoration situation comes up. That's the Remembered stage in practice.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 10 CONSULTATION FLOW ═══════════ -->
+  <div class="section" id="consult">
+    <div class="sec-hd"><span class="sec-num">10</span><div class="sec-title">Consultation Flow — When You Assess a Property</div></div>
+
+    <div class="card">
+      <div class="card-title">Full Consultation Checklist</div>
+
+      <div class="check-phase">Pre-Visit</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Confirm scope</strong> — water, fire, mold, environmental, or combination</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Review property details</strong> — address, type (residential/commercial), ownership, size</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Confirm client contact</strong> — who will you meet on-site? Property owner, PM, agent?</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Prep equipment list</strong> — moisture meter, camera, PPE, materials if needed</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Check referral source</strong> — who sent this lead? Note their name for thank-you loop</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Open Consultation in Dashboard</strong> — log intake fields before arriving</div></div>
+      </div>
+
+      <div class="check-phase">On-Site</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Document damage</strong> — photos of all affected areas, moisture readings, visible mold/char</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Note affected square footage</strong> — room by room, material by material</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Discuss timeline with client</strong> — their urgency, constraints, insurance involvement</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Present preliminary estimate range</strong> — set expectations without hard committing</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Confirm next steps verbally</strong> — when will they receive the proposal?</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Confirm insurance adjuster</strong> — if applicable, get adjuster name and claim number</div></div>
+      </div>
+
+      <div class="check-phase">Post-Visit (Within 24 Hours)</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Build estimate in Dashboard Pricing Estimator</strong> — use correct DH or AH rates</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Generate proposal from Google Doc template</strong> — fill all template variables</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Send proposal within 24 hours of assessment</strong> — log send date in Consultation log</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Follow up within 48 hours of sending</strong> — call or email to confirm receipt</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Notify referring partner</strong> — close the loop on the referral they sent</div></div>
+        <div class="check-item"><div class="check-box"></div><div class="check-text"><strong>Log all activity in Luxor</strong> — consultation, proposal sent, follow-up scheduled</div></div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-ico">⏱️</div>
+      <div class="callout-body"><strong>Proposal sent more than 24 hours after assessment = lost credibility.</strong> Clients and partners who refer jobs are watching how fast you respond. Speed of proposal delivery is one of the top factors in win rate. If you can't send within 24 hours, send a same-day message with a preliminary range and delivery ETA.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ 11 REPORTING ═══════════ -->
+  <div class="section" id="reporting">
+    <div class="sec-hd"><span class="sec-num">11</span><div class="sec-title">Reporting — D1 and Franchise</div></div>
+
+    <div class="report-row">
+      <div class="report-block" style="border-top:2px solid var(--gold)">
+        <div class="report-label">Weekly Report — Due Friday 5 PM</div>
+        <div class="report-items">
+          <div class="report-item">Touchpoint count (vs. 40 target)</div>
+          <div class="report-item">Day-by-day breakdown</div>
+          <div class="report-item">Luxor pending flags: zero</div>
+          <div class="report-item">New contacts added this week</div>
+          <div class="report-item">Consultations opened / proposals sent</div>
+          <div class="report-item">Referrals received this week</div>
+          <div class="report-item">Pipeline updates: wins / losses</div>
+        </div>
+      </div>
+      <div class="report-block" style="border-top:2px solid var(--blue)">
+        <div class="report-label">Monthly D1 Roll-Up</div>
+        <div class="report-items">
+          <div class="report-item">Territory performance vs. target</div>
+          <div class="report-item">Account tier movement (upgrades / downgrades)</div>
+          <div class="report-item">Revenue attribution by partner</div>
+          <div class="report-item">SalesNav usage and connection metrics</div>
+          <div class="report-item">Power Partner referral volume</div>
+          <div class="report-item">Pipeline velocity (avg days to proposal)</div>
+          <div class="report-item">1:1 D1 meeting — export Dashboard PDF</div>
+        </div>
+      </div>
+      <div class="report-block" style="border-top:2px solid var(--purple)">
+        <div class="report-label">Quarterly Franchise Report</div>
+        <div class="report-items">
+          <div class="report-item">Market share indicators by territory</div>
+          <div class="report-item">Growth metrics vs. prior quarter</div>
+          <div class="report-item">Strategic initiatives: new verticals</div>
+          <div class="report-item">Power Partner list review</div>
+          <div class="report-item">Competitive landscape observations</div>
+          <div class="report-item">Proposed focus areas for next quarter</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Weekly Report — What D1 Sees</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.7">Generate your weekly report from the Dashboard every Friday. It pulls current-week touchpoints, day-by-day breakdown, Luxor pending flags, consultation log, and all-time stats into a branded report. Export as PDF for D1 review or share Dashboard access directly.</p>
+      <table class="ops-tbl">
+        <thead><tr><th>Report Field</th><th>Source</th><th>Expectation</th></tr></thead>
+        <tbody>
+          <tr><td style="color:var(--text);font-weight:600">Touchpoint Count</td><td>Routing Planner + Day Tallies</td><td>40 qualifying per week — no exceptions</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Luxor Pending</td><td>Dashboard flags</td><td>Zero pending entries by Friday EOD</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">New Contacts Added</td><td>Luxor CRM</td><td>Minimum 3–5 new contacts per week</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Consultations Opened</td><td>Consultation Log</td><td>Track and report every single one</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Referrals Received</td><td>Referral Tracker</td><td>Track and report every single one</td></tr>
+          <tr><td style="color:var(--text);font-weight:600">Pipeline Updates</td><td>Dashboard</td><td>Wins, losses, and stage changes this week</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-ico">📊</div>
+      <div class="callout-body"><strong>Reporting is accountability infrastructure, not bureaucracy.</strong> The weekly report gives D1 visibility into territory health in real time. If the data isn't current, D1 can't provide support, coaching, or escalation on your behalf. A complete, accurate Friday report is a professional expectation — not optional.</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="doc-footer">
+  ServiceMaster KWIK Restore · BDM Command Center · BDM Operations Guide · April 2026 · Confidential Internal Use Only
+</div>
+
+</body>
+</html>

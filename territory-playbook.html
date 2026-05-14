@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>General Territory Playbook — SM KWIK BDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220;--navy2:#111827;--card:#161F2E;--card2:#1C2840;--border:#2A3550;
+  --gold:#E8B000;--gold-lt:#F5CC4A;
+  --green:#3D8A5A;--green-lt:#5CB87A;
+  --blue:#3B82F6;--blue-lt:#93C5FD;
+  --amber:#D97706;--amber-lt:#FCD34D;
+  --red:#EF4444;--red-lt:#FCA5A5;
+  --purple:#8B5CF6;--purple-lt:#C4B5FD;
+  --text:#F0F4FF;--text2:#A8B8D0;--text3:#6A7A94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6}
+
+/* ── gold bar ── */
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),#F5CC4A 50%,var(--gold))}
+
+/* ── header ── */
+.header{background:var(--navy2);border-bottom:1px solid var(--border);padding:16px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.doc-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--gold)}
+
+/* ── wrap ── */
+.wrap{max-width:900px;margin:0 auto;padding:40px 32px}
+
+/* ── hero ── */
+.hero{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px 40px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::before{content:'→';position:absolute;right:-10px;top:-20px;font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:900;color:rgba(232,176,0,.04);line-height:1;pointer-events:none}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hero-title{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:900;color:var(--text);line-height:1.05;margin-bottom:12px}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:14px;color:var(--text2);max-width:620px;line-height:1.7}
+.hero-tags{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.3px;border:1px solid}
+.hero-tag.il{background:rgba(232,176,0,.1);border-color:rgba(232,176,0,.35);color:var(--gold)}
+.hero-tag.wi{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.35);color:var(--blue-lt)}
+
+/* ── territory separator cards ── */
+.terr-sep{border-radius:10px;padding:18px 22px;margin:36px 0 22px;display:flex;align-items:center;gap:16px}
+.terr-sep.il{background:rgba(232,176,0,.07);border:2px solid rgba(232,176,0,.3)}
+.terr-sep.wi{background:rgba(59,130,246,.07);border:2px solid rgba(59,130,246,.3)}
+.terr-sep-icon{font-size:26px;flex-shrink:0}
+.terr-sep-body{}
+.terr-sep-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.terr-sep.il .terr-sep-label{color:var(--gold)}
+.terr-sep.wi .terr-sep-label{color:var(--blue-lt)}
+.terr-sep-title{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;color:var(--text)}
+.terr-sep-sub{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* ── sections ── */
+.section{margin-bottom:28px}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border)}
+.sec-num{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;color:var(--gold);background:rgba(232,176,0,.1);border:1px solid rgba(232,176,0,.3);border-radius:4px;padding:2px 9px}
+.sec-num.blue{color:var(--blue-lt);background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--text)}
+
+/* ── standard card ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:12px}
+.card-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+
+/* ── county grid ── */
+.county-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.county-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.county-card.gold-top{border-top:3px solid var(--gold)}
+.county-card.blue-top{border-top:3px solid var(--blue)}
+.county-card.purple-top{border-top:3px solid var(--purple)}
+.county-card.amber-top{border-top:3px solid var(--amber)}
+.county-card.green-top{border-top:3px solid var(--green)}
+.county-card.red-top{border-top:3px solid var(--red)}
+.cc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cc-name{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;color:var(--text)}
+.cc-badge{font-size:9px;font-weight:800;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.4px}
+.cc-badge.primary{background:rgba(232,176,0,.15);color:var(--gold)}
+.cc-badge.secondary{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.cc-badge.metro{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+.cc-drive{font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.cc-cities{font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:8px}
+.cc-verticals{font-size:11px;color:var(--text3);padding-top:8px;border-top:1px solid var(--border)}
+.cc-verticals strong{color:var(--text2)}
+
+/* ── routing week grid ── */
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.day-col{background:var(--card2);border-radius:8px;padding:12px 10px}
+.day-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--gold);margin-bottom:4px}
+.day-county{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.day-tp-num{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--gold);line-height:1}
+.day-tp-label{font-size:9px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.day-tasks{display:flex;flex-direction:column;gap:3px;margin-top:10px}
+.day-task{font-size:10px;color:var(--text2);padding:4px 0;border-bottom:1px solid rgba(42,53,80,.4)}
+.day-task:last-child{border-bottom:none}
+.day-col.wi-col .day-name{color:var(--blue-lt)}
+.day-col.wi-col .day-tp-num{color:var(--blue-lt)}
+
+/* ── routing phase grid (WI) ── */
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.phase-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.phase-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-lt);margin-bottom:6px}
+.phase-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;color:var(--text);margin-bottom:10px}
+.phase-week{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pw-day{background:var(--card2);border-radius:6px;padding:8px 6px;text-align:center}
+.pw-day-name{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--blue-lt)}
+.pw-day-focus{font-size:9px;color:var(--text3);text-transform:uppercase;margin-top:2px;line-height:1.4}
+.pw-day.admin .pw-day-name{color:var(--text3)}
+
+/* ── tier table ── */
+.tier-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tier-tbl th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.tier-tbl td{padding:9px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2);vertical-align:top}
+.tier-tbl tr:last-child td{border-bottom:none}
+.tier-tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tier-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.tb-t1{background:rgba(232,176,0,.15);color:var(--gold)}
+.tb-t2{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.tb-t3{background:rgba(139,92,246,.15);color:var(--purple-lt)}
+.tier-tbl td strong{color:var(--text);font-weight:600}
+
+/* ── 5-touch timeline ── */
+.touch-timeline{display:flex;gap:0;margin:16px 0}
+.touch-step{flex:1;position:relative}
+.touch-step:not(:last-child)::after{content:'';position:absolute;top:22px;left:50%;width:100%;height:2px;background:var(--border);z-index:0}
+.touch-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px}
+.touch-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;margin-bottom:8px;flex-shrink:0}
+.touch-num.gold-ring{background:rgba(232,176,0,.15);border:2px solid var(--gold);color:var(--gold)}
+.touch-num.blue-ring{background:rgba(59,130,246,.15);border:2px solid var(--blue);color:var(--blue-lt)}
+.touch-when{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:4px}
+.touch-action{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px}
+.touch-desc{font-size:10px;color:var(--text3);line-height:1.5}
+
+/* ── phase expansion ── */
+.phase-expansion{display:flex;flex-direction:column;gap:8px}
+.exp-phase{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;align-items:flex-start;gap:16px}
+.exp-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;line-height:1;flex-shrink:0;width:44px;text-align:center}
+.exp-phase.ph1 .exp-num{color:var(--gold)}
+.exp-phase.ph2 .exp-num{color:var(--blue-lt)}
+.exp-phase.ph3 .exp-num{color:var(--purple-lt)}
+.exp-body{}
+.exp-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.exp-phase.ph1 .exp-label{color:var(--gold)}
+.exp-phase.ph2 .exp-label{color:var(--blue-lt)}
+.exp-phase.ph3 .exp-label{color:var(--purple-lt)}
+.exp-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--text);margin-bottom:4px}
+.exp-desc{font-size:12px;color:var(--text2);line-height:1.65}
+.exp-metric{display:inline-block;background:var(--card2);border:1px solid var(--border);border-radius:4px;padding:3px 10px;font-size:11px;font-weight:700;margin-top:8px;margin-right:6px}
+.exp-phase.ph1 .exp-metric{color:var(--gold)}
+.exp-phase.ph2 .exp-metric{color:var(--blue-lt)}
+.exp-phase.ph3 .exp-metric{color:var(--purple-lt)}
+
+/* ── callout ── */
+.callout{display:flex;gap:14px;border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout.gold{background:rgba(232,176,0,.06);border:1px solid rgba(232,176,0,.2)}
+.callout.blue{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.2)}
+.callout.green{background:rgba(61,138,90,.06);border:1px solid rgba(61,138,90,.2)}
+.callout.amber{background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.2)}
+.callout-icon{font-size:20px;flex-shrink:0;line-height:1.4}
+.callout-body{}
+.callout-head{font-size:12px;font-weight:700;margin-bottom:3px}
+.callout.gold .callout-head{color:var(--gold)}
+.callout.blue .callout-head{color:var(--blue-lt)}
+.callout.green .callout-head{color:var(--green-lt)}
+.callout.amber .callout-head{color:var(--amber-lt)}
+.callout-text{font-size:12px;color:var(--text2);line-height:1.7}
+.callout-text strong{color:var(--text)}
+
+/* ── NSA protocol steps ── */
+.protocol-steps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.proto-row{display:flex;align-items:flex-start;gap:14px;background:var(--card2);border-radius:7px;padding:12px 14px}
+.proto-num{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--blue-lt);flex-shrink:0;width:28px;text-align:center;line-height:1}
+.proto-content{}
+.proto-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.proto-desc{font-size:11px;color:var(--text3);line-height:1.6}
+
+/* ── NSA contact table ── */
+.nsa-table{width:100%;border-collapse:collapse;font-size:12px}
+.nsa-table th{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--text3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--border);background:var(--card2)}
+.nsa-table td{padding:8px 12px;border-bottom:1px solid rgba(42,53,80,.5);color:var(--text2);vertical-align:top}
+.nsa-table tr:last-child td{border-bottom:none}
+.nsa-badge{display:inline-block;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:800;text-transform:uppercase}
+.nsa-badge.key{background:rgba(59,130,246,.15);color:var(--blue-lt)}
+.nsa-badge.pipeline{background:rgba(61,138,90,.15);color:var(--green-lt)}
+.nsa-badge.escalate{background:rgba(217,119,6,.15);color:var(--amber-lt)}
+
+/* ── pipeline reporting ── */
+.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.report-card{background:var(--card2);border-radius:8px;padding:12px 14px;border-top:2px solid}
+.report-card.gold-t{border-top-color:var(--gold)}
+.report-card.blue-t{border-top-color:var(--blue)}
+.report-card.green-t{border-top-color:var(--green)}
+.report-value{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;line-height:1;margin-bottom:2px}
+.report-card.gold-t .report-value{color:var(--gold)}
+.report-card.blue-t .report-value{color:var(--blue-lt)}
+.report-card.green-t .report-value{color:var(--green-lt)}
+.report-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.report-desc{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* ── info rows ── */
+.info-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.info-chip{background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:5px 11px;font-size:11px;font-weight:600;color:var(--text2)}
+.info-chip.gold{color:var(--gold);border-color:rgba(232,176,0,.25);background:rgba(232,176,0,.08)}
+.info-chip.blue{color:var(--blue-lt);border-color:rgba(59,130,246,.25);background:rgba(59,130,246,.08)}
+
+/* ── divider ── */
+.divider{height:1px;background:var(--border);margin:24px 0;opacity:.5}
+
+/* ── list styles ── */
+.bullet-list{list-style:none;display:flex;flex-direction:column;gap:5px;padding:0}
+.bullet-list li{font-size:13px;color:var(--text2);padding-left:16px;position:relative;line-height:1.6}
+.bullet-list li::before{content:'·';position:absolute;left:0;color:var(--gold);font-weight:900;font-size:16px;top:-1px}
+.bullet-list li strong{color:var(--text)}
+.bullet-list.blue li::before{color:var(--blue-lt)}
+
+/* ── two-col ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ── stat strip ── */
+.stat-strip{display:flex;gap:0;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.stat-block{flex:1;padding:16px 18px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:3px}
+.stat-block:last-child{border-right:none}
+.stat-val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;line-height:1}
+.stat-val.gold{color:var(--gold)}
+.stat-val.blue{color:var(--blue-lt)}
+.stat-val.green{color:var(--green-lt)}
+.stat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3)}
+.stat-note{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ── footer ── */
+.doc-footer{text-align:center;padding:24px;font-size:10px;color:var(--text3);border-top:1px solid var(--border);margin-top:40px;letter-spacing:.5px;line-height:1.8}
+
+/* ── mobile ── */
+@media(max-width:640px){
+  .header{padding:12px 16px}
+  .wrap{padding:24px 16px}
+  .hero{padding:24px 20px}
+  .hero::before{font-size:120px}
+  .hero-title{font-size:30px}
+  .county-grid{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:repeat(2,1fr);gap:5px}
+  .week-grid .day-col:last-child{grid-column:1/-1}
+  .phase-grid{grid-template-columns:1fr}
+  .phase-week{grid-template-columns:repeat(3,1fr)}
+  .touch-timeline{flex-direction:column;gap:8px}
+  .touch-step::after{display:none}
+  .touch-inner{flex-direction:row;text-align:left;gap:12px;align-items:flex-start}
+  .touch-num{flex-shrink:0}
+  .two-col{grid-template-columns:1fr}
+  .tier-tbl{font-size:11px}
+  .tier-tbl th,.tier-tbl td{padding:7px 8px}
+  .stat-strip{flex-direction:column}
+  .stat-block{border-right:none;border-bottom:1px solid var(--border)}
+  .stat-block:last-child{border-bottom:none}
+  .report-grid{grid-template-columns:1fr 1fr}
+  .report-grid .report-card:last-child{grid-column:1/-1}
+  .terr-sep{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- gold bar -->
+<div class="gold-bar"></div>
+
+<!-- header -->
+<div class="header">
+  <div class="brand">SM KWIK Restore · BDM Command Center</div>
+  <div class="doc-title">General Territory Playbook</div>
+</div>
+
+<!-- wrap -->
+<div class="wrap">
+
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">Territory Operations · April 2026</div>
+    <div class="hero-title">General <span>Territory</span> Playbook</div>
+    <div class="hero-sub">Complete territory routing, account targets, and expansion playbook for both Illinois (B1) and Wisconsin (B2) BDM territories. Covers county maps, weekly routing structures, priority account tiers, 5-touch partner cadence, phased expansion models, and National Service Account protocols.</div>
+    <div class="hero-tags">
+      <div class="hero-tag il">🟡 B1 — Illinois · Brandon Bynum</div>
+      <div class="hero-tag wi">🔵 B2 — Wisconsin · Ben Krejcarek</div>
+    </div>
+  </div>
+
+  <!-- stat strip -->
+  <div class="stat-strip">
+    <div class="stat-block">
+      <div class="stat-lbl">IL Counties</div>
+      <div class="stat-val gold">3</div>
+      <div class="stat-note">Lake · McHenry · Kane</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-lbl">WI Counties</div>
+      <div class="stat-val blue">3</div>
+      <div class="stat-note">Kenosha · Racine · Milwaukee</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-lbl">HQ Base</div>
+      <div class="stat-val gold">Cary</div>
+      <div class="stat-note">Cary, IL — shared ops base</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-lbl">5-Touch Cadence</div>
+      <div class="stat-val green">28</div>
+      <div class="stat-note">Days per full cycle</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- PART A: ILLINOIS TERRITORY (B1)                -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <div class="terr-sep il">
+    <div class="terr-sep-icon">🟡</div>
+    <div class="terr-sep-body">
+      <div class="terr-sep-label">Part A — Illinois Territory</div>
+      <div class="terr-sep-title">B1 — Illinois Territory · Brandon Bynum</div>
+      <div class="terr-sep-sub">Primary operating zone out of Cary HQ. Three-county deep-coverage model targeting Lake, McHenry, and Kane corridors with Cook/North Shore overflow in Phase 3.</div>
+    </div>
+  </div>
+
+  <!-- IL 01 — Territory Counties -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">IL · 01</div>
+      <div class="sec-title">Territory Counties — Illinois (B1)</div>
+    </div>
+
+    <div class="county-grid">
+      <!-- Lake County -->
+      <div class="county-card gold-top">
+        <div class="cc-header">
+          <div class="cc-name">Lake County</div>
+          <div class="cc-badge primary">Primary</div>
+        </div>
+        <div class="cc-drive">~30 min from Cary HQ</div>
+        <div class="cc-cities">Waukegan · Libertyville · Gurnee · Highland Park · Vernon Hills · Mundelein</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Residential + commercial mix. Strong RE/PM density. Affluent lakefront sub-markets. High-value restoration potential.</div>
+      </div>
+      <!-- McHenry County -->
+      <div class="county-card gold-top">
+        <div class="cc-header">
+          <div class="cc-name">McHenry County</div>
+          <div class="cc-badge primary">Home Base</div>
+        </div>
+        <div class="cc-drive">Home territory — Cary HQ</div>
+        <div class="cc-cities">Crystal Lake · Algonquin · Woodstock · McHenry · Cary (HQ)</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Strong residential base. Established agent and PM relationships. Deepest existing referral network. Anchor county.</div>
+      </div>
+      <!-- Kane County -->
+      <div class="county-card blue-top">
+        <div class="cc-header">
+          <div class="cc-name">Kane County</div>
+          <div class="cc-badge secondary">Expansion</div>
+        </div>
+        <div class="cc-drive">~40 min from Cary HQ</div>
+        <div class="cc-cities">Geneva · St. Charles · Elgin · Aurora (north) · Batavia</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Growing commercial corridor. Emerging property management market. Fox Valley RE offices. Phase 2 build target.</div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">📍</div>
+      <div class="callout-body">
+        <div class="callout-head">Cook / North Shore Overflow</div>
+        <div class="callout-text">A fourth zone — <strong>Cook County / North Shore</strong> (Evanston, Skokie, Wilmette, Glencoe) — is available as Phase 3 selective overflow. Only top-tier targets, not full coverage. Drive time from Cary: ~55–70 min depending on traffic. Prioritize only when referral opportunity exceeds $10K projected revenue.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IL 02 — Weekly Routing Structure -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">IL · 02</div>
+      <div class="sec-title">Weekly Routing Structure — Illinois (B1)</div>
+    </div>
+
+    <div class="week-grid">
+      <div class="day-col">
+        <div class="day-name">MON</div>
+        <div class="day-county">Lake County</div>
+        <div class="day-tp-num">8–10</div>
+        <div class="day-tp-label">Touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Waukegan office cluster</div>
+          <div class="day-task">Libertyville RE strip</div>
+          <div class="day-task">Vernon Hills PM firms</div>
+          <div class="day-task">Gurnee commercial drops</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">TUE</div>
+        <div class="day-county">McHenry County</div>
+        <div class="day-tp-num">8–10</div>
+        <div class="day-tp-label">Touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Crystal Lake main corridor</div>
+          <div class="day-task">Algonquin RE offices</div>
+          <div class="day-task">Woodstock outreach loop</div>
+          <div class="day-task">McHenry relationship calls</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">WED</div>
+        <div class="day-county">Kane County</div>
+        <div class="day-tp-num">6–8</div>
+        <div class="day-tp-label">Touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Geneva / St. Charles loop</div>
+          <div class="day-task">Fox Valley brokerages</div>
+          <div class="day-task">Elgin commercial strip</div>
+          <div class="day-task">Batavia PM outreach</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">THU</div>
+        <div class="day-county">Cook / Overflow</div>
+        <div class="day-tp-num">4–6</div>
+        <div class="day-tp-label">Touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">North Shore selective only</div>
+          <div class="day-task">Evanston / Wilmette targets</div>
+          <div class="day-task">Follow-up calls (remote)</div>
+          <div class="day-task">Proposal prep if in office</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-name">FRI</div>
+        <div class="day-county">Cary Base + Admin</div>
+        <div class="day-tp-num">4–6</div>
+        <div class="day-tp-label">Touchpoints</div>
+        <div class="day-tasks">
+          <div class="day-task">Cary HQ office meetings</div>
+          <div class="day-task">CRM updates &amp; logging</div>
+          <div class="day-task">Week review / plan ahead</div>
+          <div class="day-task">Email &amp; proposal follow-up</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">🗺️</div>
+      <div class="callout-body">
+        <div class="callout-head">Clustering Principle</div>
+        <div class="callout-text">Never drive across county lines mid-day. Plan routes as tight geographic clusters — <strong>minimum 6 stops per driving day</strong>, all within a 5-mile radius loop before moving to the next cluster. Use Waze or Google Maps to build A→B→C→back-to-hub routes the evening prior. Dead miles = dead conversion.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IL 03 — Priority Account Targets -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">IL · 03</div>
+      <div class="sec-title">Priority Account Targets — Illinois (B1)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">IL Account Tier Map</div>
+      <table class="tier-tbl">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Company / Account</th>
+            <th>Contact Type</th>
+            <th>County</th>
+            <th>Cadence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Marc Realty Group</strong></td>
+            <td>Property Mgmt / RE</td>
+            <td>Lake</td>
+            <td>Weekly touch</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Premier Property Mgmt</strong></td>
+            <td>PM Firm</td>
+            <td>Lake / McHenry</td>
+            <td>Weekly touch</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Wagner Realty</strong></td>
+            <td>Independent RE Broker</td>
+            <td>McHenry</td>
+            <td>Weekly touch</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Baird &amp; Warner</strong> (Lake / McHenry)</td>
+            <td>Large RE Brokerage</td>
+            <td>Lake · McHenry</td>
+            <td>Bi-weekly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td><strong>Coldwell Banker</strong> (Regional)</td>
+            <td>National RE franchise</td>
+            <td>Lake · Kane</td>
+            <td>Monthly visit</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td><strong>RE/MAX Next</strong></td>
+            <td>RE Franchise</td>
+            <td>McHenry · Kane</td>
+            <td>Monthly visit</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td><strong>Century 21 Affiliated</strong></td>
+            <td>RE Franchise</td>
+            <td>Lake · McHenry</td>
+            <td>Monthly visit</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td>Local PM Companies (multiple)</td>
+            <td>Property Managers</td>
+            <td>All counties</td>
+            <td>Monthly visit</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>DuPage Overflow Brokerages</td>
+            <td>RE — Adjacent market</td>
+            <td>DuPage (overflow)</td>
+            <td>Quarterly check</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>Emerging Independent Brokerages</td>
+            <td>RE — Growth targets</td>
+            <td>Kane · McHenry</td>
+            <td>Quarterly check</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>Contractor Referral Sources</td>
+            <td>GC / Plumber / Roofer</td>
+            <td>All counties</td>
+            <td>Quarterly check</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout gold">
+      <div class="callout-icon">⭐</div>
+      <div class="callout-body">
+        <div class="callout-head">T1 Strategic Priority</div>
+        <div class="callout-text">T1 accounts represent the top 20% of referral potential. These accounts should receive the full <strong>5-Touch Sequence</strong> upon first contact and then graduate to a maintained weekly or bi-weekly cadence. Never let a T1 go more than 14 days without a logged touchpoint in Luxor CRM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IL 04 — 5-Touch Partner Cadence -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">IL · 04</div>
+      <div class="sec-title">5-Touch Partner Cadence — Illinois (B1)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Standard 5-Touch Sequence — New Partners</div>
+      <div class="touch-timeline">
+        <div class="touch-step">
+          <div class="touch-inner">
+            <div class="touch-num gold-ring">1</div>
+            <div class="touch-when">Day 1</div>
+            <div class="touch-action">Drop-In</div>
+            <div class="touch-desc">Unannounced office visit. Introduce yourself, leave collateral. Get the right contact's name.</div>
+          </div>
+        </div>
+        <div class="touch-step">
+          <div class="touch-inner">
+            <div class="touch-num gold-ring">2</div>
+            <div class="touch-when">Day 3</div>
+            <div class="touch-action">Email Follow-Up</div>
+            <div class="touch-desc">Personalized email referencing the drop-in. Include SM KWIK one-pager. Ask for 10-min call.</div>
+          </div>
+        </div>
+        <div class="touch-step">
+          <div class="touch-inner">
+            <div class="touch-num gold-ring">3</div>
+            <div class="touch-when">Week 2</div>
+            <div class="touch-action">Phone Call</div>
+            <div class="touch-desc">Brief call to connect. Cover services, ask about recent water/fire losses. Set up next visit.</div>
+          </div>
+        </div>
+        <div class="touch-step">
+          <div class="touch-inner">
+            <div class="touch-num gold-ring">4</div>
+            <div class="touch-when">Week 3</div>
+            <div class="touch-action">Visit + Collateral</div>
+            <div class="touch-desc">Return visit with full collateral package. Deliver case study or testimonial sheet. Propose referral agreement.</div>
+          </div>
+        </div>
+        <div class="touch-step">
+          <div class="touch-inner">
+            <div class="touch-num gold-ring">5</div>
+            <div class="touch-when">Week 4</div>
+            <div class="touch-action">Lunch / Event</div>
+            <div class="touch-desc">Invite to lunch or upcoming CE event. Transition to active partner. Assign ongoing cadence tier.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Post-Sequence Maintenance</div>
+        <ul class="bullet-list">
+          <li><strong>T1 Partners:</strong> Weekly or bi-weekly touch after graduation</li>
+          <li><strong>T2 Partners:</strong> Monthly visit + email between</li>
+          <li><strong>T3 Partners:</strong> Quarterly check-in, nurture for upgrade</li>
+          <li>Log every touch in Luxor CRM within 24 hours</li>
+          <li>Tag referral source on every new job submitted</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Touch Failure Protocol</div>
+        <ul class="bullet-list">
+          <li>No response after Touch 3 → attempt different channel</li>
+          <li>No response after Touch 4 → request gatekeeper escalation</li>
+          <li>No response after Touch 5 → move to T3 / quarterly nurture</li>
+          <li>Document all failed attempts in CRM with note</li>
+          <li>Re-initiate sequence if new contact at account emerges</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IL 05 — Phased Expansion Model -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">IL · 05</div>
+      <div class="sec-title">Phased Expansion Model — Illinois (B1)</div>
+    </div>
+
+    <div class="phase-expansion">
+      <div class="exp-phase ph1">
+        <div class="exp-num">1</div>
+        <div class="exp-body">
+          <div class="exp-label">Phase 1 — Current (Months 1–2)</div>
+          <div class="exp-title">Lake + McHenry Deep Penetration</div>
+          <div class="exp-desc">80% of all field effort concentrated in Lake and McHenry counties. The goal is to maximize referral density in the two highest-potential counties before expanding. Build a minimum of 15 active referral partners across both counties before moving to Phase 2. McHenry anchors as the home base; Lake County is the high-value push.</div>
+          <div><span class="exp-metric">80% effort</span><span class="exp-metric">Lake + McHenry</span><span class="exp-metric">Target: 15 active partners</span></div>
+        </div>
+      </div>
+      <div class="exp-phase ph2">
+        <div class="exp-num">2</div>
+        <div class="exp-body">
+          <div class="exp-label">Phase 2 — Month 3+</div>
+          <div class="exp-title">Kane Corridor Build</div>
+          <div class="exp-desc">Shift to a 60/40 split. 60% effort maintained in Lake + McHenry to protect and grow existing relationships, 40% redirected to Kane County (Geneva, St. Charles, Elgin, Batavia corridor). Focus on Fox Valley RE offices and commercial property management. Target: 8 new active partners in Kane by end of Phase 2.</div>
+          <div><span class="exp-metric">60/40 split</span><span class="exp-metric">Kane corridor focus</span><span class="exp-metric">Target: 8 Kane partners</span></div>
+        </div>
+      </div>
+      <div class="exp-phase ph3">
+        <div class="exp-num">3</div>
+        <div class="exp-body">
+          <div class="exp-label">Phase 3 — Month 6+</div>
+          <div class="exp-title">Cook / North Shore Selective Entry</div>
+          <div class="exp-desc">Only the highest-value targets in Cook County and the North Shore (Evanston, Wilmette, Glencoe, Highland Park eastern edge). This is not a full-coverage push — it is selective targeting of accounts with demonstrated referral volume or NSA potential. No more than 1 day per week in Cook/North Shore unless a specific large account is in play.</div>
+          <div><span class="exp-metric">Selective only</span><span class="exp-metric">Top targets, 1 day/week max</span><span class="exp-metric">NSA pipeline focus</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- PART B: WISCONSIN TERRITORY (B2)               -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <div class="terr-sep wi">
+    <div class="terr-sep-icon">🔵</div>
+    <div class="terr-sep-body">
+      <div class="terr-sep-label">Part B — Wisconsin Territory</div>
+      <div class="terr-sep-title">B2 — Wisconsin Territory · Ben Krejcarek</div>
+      <div class="terr-sep-sub">Cross-border expansion territory operating from the IL/WI border market. Phased entry model covering Kenosha, Racine, and Milwaukee. Heavy Phase 1 investment in Kenosha as the bridge market, with Milwaukee as Phase 2 metro expansion.</div>
+    </div>
+  </div>
+
+  <!-- WI 01 — Territory Counties -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num blue">WI · 01</div>
+      <div class="sec-title">Territory Counties — Wisconsin (B2)</div>
+    </div>
+
+    <div class="county-grid">
+      <!-- Kenosha -->
+      <div class="county-card blue-top">
+        <div class="cc-header">
+          <div class="cc-name">Kenosha County</div>
+          <div class="cc-badge primary">Bridge Market</div>
+        </div>
+        <div class="cc-drive">~45 min from Cary HQ</div>
+        <div class="cc-cities">Kenosha city · Pleasant Prairie · Paddock Lake · Bristol</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Border market. IL/WI crossover RE agents. Industrial + residential mix. Closest WI county — highest early ROI per mile driven.</div>
+      </div>
+      <!-- Racine -->
+      <div class="county-card blue-top">
+        <div class="cc-header">
+          <div class="cc-name">Racine County</div>
+          <div class="cc-badge secondary">Phase 1–2</div>
+        </div>
+        <div class="cc-drive">~60 min from Cary HQ</div>
+        <div class="cc-cities">Racine city · Burlington · Waterford · Caledonia</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Residential + light commercial. Mid-market RE. Growing PM sector in Caledonia / Mt. Pleasant corridor. Solid Phase 2 volume.</div>
+      </div>
+      <!-- Milwaukee -->
+      <div class="county-card purple-top">
+        <div class="cc-header">
+          <div class="cc-name">Milwaukee County</div>
+          <div class="cc-badge metro">Phase 2+ Metro</div>
+        </div>
+        <div class="cc-drive">~75–90 min from Cary HQ</div>
+        <div class="cc-cities">Milwaukee (south side) · West Allis · Greenfield · Oak Creek</div>
+        <div class="cc-verticals"><strong>Verticals:</strong> Large metro phased entry. South side + near-south suburbs first. Large brokerage offices, commercial PM, and NSA pipeline potential. Phase 2 expansion target.</div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-icon">🌉</div>
+      <div class="callout-body">
+        <div class="callout-head">Border Market Advantage — Kenosha</div>
+        <div class="callout-text">Kenosha County agents and PM firms frequently have dual IL/WI portfolios. <strong>Targeting these crossover contacts unlocks both territories simultaneously.</strong> Lead with the IL + WI service coverage story — SM KWIK's ability to handle losses on both sides of the border is a differentiator no local WI-only competitor can match.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI 02 — Weekly Routing Phase 1 & 2 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num blue">WI · 02</div>
+      <div class="sec-title">Weekly Routing — Wisconsin (B2) — Phase 1 &amp; 2</div>
+    </div>
+
+    <div class="phase-grid">
+      <div class="phase-card">
+        <div class="phase-label">Phase 1 · Months 1–3</div>
+        <div class="phase-title">Kenosha-Anchor Routing</div>
+        <div class="phase-week">
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">MON</div>
+            <div class="pw-day-focus">Kenosha City + Pleasant Prairie</div>
+          </div>
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">TUE</div>
+            <div class="pw-day-focus">Kenosha County — Bristol / Paddock Lake</div>
+          </div>
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">WED</div>
+            <div class="pw-day-focus">Racine City + Caledonia</div>
+          </div>
+          <div class="pw-day admin">
+            <div class="pw-day-name">THU</div>
+            <div class="pw-day-focus">Flex / Remote outreach</div>
+          </div>
+          <div class="pw-day admin">
+            <div class="pw-day-name">FRI</div>
+            <div class="pw-day-focus">Admin + CRM + IL crossover</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--text3)">Focus: Establish 8+ active Kenosha partners and 4+ Racine partners. Do not push into Milwaukee before Phase 2 trigger is met.</div>
+      </div>
+      <div class="phase-card">
+        <div class="phase-label">Phase 2 · Months 3–6</div>
+        <div class="phase-title">Racine Build + Milwaukee Entry</div>
+        <div class="phase-week">
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">MON</div>
+            <div class="pw-day-focus">Kenosha maintenance loop</div>
+          </div>
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">TUE</div>
+            <div class="pw-day-focus">Racine city + Burlington</div>
+          </div>
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--blue-lt)">WED</div>
+            <div class="pw-day-focus">Racine — Waterford / Caledonia</div>
+          </div>
+          <div class="pw-day">
+            <div class="pw-day-name" style="color:var(--purple-lt)">THU</div>
+            <div class="pw-day-focus">Milwaukee south: Oak Creek / Greenfield</div>
+          </div>
+          <div class="pw-day admin">
+            <div class="pw-day-name">FRI</div>
+            <div class="pw-day-focus">Admin + CRM + follow-ups</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--text3)">Phase 2 trigger: 8 active Kenosha partners achieved. Add Milwaukee south one day/week — Oak Creek and Greenfield before downtown.</div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-icon">⏱️</div>
+      <div class="callout-body">
+        <div class="callout-head">Drive Time Management — WI Territory</div>
+        <div class="callout-text">WI territory involves more windshield time than IL. Optimize by <strong>batching stops tightly</strong> in each county and planning routes the night before. Kenosha days should yield 6–8 stops within a 10-mile radius. Milwaukee days should focus on the south side corridor only — not jumping to other Milwaukee sub-markets until Phase 3. Never drive to Milwaukee without 4+ confirmed or high-probability stops on the schedule.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI 03 — Priority Account Targets Phase 1 & 2 -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num blue">WI · 03</div>
+      <div class="sec-title">Priority Account Targets — Wisconsin (B2)</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">WI Account Tier Map — Phase 1 &amp; Phase 2</div>
+      <table class="tier-tbl">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Company / Account</th>
+            <th>Contact Type</th>
+            <th>County</th>
+            <th>Phase</th>
+            <th>Cadence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Kenosha Area Board Agents</strong></td>
+            <td>RE Board / Agents</td>
+            <td>Kenosha</td>
+            <td>Phase 1</td>
+            <td>Weekly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Local PM Firms — Kenosha</strong></td>
+            <td>Property Mgmt</td>
+            <td>Kenosha</td>
+            <td>Phase 1</td>
+            <td>Weekly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t1">T1</span></td>
+            <td><strong>Insurance Agency Clusters</strong></td>
+            <td>Insurance Agents (referral)</td>
+            <td>Kenosha</td>
+            <td>Phase 1</td>
+            <td>Bi-weekly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td><strong>Racine Area Realtors</strong></td>
+            <td>RE Agents / Offices</td>
+            <td>Racine</td>
+            <td>Phase 1–2</td>
+            <td>Monthly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td><strong>Racine Property Mgmt Firms</strong></td>
+            <td>Property Mgmt</td>
+            <td>Racine</td>
+            <td>Phase 1–2</td>
+            <td>Monthly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t2">T2</span></td>
+            <td>Racine Commercial Contacts</td>
+            <td>Commercial PM / CRE</td>
+            <td>Racine</td>
+            <td>Phase 2</td>
+            <td>Monthly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td><strong>Milwaukee South Brokerages</strong></td>
+            <td>Large RE Brokerage</td>
+            <td>Milwaukee</td>
+            <td>Phase 2+</td>
+            <td>Monthly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>West Allis / Greenfield PM</td>
+            <td>Property Mgmt</td>
+            <td>Milwaukee</td>
+            <td>Phase 2+</td>
+            <td>Monthly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>Oak Creek Commercial RE</td>
+            <td>Commercial RE</td>
+            <td>Milwaukee</td>
+            <td>Phase 2+</td>
+            <td>Quarterly</td>
+          </tr>
+          <tr>
+            <td><span class="tier-badge tb-t3">T3</span></td>
+            <td>Pleasant Prairie Industrial PM</td>
+            <td>Industrial / Warehouse PM</td>
+            <td>Kenosha</td>
+            <td>Phase 2+</td>
+            <td>Quarterly</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-icon">🤝</div>
+      <div class="callout-body">
+        <div class="callout-head">Cross-Border Dual Referral Play</div>
+        <div class="callout-text">Insurance agency clusters in Kenosha are a top-priority T1 because they often service both WI and IL policyholders. A single insurance agency relationship can generate referrals across both the B1 and B2 territories. <strong>Identify which IL-licensed insurance agents also write WI policies</strong> — these are the highest-leverage contacts in the entire two-territory system.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI 04 — NSA Program Explanation -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num blue">WI · 04</div>
+      <div class="sec-title">National Service Account Vertical — Program Overview</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What Is the NSA Program?</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px">
+        The National Service Account (NSA) program is ServiceMaster's corporate-level national accounts infrastructure. When national accounts — large property management companies, hotel chains, retail chains, or insurance carriers — contract with ServiceMaster at the corporate level, individual franchises (including SM KWIK Restore) receive dispatched jobs from those national contracts within their territory. <strong style="color:var(--text)">NSA jobs arrive through the corporate dispatch system, not through local BDM outreach</strong>, but BDMs play a critical role in supporting these jobs at the local level.
+      </div>
+
+      <div class="protocol-steps">
+        <div class="proto-row">
+          <div class="proto-num">1</div>
+          <div class="proto-content">
+            <div class="proto-title">NSA Job Receipt</div>
+            <div class="proto-desc">Corporate dispatch sends a work order via the NSA portal. BDM is notified by operations team. Review scope, location, and NSA account ID before scheduling.</div>
+          </div>
+        </div>
+        <div class="proto-row">
+          <div class="proto-num">2</div>
+          <div class="proto-content">
+            <div class="proto-title">Local Contact Coordination</div>
+            <div class="proto-desc">BDM coordinates with the local property manager or facility manager named on the work order. Confirm site access, parking, and any tenant notification requirements before dispatching crew.</div>
+          </div>
+        </div>
+        <div class="proto-row">
+          <div class="proto-num">3</div>
+          <div class="proto-content">
+            <div class="proto-title">On-Site BDM Presence (Large Jobs)</div>
+            <div class="proto-desc">For NSA jobs over $5,000 estimated scope, BDM should conduct a brief on-site introduction with the local contact. This builds the local relationship and positions SM KWIK as the boots-on-the-ground NSA partner — increasing likelihood of future local referrals outside the NSA contract.</div>
+          </div>
+        </div>
+        <div class="proto-row">
+          <div class="proto-num">4</div>
+          <div class="proto-content">
+            <div class="proto-title">Job Completion &amp; Feedback</div>
+            <div class="proto-desc">BDM ensures post-job satisfaction check with local contact. Submit NSA completion report to corporate portal within 48 hours of project close. Flag any scope overruns or access issues for NSA account team.</div>
+          </div>
+        </div>
+        <div class="proto-row">
+          <div class="proto-num">5</div>
+          <div class="proto-content">
+            <div class="proto-title">Relationship Handoff</div>
+            <div class="proto-desc">After successful NSA job, attempt to connect with local decision-maker for referral partner enrollment. A positive NSA experience is the strongest possible warm introduction to a new local referral relationship.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Key NSA Contacts</div>
+        <table class="nsa-table">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Channel</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SM Corporate NSA Desk</strong></td>
+              <td>NSA portal / 800 line</td>
+              <td><span class="nsa-badge key">Primary</span></td>
+            </tr>
+            <tr>
+              <td><strong>Regional Franchise Liaison</strong></td>
+              <td>Direct email / Teams</td>
+              <td><span class="nsa-badge key">Primary</span></td>
+            </tr>
+            <tr>
+              <td>Local Ops Coordinator</td>
+              <td>Internal phone</td>
+              <td><span class="nsa-badge pipeline">Dispatch</span></td>
+            </tr>
+            <tr>
+              <td>NSA Account Manager (Corporate)</td>
+              <td>NSA portal messages</td>
+              <td><span class="nsa-badge escalate">Escalation</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">NSA Response SLAs</div>
+        <ul class="bullet-list blue">
+          <li><strong>Initial acknowledgement:</strong> Within 2 hours of dispatch receipt</li>
+          <li><strong>Site contact made:</strong> Within 4 hours</li>
+          <li><strong>On-site arrival (emergency):</strong> Within 4 hours of dispatch</li>
+          <li><strong>On-site arrival (non-emergency):</strong> Within 24 hours</li>
+          <li><strong>Completion report:</strong> Within 48 hours of project close</li>
+          <li><strong>Satisfaction check:</strong> Within 72 hours post-completion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- WI 05 — NSA Growth Opportunity & Pipeline -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num blue">WI · 05</div>
+      <div class="sec-title">National Service Account Vertical — Pipeline Development</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Identifying Local NSA Candidates</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px">
+        Beyond passively receiving dispatched NSA jobs, BDMs in both territories should actively identify local accounts that have the profile to become national accounts — or that are already national accounts served by a competitor. These become <strong style="color:var(--text)">NSA pipeline targets</strong>: accounts to escalate to the corporate NSA team for formal enrollment discussions.
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">NSA Candidate Profile</div>
+          <ul class="bullet-list blue">
+            <li>Multi-location property management (5+ locations)</li>
+            <li>Hotel / hospitality group with multiple WI or IL properties</li>
+            <li>Retail chain with regional footprint (10+ locations in Midwest)</li>
+            <li>National insurance carrier with high local claim volume</li>
+            <li>Large apartment REIT managing 500+ units in territory</li>
+            <li>Corporate facility management companies</li>
+            <li>Healthcare system with multiple facilities</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--blue-lt);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Escalation Trigger Criteria</div>
+          <ul class="bullet-list blue">
+            <li>Account has 5+ locations serveable by SM franchise network</li>
+            <li>Annual estimated restoration spend &gt; $50K</li>
+            <li>Currently using a national competitor (BMS, Servpro Corp., etc.)</li>
+            <li>Decision-maker expresses interest in a single-vendor national agreement</li>
+            <li>Account already receiving local referral volume that could scale nationally</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">NSA Pipeline Reporting Requirements</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px">BDMs must report NSA pipeline activity monthly to the Regional Franchise Liaison. Use the following reporting structure:</div>
+      <div class="report-grid">
+        <div class="report-card gold-t">
+          <div class="report-value gold">W</div>
+          <div class="report-label">Watchlist</div>
+          <div class="report-desc">Accounts identified as potential NSA candidates. No action yet — just flagged for monitoring. Include company name, location count, and estimated spend.</div>
+        </div>
+        <div class="report-card blue-t">
+          <div class="report-value blue">A</div>
+          <div class="report-label">Active Prospect</div>
+          <div class="report-desc">BDM has made contact and identified NSA-qualifying criteria. Warm relationship established. Ready for corporate NSA team handoff or co-pitch.</div>
+        </div>
+        <div class="report-card green-t">
+          <div class="report-value green">E</div>
+          <div class="report-label">Escalated</div>
+          <div class="report-desc">Formally submitted to corporate NSA team for enrollment. BDM maintains local relationship during corporate enrollment process.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">Monthly NSA Pipeline Report Fields</div>
+        <table class="nsa-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Required</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Account Name</strong></td>
+              <td>Yes</td>
+              <td>Legal business name as registered</td>
+            </tr>
+            <tr>
+              <td><strong>Location Count</strong></td>
+              <td>Yes</td>
+              <td>Number of serviceable locations in SM network territory</td>
+            </tr>
+            <tr>
+              <td><strong>Est. Annual Spend</strong></td>
+              <td>Yes</td>
+              <td>BDM estimate based on loss history or industry benchmarks</td>
+            </tr>
+            <tr>
+              <td><strong>Current Vendor</strong></td>
+              <td>If known</td>
+              <td>Note if currently using a national competitor</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Contact</strong></td>
+              <td>Yes</td>
+              <td>Name, title, direct email / phone</td>
+            </tr>
+            <tr>
+              <td><strong>Pipeline Stage</strong></td>
+              <td>Yes</td>
+              <td>Watchlist / Active / Escalated</td>
+            </tr>
+            <tr>
+              <td><strong>Next Action</strong></td>
+              <td>Yes</td>
+              <td>Specific next step with date</td>
+            </tr>
+            <tr>
+              <td><strong>BDM Notes</strong></td>
+              <td>Optional</td>
+              <td>Any relationship context or blockers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <div class="callout-icon">📈</div>
+      <div class="callout-body">
+        <div class="callout-head">NSA Growth Mindset</div>
+        <div class="callout-text">Every T1 local referral partner should be evaluated through the NSA lens. A property management company managing 8 buildings in Kenosha today might be managing 30 buildings across WI and IL in 3 years. <strong>Build the local relationship now</strong>, plant the NSA seed early, and when they scale, SM KWIK is the natural escalation path. Flag these high-growth accounts in Luxor CRM with the tag <em>"NSA Watch"</em> and review quarterly.</div>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-head">NSA Pipeline Ownership</div>
+        <div class="callout-text">BDMs do not independently close NSA agreements — these are corporate-level contracts managed by the SM national accounts team. BDM responsibility is <strong>identification, relationship cultivation, and escalation only</strong>. Do not negotiate pricing, service terms, or contract scope with a prospect's corporate procurement team without corporate NSA involvement. Premature pricing discussions can undermine the national contract structure.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Quick Reference Summary -->
+  <div class="section">
+    <div class="sec-hd">
+      <div class="sec-num">REF</div>
+      <div class="sec-title">Quick Reference Summary — Both Territories</div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">B1 — Illinois at a Glance</div>
+        <ul class="bullet-list">
+          <li><strong>Counties:</strong> Lake · McHenry · Kane (+ Cook overflow)</li>
+          <li><strong>HQ:</strong> Cary, IL — home base for McHenry operations</li>
+          <li><strong>Routing:</strong> Mon=Lake, Tue=McHenry, Wed=Kane, Thu=Cook overflow, Fri=admin</li>
+          <li><strong>T1 Targets:</strong> Marc Realty, Premier PM, Wagner Realty, Baird &amp; Warner</li>
+          <li><strong>Phase 1 Goal:</strong> 15 active partners in Lake + McHenry</li>
+          <li><strong>Phase 2 Trigger:</strong> Begin Kane build, 60/40 split</li>
+          <li><strong>Phase 3:</strong> Cook/North Shore selective — top targets only</li>
+          <li><strong>5-Touch Cycle:</strong> Day 1 → Day 3 → Wk2 → Wk3 → Wk4</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">B2 — Wisconsin at a Glance</div>
+        <ul class="bullet-list blue">
+          <li><strong>Counties:</strong> Kenosha · Racine · Milwaukee (south)</li>
+          <li><strong>Base:</strong> Operating from Cary IL / cross-border</li>
+          <li><strong>Phase 1 Routing:</strong> Mon-Tue=Kenosha, Wed=Racine, Thu-Fri=flex/admin</li>
+          <li><strong>Phase 2 Routing:</strong> Mon=Kenosha, Tue-Wed=Racine, Thu=Milwaukee south, Fri=admin</li>
+          <li><strong>T1 Targets:</strong> Kenosha Area Board, Local PM, Insurance clusters</li>
+          <li><strong>Phase 2 Trigger:</strong> 8 active Kenosha partners achieved</li>
+          <li><strong>NSA Play:</strong> Insurance agency clusters = dual IL/WI referral leverage</li>
+          <li><strong>Milwaukee Entry:</strong> South side first — Oak Creek → Greenfield → West Allis</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.wrap -->
+
+<!-- footer -->
+<div class="doc-footer">
+  ServiceMaster KWIK Restore · BDM Command Center · General Territory Playbook · April 2026 · Confidential Internal Use Only
+</div>
+
+</body>
+</html>
